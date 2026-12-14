@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solving Equations</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        ol li { margin-bottom: 1em; font-size: 1.2em; }
+        ol { list-style: none; counter-reset: problem; padding-left: 1em; }
+        ol li { counter-increment: problem; }
+        ol li::before { content: counter(problem) ")\00a0\00a0"; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .rules { background: #f5f5f5; padding: 0.5em 1em; border-radius: 6px; }
+        .examples { display: flex; flex-wrap: wrap; gap: 1em; }
+        .example { flex: 1 1 380px; border: 1px solid #ccc; border-radius: 6px; padding: 0.5em 1em; }
+        @media print { iframe, .back { display: none; } }
+    </style>
+</head>
+
+<body>
+    <h1>Solving Equations</h1>
+
+    <iframe
+        src="https://player.vimeo.com/video/1255079798?autoplay=0&loop=1&muted=0"
+        width="800"
+        height="450"
+        style="border:0;"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <div class="rules">
+        <p><strong>Goal:</strong> get $x$ alone on one side of the equation.</p>
+        <p>You may do the same thing to both sides of the equation:</p>
+        <ul>
+            <li>add the same number</li>
+            <li>subtract the same number</li>
+            <li>multiply by the same number</li>
+            <li>divide by the same number (not $0$)</li>
+        </ul>
+        <p>When a term moves to the other side of the $=$ sign, its sign changes:
+           $x + 5 = 12$ becomes $x = 12 - 5$.</p>
+        <p>Always check the answer by putting it back into the equation.</p>
+    </div>
+
+    <h2>Example</h2>
+
+    <div class="examples">
+        <div class="example">
+            <p><strong>Example 1.</strong> Two steps</p>
+            \[
+            \begin{aligned}
+                4x - 7 &= 13 \\
+                4x &= 13 + 7 \\
+                4x &= 20 \\
+                x &= 20 : 4 \\
+                x &= 5
+            \end{aligned}
+            \]
+            <p>Check: $4 \cdot 5 - 7 = 20 - 7 = 13$ ✓</p>
+        </div>
+
+        <div class="example">
+            <p><strong>Example 2.</strong> $x$ on both sides</p>
+            \[
+            \begin{aligned}
+                5x + 3 &= 2x - 9 \\
+                5x - 2x &= -9 - 3 \\
+                3x &= -12 \\
+                x &= (-12) : 3 \\
+                x &= -4
+            \end{aligned}
+            \]
+            <p>Check: $5 \cdot (-4) + 3 = -17$ and $2 \cdot (-4) - 9 = -17$ ✓</p>
+        </div>
+    </div>
+
+    <h2>Problems</h2>
+    <p>Solve the equations:</p>
+
+    <ol>
+        <li>$x + 7 = 15$</li>
+        <li>$x - 9 = 4$</li>
+        <li>$12 + x = 5$</li>
+        <li>$x - 6 = -10$</li>
+        <li>$5x = 35$</li>
+        <li>$-4x = 28$</li>
+        <li>$x : 3 = -6$</li>
+        <li>$2x + 5 = 17$</li>
+        <li>$3x - 4 = 11$</li>
+        <li>$4x + 9 = 1$</li>
+        <li>$7 - x = 10$</li>
+        <li>$-5x + 3 = -22$</li>
+        <li>$20 - 3x = 2$</li>
+        <li>$x : 4 + 3 = 8$</li>
+        <li>$6x - 8 = -38$</li>
+        <li>$5x + 2 = 3x + 10$</li>
+        <li>$7x - 3 = 4x + 12$</li>
+        <li>$2x + 9 = 5x - 6$</li>
+        <li>$8 - x = 2x + 20$</li>
+        <li>$3(x - 2) = x + 8$</li>
+    </ol>
+</body>
+</html>

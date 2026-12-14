@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GeoGebra: Rotation</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <script src="https://www.geogebra.org/apps/deployggb.js"></script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        ol li { margin-bottom: 1em; font-size: 1.1em; }
+        ol { list-style: none; counter-reset: problem; padding-left: 1em; }
+        ol li { counter-increment: problem; }
+        ol li::before { content: counter(problem) ")\00a0\00a0"; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .rules { background: #f5f5f5; padding: 0.5em 1em; border-radius: 6px; }
+        code, .cmd { font-family: Consolas, monospace; background: #f0f0f0; border: 1px solid #ddd; border-radius: 4px; padding: 0.05em 0.35em; }
+        .cmd { display: block; padding: 0.4em 0.8em; margin: 0.4em 0; white-space: pre; }
+        .tool { font-weight: bold; color: #6b3fa0; }
+        .buttons { display: flex; flex-wrap: wrap; gap: 0.5em; margin: 0.8em 0; }
+        .buttons button { font-size: 1em; padding: 0.35em 0.9em; border: 1px solid #0366d6; border-radius: 6px; background: #fff; color: #0366d6; cursor: pointer; }
+        .buttons button:hover { background: #0366d6; color: #fff; }
+        #ggb-element { margin: 1em 0; }
+        @media print { iframe, .back, .buttons, #ggb-element { display: none; } }
+    </style>
+</head>
+
+<body>
+    <h1>GeoGebra: Rotation</h1>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <p>In this tutorial you will use GeoGebra to turn the triangle from the lesson
+       <a href="rotation-90-180-270-360.html">Rotation by 90°, 180°, 270° and 360°</a>.
+       You can work in the GeoGebra window below, or open
+       <a href="https://www.geogebra.org/classic" target="_blank" rel="noopener">GeoGebra Classic</a> in a new tab.</p>
+
+    <div class="rules">
+        <p><strong>Two ways to work in GeoGebra:</strong></p>
+        <p><strong>Commands:</strong> type a command in the <strong>Input</strong> box and press <kbd>Enter</kbd>.</p>
+        <p><strong>Tools:</strong> pick a tool from the toolbar at the top, then click in the drawing.
+           Tool names are shown like this: <span class="tool">Rotate around Point</span>.</p>
+        <p><strong>The degree sign °:</strong> press <kbd>Alt</kbd> + <kbd>O</kbd> in GeoGebra,
+           or pick it from the on-screen keyboard.</p>
+        <p>GeoGebra turns <strong>counterclockwise</strong>, like in the lesson.</p>
+    </div>
+
+    <h2>GeoGebra</h2>
+
+    <div class="buttons">
+        <button type="button" onclick="startEmpty()">Start empty</button>
+        <button type="button" onclick="showExample('turn90')">Show example 1</button>
+        <button type="button" onclick="showExample('pinwheel')">Show example 3</button>
+        <button type="button" onclick="showExample('slider')">Show example 4</button>
+    </div>
+
+    <div id="ggb-element"></div>
+
+    <h2>Example 1. Turn a triangle by 90°</h2>
+
+    <p>We turn triangle $A(1,\ 0)$, $B(4,\ 0)$, $C(2,\ 2)$ around the centre $O(0,\ 0)$ by $90^\circ$.</p>
+
+    <ol>
+        <li>Turn on the grid: right-click on an empty part of the drawing and choose <strong>Show Grid</strong>
+            (or click <strong>Start empty</strong> above, which turns it on for you).</li>
+        <li>Make the centre, the three corners and the triangle:
+            <span class="cmd">O = (0, 0)
+A = (1, 0)
+B = (4, 0)
+C = (2, 2)
+tri = Polygon(A, B, C)</span></li>
+        <li>Turn the triangle by $90^\circ$ around $O$:
+            <span class="cmd">Rotate(tri, 90°, O)</span>
+            With tools: choose <span class="tool">Rotate around Point</span>, click the triangle, then click $O$.
+            Type <code>90°</code> in the box, choose <strong>counterclockwise</strong> and click <strong>OK</strong>.</li>
+        <li>$B$ was 4 right of $O$. Where is $B'$ now? Look in the Algebra view: $B' = (0,\ 4)$, which is 4 up.</li>
+        <li>Check that $B$ and $B'$ are the same distance from $O$:
+            <span class="cmd">Distance(O, B)
+Distance(O, B')</span></li>
+        <li>Show the angle of the turn:
+            <span class="cmd">Angle(B, O, B')</span>
+            GeoGebra marks the angle and shows $90^\circ$.</li>
+    </ol>
+
+    <h2>Example 2. 180° and 270°</h2>
+
+    <ol>
+        <li>Keep the triangle from Example 1. Turn it by $180^\circ$:
+            <span class="cmd">Rotate(tri, 180°, O)</span>
+            The new triangle is upside down, and the corner that came from $B$ is 4 left of $O$.
+            (GeoGebra gives the new corners names with primes, such as $A'$ and $B'$; the exact names
+            depend on which names are already in use.)</li>
+        <li>Turn it by $270^\circ$:
+            <span class="cmd">Rotate(tri, 270°, O)</span>
+            The corner that came from $B$ is now 4 down from $O$.</li>
+        <li>A negative angle turns <strong>clockwise</strong>. Try:
+            <span class="cmd">Rotate(tri, -90°, O)</span>
+            It lands exactly on the $270^\circ$ triangle: $270^\circ$ counterclockwise is the same as $90^\circ$ clockwise.</li>
+        <li>Try <code>Rotate(tri, 360°, O)</code>. Where does the triangle end up?</li>
+    </ol>
+
+    <h2>Example 3. The pinwheel</h2>
+
+    <p>Start a new drawing and type all the turns at once:</p>
+    <span class="cmd">O = (0, 0)
+tri = Polygon((1, 0), (4, 0), (2, 2))
+Rotate(tri, 90°, O)
+Rotate(tri, 180°, O)
+Rotate(tri, 270°, O)</span>
+    <p>The four triangles make a pinwheel. They all have the same size and shape.</p>
+
+    <h2>Example 4. Watch it turn with a slider</h2>
+
+    <ol>
+        <li>Start a new drawing and make the triangle and the centre again:
+            <span class="cmd">O = (0, 0)
+tri = Polygon((1, 0), (4, 0), (2, 2))</span></li>
+        <li>Make a slider for the angle, from $0^\circ$ to $360^\circ$:
+            <span class="cmd">a = Slider(0°, 360°, 1°)</span></li>
+        <li>Turn the triangle by the slider's angle:
+            <span class="cmd">Rotate(tri, a, O)</span></li>
+        <li>Drag the slider. Stop at $90^\circ$, $180^\circ$, $270^\circ$ and $360^\circ$
+            and compare with the pictures in the lesson.</li>
+    </ol>
+
+    <h2>Practice</h2>
+
+    <p>Use GeoGebra to check your answers to the <a href="rotation-90-180-270-360.html#problems">problems in the lesson</a>.
+       Put $O$ at $(0,\ 0)$. "5 right of $O$" is the point $(5,\ 0)$, "3 up" is $(0,\ 3)$, and so on.</p>
+
+    <ol>
+        <li>Turn the point $(5,\ 0)$ by $90^\circ$ around $O$.</li>
+        <li>Turn the point $(-2,\ 0)$ by $180^\circ$ around $O$.</li>
+        <li>Turn the point $(0,\ 6)$ by $270^\circ$ around $O$.</li>
+        <li>Turn the triangle $(1,\ 0)$, $(3,\ 0)$, $(3,\ 2)$ by $90^\circ$, $180^\circ$ and $270^\circ$ around $O$.</li>
+    </ol>
+
+    <script>
+        let ggb = null;
+
+        const TRI = ['O = (0, 0)', 'A = (1, 0)', 'B = (4, 0)', 'C = (2, 2)', 'tri = Polygon(A, B, C)'];
+
+        const EXAMPLES = {
+            turn90: {
+                commands: [...TRI, 'Rotate(tri, 90°, O)', "Angle(B, O, B')"]
+            },
+            pinwheel: {
+                commands: [...TRI, 'Rotate(tri, 90°, O)', 'Rotate(tri, 180°, O)', 'Rotate(tri, 270°, O)']
+            },
+            slider: {
+                commands: [...TRI, 'a = Slider(0°, 360°, 1°)', 'Rotate(tri, a, O)']
+            }
+        };
+
+        function prepare() {
+            ggb.newConstruction();
+            ggb.setGridVisible(true);
+            ggb.setAxesVisible(true, true);
+            ggb.setCoordSystem(-7, 7, -5, 5);
+        }
+
+        function startEmpty() {
+            if (!ggb) return;
+            prepare();
+        }
+
+        function showExample(name) {
+            if (!ggb) return;
+            prepare();
+            EXAMPLES[name].commands.forEach(c => ggb.evalCommand(c));
+        }
+
+        const applet = new GGBApplet({
+            appName: 'classic',
+            width: 860,
+            height: 520,
+            showToolBar: true,
+            showAlgebraInput: true,
+            showMenuBar: false,
+            enableShiftDragZoom: true,
+            appletOnLoad: api => {
+                ggb = api;
+                startEmpty();
+            }
+        }, true);
+
+        window.addEventListener('load', () => applet.inject('ggb-element'));
+    </script>
+</body>
+</html>

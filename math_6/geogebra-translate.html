@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GeoGebra: Parallel Translation</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <script src="https://www.geogebra.org/apps/deployggb.js"></script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        ol li { margin-bottom: 1em; font-size: 1.1em; }
+        ol { list-style: none; counter-reset: problem; padding-left: 1em; }
+        ol li { counter-increment: problem; }
+        ol li::before { content: counter(problem) ")\00a0\00a0"; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .rules { background: #f5f5f5; padding: 0.5em 1em; border-radius: 6px; }
+        code, .cmd { font-family: Consolas, monospace; background: #f0f0f0; border: 1px solid #ddd; border-radius: 4px; padding: 0.05em 0.35em; }
+        .cmd { display: block; padding: 0.4em 0.8em; margin: 0.4em 0; white-space: pre; }
+        .tool { font-weight: bold; color: #6b3fa0; }
+        .buttons { display: flex; flex-wrap: wrap; gap: 0.5em; margin: 0.8em 0; }
+        .buttons button { font-size: 1em; padding: 0.35em 0.9em; border: 1px solid #0366d6; border-radius: 6px; background: #fff; color: #0366d6; cursor: pointer; }
+        .buttons button:hover { background: #0366d6; color: #fff; }
+        #ggb-element { margin: 1em 0; }
+        @media print { iframe, .back, .buttons, #ggb-element { display: none; } }
+    </style>
+</head>
+
+<body>
+    <h1>GeoGebra: Parallel Translation</h1>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <p>In this tutorial you will use GeoGebra to slide the triangle from the lesson
+       <a href="parallel_translation.html">Parallel translation</a>.
+       You can work in the GeoGebra window below, or open
+       <a href="https://www.geogebra.org/classic" target="_blank" rel="noopener">GeoGebra Classic</a> in a new tab.</p>
+
+    <div class="rules">
+        <p><strong>Two ways to work in GeoGebra:</strong></p>
+        <p><strong>Commands:</strong> type a command in the <strong>Input</strong> box and press <kbd>Enter</kbd>.</p>
+        <p><strong>Tools:</strong> pick a tool from the toolbar at the top, then click in the drawing.
+           Tool names are shown like this: <span class="tool">Translate by Vector</span>.</p>
+        <p>In GeoGebra the arrow of a translation is called a <strong>vector</strong>.</p>
+    </div>
+
+    <h2>GeoGebra</h2>
+
+    <div class="buttons">
+        <button type="button" onclick="startEmpty()">Start empty</button>
+        <button type="button" onclick="showExample('triangle')">Show example 1</button>
+        <button type="button" onclick="showExample('leftDown')">Show example 3</button>
+    </div>
+
+    <div id="ggb-element"></div>
+
+    <h2>Example 1. Move a triangle 5 right and 2 up</h2>
+
+    <p>We move triangle $A(1,\ 1)$, $B(4,\ 1)$, $C(2,\ 4)$ by 5 squares right and 2 squares up.</p>
+
+    <ol>
+        <li>Turn on the grid: right-click on an empty part of the drawing and choose <strong>Show Grid</strong>
+            (or click <strong>Start empty</strong> above, which turns it on for you).</li>
+        <li>Make the three corners and the triangle:
+            <span class="cmd">A = (1, 1)
+B = (4, 1)
+C = (2, 4)
+tri = Polygon(A, B, C)</span></li>
+        <li>Make the arrow: 5 right and 2 up. Call it <code>v</code>:
+            <span class="cmd">v = Vector((5, 2))</span>
+            The first number is how far right (or left, if it is negative).
+            The second number is how far up (or down, if it is negative).</li>
+        <li>Slide the triangle along the arrow:
+            <span class="cmd">Translate(tri, v)</span>
+            With tools: choose <span class="tool">Translate by Vector</span>, click the triangle, then click the vector.</li>
+        <li>GeoGebra draws the new triangle $A'B'C'$. Look in the Algebra view on the left:
+            is $A' = (6,\ 3)$, $B' = (9,\ 3)$ and $C' = (7,\ 6)$, like in the lesson?</li>
+    </ol>
+
+    <h2>Example 2. Why "parallel"?</h2>
+
+    <p>Keep the drawing from Example 1 open.</p>
+
+    <ol>
+        <li>Draw an arrow from each corner to its new corner:
+            <span class="cmd">Vector(A, A')
+Vector(B, B')
+Vector(C, C')</span>
+            All three arrows are parallel and have the same length.</li>
+        <li>Check that the side $AB$ stays parallel to $A'B'$:
+            <span class="cmd">AreParallel(Segment(A, B), Segment(A', B'))</span>
+            GeoGebra answers <code>true</code>.</li>
+        <li>Choose the <span class="tool">Move</span> tool (the arrow) and drag point $A$.
+            The new triangle follows, always 5 right and 2 up.</li>
+        <li>Change the arrow by typing a new one with the same name:
+            <span class="cmd">v = Vector((3, -1))</span>
+            Now the triangle moves 3 right and 1 down instead.</li>
+    </ol>
+
+    <h2>Example 3. Moving left or down</h2>
+
+    <p>To move left or down, use negative numbers in the vector.</p>
+
+    <ol>
+        <li>Start a new drawing and move the point $(6,\ 7)$ by 3 left and 4 down:
+            <span class="cmd">P = (6, 7)
+w = Vector((-3, -4))
+Translate(P, w)</span></li>
+        <li>The new point $P'$ is at $(3,\ 3)$, like in the lesson.</li>
+    </ol>
+
+    <h2>Practice</h2>
+
+    <p>Use GeoGebra to check your answers to the <a href="parallel_translation.html#problems">problems in the lesson</a>:</p>
+
+    <ol>
+        <li>Move the point $(3,\ 2)$ 4 right and 5 up.</li>
+        <li>Move the point $(8,\ 6)$ 5 left and 3 down.</li>
+        <li>Move the triangle $A(1,\ 2)$, $B(4,\ 2)$, $C(1,\ 5)$ 3 right and 1 up.</li>
+    </ol>
+
+    <script>
+        let ggb = null;
+
+        const EXAMPLES = {
+            triangle: {
+                view: [-1, 11, -1, 8],
+                commands: ['A = (1, 1)', 'B = (4, 1)', 'C = (2, 4)', 'tri = Polygon(A, B, C)',
+                           'v = Vector((5, 2))', 'Translate(tri, v)',
+                           "Vector(A, A')", "Vector(B, B')", "Vector(C, C')"]
+            },
+            leftDown: {
+                view: [-1, 9, -1, 9],
+                commands: ['P = (6, 7)', 'w = Vector((-3, -4))', 'Translate(P, w)', "Vector(P, P')"]
+            }
+        };
+
+        function prepare(view) {
+            ggb.newConstruction();
+            ggb.setGridVisible(true);
+            ggb.setAxesVisible(true, true);
+            ggb.setCoordSystem(...view);
+        }
+
+        function startEmpty() {
+            if (!ggb) return;
+            prepare([-1, 11, -1, 9]);
+        }
+
+        function showExample(name) {
+            if (!ggb) return;
+            const ex = EXAMPLES[name];
+            prepare(ex.view);
+            ex.commands.forEach(c => ggb.evalCommand(c));
+        }
+
+        const applet = new GGBApplet({
+            appName: 'classic',
+            width: 860,
+            height: 520,
+            showToolBar: true,
+            showAlgebraInput: true,
+            showMenuBar: false,
+            enableShiftDragZoom: true,
+            appletOnLoad: api => {
+                ggb = api;
+                startEmpty();
+            }
+        }, true);
+
+        window.addEventListener('load', () => applet.inject('ggb-element'));
+    </script>
+</body>
+</html>

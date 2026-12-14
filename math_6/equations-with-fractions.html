@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Equations with Fractions</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        ol li { margin-bottom: 1em; font-size: 1.2em; }
+        ol { list-style: none; counter-reset: problem; padding-left: 1em; }
+        ol li { counter-increment: problem; }
+        ol li::before { content: counter(problem) ")\00a0\00a0"; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .rules { background: #f5f5f5; padding: 0.5em 1em; border-radius: 6px; }
+        .examples { display: flex; flex-wrap: wrap; gap: 1em; }
+        .example { flex: 1 1 380px; border: 1px solid #ccc; border-radius: 6px; padding: 0.5em 1em; }
+        @media print { iframe, .back { display: none; } }
+    </style>
+</head>
+
+<body>
+    <h1>Equations with Fractions</h1>
+
+    <iframe
+        src="https://player.vimeo.com/video/1255303535?autoplay=0&loop=1&muted=0"
+        width="800"
+        height="450"
+        style="border:0;"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <div class="rules">
+        <p><strong>Move it over, do the opposite.</strong> Undo the operations around $x$ one at a time, starting from the outside:</p>
+        <p>
+            $+$ becomes $-$  <br> $-$ becomes $+$ <br>
+            $\cdot$ becomes $:$ <br> $:$ becomes $\cdot$
+        </p>
+        <p>A fraction bar means division. To remove it, multiply by the number below the bar:
+           $\;\dfrac{x}{5} = 4 \;\Rightarrow\; x = 4 \cdot 5$.</p>
+        <p>Always check the answer by putting it back into the equation.</p>
+    </div>
+
+    <h2>Examples</h2>
+
+    <div class="examples">
+        <div class="example">
+            <p><strong>Example 1.</strong> Without parentheses</p>
+            \[
+            \begin{aligned}
+                \frac{2x}{5} - 3 &= 7 \\
+                \frac{2x}{5} &= 7 + 3 \\
+                \frac{2x}{5} &= 10 \\
+                2x &= 10 \cdot 5 \\
+                2x &= 50 \\
+                x &= 50 : 2 \\
+                x &= 25
+            \end{aligned}
+            \]
+            <p>Check: $\dfrac{2 \cdot 25}{5} - 3 = \dfrac{50}{5} - 3 = 10 - 3 = 7$ ✓</p>
+        </div>
+
+        <div class="example">
+            <p><strong>Example 2.</strong> With parentheses</p>
+            \[
+            \begin{aligned}
+                \frac{1}{2}(4x + 6) &= 15 \\
+                4x + 6 &= 15 \cdot 2 \\
+                4x + 6 &= 30 \\
+                4x &= 30 - 6 \\
+                4x &= 24 \\
+                x &= 24 : 4 \\
+                x &= 6
+            \end{aligned}
+            \]
+            <p>Check: $\dfrac{1}{2}(4 \cdot 6 + 6) = \dfrac{1}{2} \cdot 30 = 15$ ✓</p>
+        </div>
+    </div>
+
+    <h2>Problems</h2>
+    <p>Solve the equations:</p>
+
+    <ol>
+        <li>$\dfrac{x}{3} = 4$</li>
+        <li>$\dfrac{x}{5} + 2 = 6$</li>
+        <li>$\dfrac{x}{4} - 3 = 2$</li>
+        <li>$\dfrac{2x}{3} = 8$</li>
+        <li>$\dfrac{3x}{4} = 9$</li>
+        <li>$\dfrac{x}{2} + 7 = 3$</li>
+        <li>$\dfrac{2x}{5} + 1 = 9$</li>
+        <li>$\dfrac{3x}{7} - 2 = 4$</li>
+        <li>$\dfrac{5x}{6} - 4 = 1$</li>
+        <li>$\dfrac{4x}{3} + 5 = -3$</li>
+        <li>$\dfrac{x + 4}{3} = 5$</li>
+        <li>$\dfrac{x - 2}{5} = 3$</li>
+        <li>$\dfrac{2x + 1}{3} = 7$</li>
+        <li>$\dfrac{1}{2}(x + 8) = 10$</li>
+        <li>$\dfrac{1}{3}(x - 6) = 4$</li>
+        <li>$\dfrac{1}{2}(2x + 4) = 9$</li>
+        <li>$\dfrac{1}{4}(8x - 4) = 7$</li>
+        <li>$\dfrac{2}{3}(x + 3) = 10$</li>
+        <li>$\dfrac{1}{3}(6x + 3) = -5$</li>
+        <li>$\dfrac{2}{5}(5x - 10) = 8$</li>
+    </ol>
+</body>
+</html>

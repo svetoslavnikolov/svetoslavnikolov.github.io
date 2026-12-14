@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Equations with Parentheses</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        ol li { margin-bottom: 1em; font-size: 1.2em; }
+        ol { list-style: none; counter-reset: problem; padding-left: 1em; }
+        ol li { counter-increment: problem; }
+        ol li::before { content: counter(problem) ")\00a0\00a0"; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .rules { background: #f5f5f5; padding: 0.5em 1em; border-radius: 6px; }
+        .examples { display: flex; flex-wrap: wrap; gap: 1em; }
+        .example { flex: 1 1 260px; border: 1px solid #ccc; border-radius: 6px; padding: 0.5em 1em; }
+        @media print { iframe, .back { display: none; } }
+    </style>
+</head>
+
+<body>
+    <h1>Equations with Parentheses</h1>
+
+    <iframe
+        src="https://player.vimeo.com/video/1255111619?autoplay=0&loop=1&muted=0"
+        width="800"
+        height="450"
+        style="border:0;"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <div class="rules">
+        <p>An equation like $3(x + 2) = 21$ can be solved in two ways:</p>
+        <p><strong>Method A:</strong> treat the parentheses as one unknown number and divide both sides by the number in front.</p>
+        <p><strong>Method B:</strong> multiply out the parentheses first: $a(b + c) = a \cdot b + a \cdot c$.</p>
+        <p>Always check the answer by putting it back into the equation.</p>
+    </div>
+
+    <h2>Example</h2>
+
+    <div class="examples">
+        <div class="example">
+            <p><strong>Method A.</strong> Divide first</p>
+            \[
+            \begin{aligned}
+                3(x + 2) &= 21 \\
+                x + 2 &= 21 : 3 \\
+                x + 2 &= 7 \\
+                x &= 7 - 2 \\
+                x &= 5
+            \end{aligned}
+            \]
+        </div>
+
+        <div class="example">
+            <p><strong>Method B.</strong> Multiply out first</p>
+            \[
+            \begin{aligned}
+                3(x + 2) &= 21 \\
+                3x + 6 &= 21 \\
+                3x &= 21 - 6 \\
+                3x &= 15 \\
+                x &= 5
+            \end{aligned}
+            \]
+        </div>
+
+        <div class="example">
+            <p><strong>With a negative number</strong></p>
+            \[
+            \begin{aligned}
+                -2(x - 4) &= 10 \\
+                x - 4 &= 10 : (-2) \\
+                x - 4 &= -5 \\
+                x &= -5 + 4 \\
+                x &= -1
+            \end{aligned}
+            \]
+        </div>
+    </div>
+
+    <p>Check for the first equation: $3(5 + 2) = 3 \cdot 7 = 21$ ✓
+       &nbsp;&nbsp; Check for the last: $-2(-1 - 4) = -2 \cdot (-5) = 10$ ✓</p>
+
+    <h2>Problems</h2>
+    <p>Solve the equations:</p>
+
+    <ol>
+        <li>$2(x + 3) = 14$</li>
+        <li>$5(x - 4) = 20$</li>
+        <li>$3(x + 7) = -6$</li>
+        <li>$4(x - 2) = -12$</li>
+        <li>$6(2 + x) = 42$</li>
+        <li>$-2(x + 5) = 8$</li>
+        <li>$-3(x - 6) = -15$</li>
+        <li>$7(x + 1) = 0$</li>
+        <li>$(x + 8) \cdot 4 = 36$</li>
+        <li>$(x - 9) \cdot (-5) = 20$</li>
+        <li>$2(3x + 1) = 26$</li>
+        <li>$4(2x - 5) = 12$</li>
+        <li>$-6(x + 4) = -18$</li>
+        <li>$5(10 - x) = 15$</li>
+        <li>$3(2x + 4) = -6$</li>
+        <li>$(x + 12) : 3 = 5$</li>
+        <li>$(x - 4) : 2 = -6$</li>
+        <li>$8(x - 3) = -40$</li>
+        <li>$-4(3 - x) = 20$</li>
+        <li>$2(x + 5) + 3 = 17$</li>
+    </ol>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Symbols for Division</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        ol li { margin-bottom: 1em; font-size: 1.2em; }
+        ol { list-style: none; counter-reset: problem; padding-left: 1em; }
+        ol li { counter-increment: problem; }
+        ol li::before { content: counter(problem) ")\00a0\00a0"; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .rules { background: #f5f5f5; padding: 0.5em 1em; border-radius: 6px; }
+        table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+        th, td { border: 1px solid #ccc; padding: 0.5em; text-align: center; }
+        th { background: #f5f5f5; }
+        @media print { iframe, .back { display: none; } }
+    </style>
+</head>
+
+<body>
+    <h1>Symbols for Division</h1>
+
+    <iframe
+        src="https://player.vimeo.com/video/1255175345?autoplay=0&loop=1&muted=0"
+        width="800"
+        height="450"
+        style="border:0;"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <div class="rules">
+        <p>The same division can be written in several ways. All of these mean "12 divided by 3":</p>
+        <p>
+            $12 \div 3$ &nbsp;&nbsp;&nbsp;
+            $12 : 3$ &nbsp;&nbsp;&nbsp;
+            $12 / 3$ &nbsp;&nbsp;&nbsp;
+            $\dfrac{12}{3}$ &nbsp;&nbsp;&nbsp;
+            $3\enclose{longdiv}{12}$
+        </p>
+        <p>In every form the result is the same: $4$.</p>
+    </div>
+
+    <h2>Examples</h2>
+
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Obelus $\div$</th>
+            <th>Colon $:$</th>
+            <th>Slash $/$</th>
+            <th>Fraction bar</th>
+            <th>Long division</th>
+            <th>Result</th>
+        </tr>
+        <tr><td>1</td><td>$12 \div 3$</td><td>$12 : 3$</td><td>$12 / 3$</td><td>$\dfrac{12}{3}$</td><td>$3\enclose{longdiv}{12}$</td><td>$4$</td></tr>
+        <tr><td>2</td><td>$20 \div 5$</td><td>$20 : 5$</td><td>$20 / 5$</td><td>$\dfrac{20}{5}$</td><td>$5\enclose{longdiv}{20}$</td><td>$4$</td></tr>
+        <tr><td>3</td><td>$42 \div 6$</td><td>$42 : 6$</td><td>$42 / 6$</td><td>$\dfrac{42}{6}$</td><td>$6\enclose{longdiv}{42}$</td><td>$7$</td></tr>
+        <tr><td>4</td><td>$56 \div 8$</td><td>$56 : 8$</td><td>$56 / 8$</td><td>$\dfrac{56}{8}$</td><td>$8\enclose{longdiv}{56}$</td><td>$7$</td></tr>
+        <tr><td>5</td><td>$72 \div 9$</td><td>$72 : 9$</td><td>$72 / 9$</td><td>$\dfrac{72}{9}$</td><td>$9\enclose{longdiv}{72}$</td><td>$8$</td></tr>
+        <tr><td>6</td><td>$100 \div 4$</td><td>$100 : 4$</td><td>$100 / 4$</td><td>$\dfrac{100}{4}$</td><td>$4\enclose{longdiv}{100}$</td><td>$25$</td></tr>
+        <tr><td>7</td><td>$90 \div 15$</td><td>$90 : 15$</td><td>$90 / 15$</td><td>$\dfrac{90}{15}$</td><td>$15\enclose{longdiv}{90}$</td><td>$6$</td></tr>
+        <tr><td>8</td><td>$121 \div 11$</td><td>$121 : 11$</td><td>$121 / 11$</td><td>$\dfrac{121}{11}$</td><td>$11\enclose{longdiv}{121}$</td><td>$11$</td></tr>
+        <tr><td>9</td><td>$144 \div 16$</td><td>$144 : 16$</td><td>$144 / 16$</td><td>$\dfrac{144}{16}$</td><td>$16\enclose{longdiv}{144}$</td><td>$9$</td></tr>
+        <tr><td>10</td><td>$225 \div 15$</td><td>$225 : 15$</td><td>$225 / 15$</td><td>$\dfrac{225}{15}$</td><td>$15\enclose{longdiv}{225}$</td><td>$15$</td></tr>
+    </table>
+
+    <h2>Problems</h2>
+    <p>Calculate:</p>
+
+    <ol>
+        <li>$35 \div 7 = \;?$
+        </li>
+        <li>$81 : 9 = \;?$
+        </li>
+        <li>$64 / 8 = \;?$
+        </li>
+        <li>$\dfrac{54}{6} = \;?$
+        </li>
+        <li>$6\enclose{longdiv}{42}$
+        </li>
+        <li>$(-36) \div 4 = \;?$
+        </li>
+        <li>$45 : (-5) = \;?$
+        </li>
+        <li>$(-63) / (-7) = \;?$
+        </li>
+        <li>$\dfrac{-40}{8} = \;?$
+        </li>
+        <li>$5\enclose{longdiv}{75}$
+        </li>
+        <li>$144 \div 12 = \;?$
+        </li>
+        <li>$(-120) : (-10) = \;?$
+        </li>
+        <li>$96 / (-8) = \;?$
+        </li>
+        <li>$\dfrac{-84}{-7} = \;?$
+        </li>
+        <li>$8\enclose{longdiv}{128}$
+        </li>
+        <li>$0 \div (-9) = \;?$
+        </li>
+        <li>$(-150) : 25 = \;?$
+        </li>
+        <li>$200 / (-40) = \;?$
+        </li>
+        <li>$\dfrac{132}{-11} = \;?$
+        </li>
+        <li>$9\enclose{longdiv}{189}$
+        </li>
+    </ol>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GeoGebra: Mirroring (Reflection)</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <script src="https://www.geogebra.org/apps/deployggb.js"></script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        ol li { margin-bottom: 1em; font-size: 1.1em; }
+        ol { list-style: none; counter-reset: problem; padding-left: 1em; }
+        ol li { counter-increment: problem; }
+        ol li::before { content: counter(problem) ")\00a0\00a0"; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .rules { background: #f5f5f5; padding: 0.5em 1em; border-radius: 6px; }
+        code, .cmd { font-family: Consolas, monospace; background: #f0f0f0; border: 1px solid #ddd; border-radius: 4px; padding: 0.05em 0.35em; }
+        .cmd { display: block; padding: 0.4em 0.8em; margin: 0.4em 0; white-space: pre; }
+        .tool { font-weight: bold; color: #6b3fa0; }
+        .buttons { display: flex; flex-wrap: wrap; gap: 0.5em; margin: 0.8em 0; }
+        .buttons button { font-size: 1em; padding: 0.35em 0.9em; border: 1px solid #0366d6; border-radius: 6px; background: #fff; color: #0366d6; cursor: pointer; }
+        .buttons button:hover { background: #0366d6; color: #fff; }
+        #ggb-element { margin: 1em 0; }
+        @media print { iframe, .back, .buttons, #ggb-element { display: none; } }
+    </style>
+</head>
+
+<body>
+    <h1>GeoGebra: Mirroring (Reflection)</h1>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <p>In this tutorial you will use GeoGebra to mirror the triangles from the lesson
+       <a href="mirroring-reflection.html">Mirroring (reflection)</a>.
+       You can work in the GeoGebra window below, or open
+       <a href="https://www.geogebra.org/classic" target="_blank" rel="noopener">GeoGebra Classic</a> in a new tab.</p>
+
+    <div class="rules">
+        <p><strong>Two ways to work in GeoGebra:</strong></p>
+        <p><strong>Commands:</strong> type a command in the <strong>Input</strong> box and press <kbd>Enter</kbd>.</p>
+        <p><strong>Tools:</strong> pick a tool from the toolbar at the top, then click in the drawing.
+           Tool names are shown like this: <span class="tool">Reflect about Line</span>.</p>
+    </div>
+
+    <h2>GeoGebra</h2>
+
+    <div class="buttons">
+        <button type="button" onclick="startEmpty()">Start empty</button>
+        <button type="button" onclick="showExample('vertical')">Show example 1</button>
+        <button type="button" onclick="showExample('horizontal')">Show example 2</button>
+        <button type="button" onclick="showExample('house')">Show example 4</button>
+    </div>
+
+    <div id="ggb-element"></div>
+
+    <h2>Example 1. Vertical mirror line</h2>
+
+    <p>We mirror triangle $A(1,\ 1)$, $B(4,\ 2)$, $C(2,\ 4)$ in the vertical line $x = 5$.</p>
+
+    <ol>
+        <li>Turn on the grid: right-click on an empty part of the drawing and choose <strong>Show Grid</strong>
+            (or click <strong>Start empty</strong> above, which turns it on for you).</li>
+        <li>Make the three corners. Type each line in the Input box and press <kbd>Enter</kbd>:
+            <span class="cmd">A = (1, 1)
+B = (4, 2)
+C = (2, 4)</span></li>
+        <li>Join them into a triangle called <code>tri</code>:
+            <span class="cmd">tri = Polygon(A, B, C)</span>
+            With tools: choose <span class="tool">Polygon</span> and click $A$, $B$, $C$ and then $A$ again.</li>
+        <li>Draw the mirror line $x = 5$ and call it <code>m</code>:
+            <span class="cmd">m: x = 5</span></li>
+        <li>Mirror the triangle in the line:
+            <span class="cmd">Reflect(tri, m)</span>
+            With tools: choose <span class="tool">Reflect about Line</span>, click the triangle, then click the line.</li>
+        <li>GeoGebra draws the new triangle with corners $A'$, $B'$ and $C'$.
+            Look in the Algebra view on the left: what are the coordinates of $A'$, $B'$ and $C'$?
+            Are they the same as in the lesson?</li>
+    </ol>
+
+    <h2>Example 2. Horizontal mirror line</h2>
+
+    <p>Now mirror triangle $A(1,\ 5)$, $B(4,\ 6)$, $C(2,\ 8)$ in the horizontal line $y = 4$.</p>
+
+    <ol>
+        <li>Start a new drawing: menu <strong>☰ → File → New</strong> (or click <strong>Start empty</strong> above).</li>
+        <li>Type:
+            <span class="cmd">A = (1, 5)
+B = (4, 6)
+C = (2, 8)
+tri = Polygon(A, B, C)
+m: y = 4
+Reflect(tri, m)</span></li>
+        <li>Check that the new triangle is upside down, and that each corner is the same number of squares
+            below the line as the original is above it.</li>
+    </ol>
+
+    <h2>Example 3. Check the rule</h2>
+
+    <p>Keep the drawing from Example 1 or 2 open.</p>
+
+    <ol>
+        <li>Measure how far $A$ and $A'$ are from the mirror line:
+            <span class="cmd">Distance(A, m)
+Distance(A', m)</span>
+            The two numbers are the same. Try it for $B$ and $C$ too.</li>
+        <li>Choose the <span class="tool">Move</span> tool (the arrow) and drag point $A$ around.
+            Watch $A'$: it always stays exactly opposite $A$, the same distance from the line.</li>
+        <li>Drag $A$ onto the mirror line. Where is $A'$ now?</li>
+        <li>Make a point on the mirror line and mirror it:
+            <span class="cmd">D = (5, 3)
+Reflect(D, m)</span>
+            In Example 1 the line is $x = 5$, so $D$ is on the line. $D'$ lands on the same spot: a point on the mirror line does not move.</li>
+    </ol>
+
+    <h2>Example 4. Symmetry: finish the house</h2>
+
+    <p>Draw half of a house and let GeoGebra mirror the other half.</p>
+
+    <ol>
+        <li>Start a new drawing and type:
+            <span class="cmd">half = Polygon((2, 0), (5, 0), (5, 6), (2, 3))
+s: x = 5
+Reflect(half, s)</span></li>
+        <li>The two halves make one whole house. The line $s$ is its <strong>line of symmetry</strong>.</li>
+        <li>Try your own: draw half of a heart or half of the letter A next to a mirror line and reflect it.</li>
+    </ol>
+
+    <h2>Practice</h2>
+
+    <p>Use GeoGebra to check your answers to the <a href="mirroring-reflection.html#problems">problems in the lesson</a>:</p>
+
+    <ol>
+        <li>Mirror the point $(2,\ 3)$ in the line $x = 5$.</li>
+        <li>Mirror the point $(6,\ 7)$ in the line $y = 4$.</li>
+        <li>Mirror the triangle $A(1,\ 1)$, $B(3,\ 1)$, $C(1,\ 4)$ in the line $x = 5$.</li>
+    </ol>
+
+    <script>
+        let ggb = null;
+
+        const EXAMPLES = {
+            vertical: {
+                view: [-1, 11, -1, 7],
+                commands: ['A = (1, 1)', 'B = (4, 2)', 'C = (2, 4)', 'tri = Polygon(A, B, C)', 'm: x = 5', 'Reflect(tri, m)']
+            },
+            horizontal: {
+                view: [-1, 9, -1, 9],
+                commands: ['A = (1, 5)', 'B = (4, 6)', 'C = (2, 8)', 'tri = Polygon(A, B, C)', 'm: y = 4', 'Reflect(tri, m)']
+            },
+            house: {
+                view: [-1, 11, -1, 7],
+                commands: ['half = Polygon((2, 0), (5, 0), (5, 6), (2, 3))', 's: x = 5', 'Reflect(half, s)']
+            }
+        };
+
+        function prepare(view) {
+            ggb.newConstruction();
+            ggb.setGridVisible(true);
+            ggb.setAxesVisible(true, true);
+            ggb.setCoordSystem(...view);
+        }
+
+        function startEmpty() {
+            if (!ggb) return;
+            prepare([-1, 11, -1, 9]);
+        }
+
+        function showExample(name) {
+            if (!ggb) return;
+            const ex = EXAMPLES[name];
+            prepare(ex.view);
+            ex.commands.forEach(c => ggb.evalCommand(c));
+        }
+
+        const applet = new GGBApplet({
+            appName: 'classic',
+            width: 860,
+            height: 520,
+            showToolBar: true,
+            showAlgebraInput: true,
+            showMenuBar: false,
+            enableShiftDragZoom: true,
+            appletOnLoad: api => {
+                ggb = api;
+                startEmpty();
+            }
+        }, true);
+
+        window.addEventListener('load', () => applet.inject('ggb-element'));
+    </script>
+</body>
+</html>

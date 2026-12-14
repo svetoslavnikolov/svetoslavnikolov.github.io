@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Isometric Drawing</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        ol li { margin-bottom: 1em; font-size: 1.2em; }
+        ol { list-style: none; counter-reset: problem; padding-left: 1em; }
+        ol li { counter-increment: problem; }
+        ol li::before { content: counter(problem) ")\00a0\00a0"; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .rules { background: #f5f5f5; padding: 0.5em 1em; border-radius: 6px; }
+        .figs { display: flex; flex-wrap: wrap; gap: 1.5em; justify-content: center; align-items: flex-end; margin: 1em 0; }
+        figure { margin: 0; text-align: center; }
+        figure svg { max-width: 100%; height: auto; }
+        figcaption { font-size: 0.95em; color: #333; max-width: 300px; margin: 0.3em auto 0; }
+        .tip { border-left: 4px solid #e67e00; background: #fff6ea; padding: 0.4em 1em; margin: 1em 0; }
+        ol li .figs { justify-content: flex-start; }
+        @media print { iframe, .back { display: none; } }
+    </style>
+</head>
+
+<body>
+    <h1>Isometric Drawing</h1>
+
+    <iframe
+        src="https://player.vimeo.com/video/1255325273?autoplay=0&loop=1&muted=0"
+        width="800"
+        height="450"
+        style="border:0;"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <h2>The problem</h2>
+
+    <p>Paper is flat, but a cube has depth. If we draw a cube straight from the front, it looks like just a square.
+       An <strong>isometric drawing</strong> shows the top, the left side and the right side at the same time.</p>
+
+    <div class="figs">
+        <figure><div id="flat"></div><figcaption>Straight from the front: just a square</figcaption></figure>
+        <figure><div id="iso"></div><figcaption>Isometric: top, left and right at once</figcaption></figure>
+    </div>
+
+    <h2>The rules</h2>
+
+    <div class="rules">
+        <p>• <strong>"Iso" means equal:</strong> all edges of the cube are drawn the same length.</p>
+        <p>• <strong>Vertical lines stay vertical.</strong></p>
+        <p>• <strong>Sideways lines are tilted $30^\circ$</strong> from a horizontal line, one up to the left and one up to the right.</p>
+    </div>
+
+    <div class="figs">
+        <figure><div id="angles"></div><figcaption>The sideways edges make $30^\circ$ with the horizontal line.</figcaption></figure>
+    </div>
+
+    <h2>Drawing a cube on dot paper</h2>
+
+    <p>Isometric dot paper has dots arranged in triangles. Follow the steps; the new lines in each step are red.</p>
+
+    <div class="figs">
+        <figure><div id="step1"></div><figcaption><strong>1.</strong> The front edge: a vertical line.</figcaption></figure>
+        <figure><div id="step2"></div><figcaption><strong>2.</strong> The bottom edges, up to the left and up to the right.</figcaption></figure>
+        <figure><div id="step3"></div><figcaption><strong>3.</strong> The back edges and the top.</figcaption></figure>
+        <figure><div id="step4"></div><figcaption><strong>4.</strong> Shade the faces: top light, sides darker.</figcaption></figure>
+    </div>
+
+    <h2>Building with cubes</h2>
+
+    <p>Here 4 cubes are put in place one at a time.</p>
+
+    <div class="tip"><strong>Tip:</strong> draw the back cubes first and the front cubes last.
+        The front cubes then cover the parts you cannot see.</div>
+
+    <div class="figs">
+        <figure><div id="build1"></div><figcaption>1 cube</figcaption></figure>
+        <figure><div id="build2"></div><figcaption>2 cubes</figcaption></figure>
+        <figure><div id="build3"></div><figcaption>3 cubes</figcaption></figure>
+        <figure><div id="build4"></div><figcaption>4 cubes</figcaption></figure>
+    </div>
+
+    <h2>Views</h2>
+
+    <p>The same building can also be drawn as flat squares, as seen straight from the front, from the side and from the top.
+       Here <strong>front</strong> means looking at the left-hand faces, and <strong>side</strong> means looking at the right-hand faces.</p>
+
+    <div class="figs">
+        <figure><div id="viewIso"></div><figcaption>The building</figcaption></figure>
+        <figure><div id="viewFront"></div><figcaption>Front</figcaption></figure>
+        <figure><div id="viewSide"></div><figcaption>Side</figcaption></figure>
+        <figure><div id="viewTop"></div><figcaption>Top</figcaption></figure>
+    </div>
+
+    <h2>Hidden cubes</h2>
+
+    <p>In this building you can see 3 cubes. But the top cube cannot float in the air: something must hold it up.
+       When the front cubes fade, we see a 4th cube hidden in the corner.</p>
+
+    <div class="figs">
+        <figure><div id="hidden1"></div><figcaption>You can see 3 cubes…</figcaption></figure>
+        <figure><div id="hidden2"></div><figcaption>…but there are 4. The hidden cube is red.</figcaption></figure>
+    </div>
+
+    <h2>More examples</h2>
+
+    <p>How many cubes are in each building?</p>
+
+    <div class="figs">
+        <figure><div id="ex1"></div><figcaption><strong>4 cubes</strong></figcaption></figure>
+        <figure><div id="ex2"></div><figcaption><strong>5 cubes</strong></figcaption></figure>
+        <figure><div id="ex3"></div><figcaption><strong>8 cubes</strong>: a $2 \times 2 \times 2$ cube.
+            You can see 7; the 8th is hidden inside, in the back corner.</figcaption></figure>
+    </div>
+
+    <h2>Problems</h2>
+
+    <ol>
+        <li>How many cubes are in this building?
+            <div class="figs"><figure><div id="p1"></div></figure></div></li>
+        <li>How many cubes are in this staircase? Are any of them hidden?
+            <div class="figs"><figure><div id="p2"></div></figure></div></li>
+        <li>Draw the views of this building from the front, the side and the top.
+            (Front means looking at the left-hand faces.)
+            <div class="figs"><figure><div id="p3"></div></figure></div></li>
+        <li>On isometric dot paper, draw a box that is 3 cubes long, 2 cubes wide and 1 cube high.
+            How many cubes does it have?</li>
+        <li>How many more cubes are needed to turn this building into a $2 \times 2 \times 2$ cube?
+            <div class="figs"><figure><div id="p5"></div></figure></div></li>
+    </ol>
+
+    <script>
+        const NS = 'http://www.w3.org/2000/svg';
+        const C30 = Math.cos(Math.PI / 6);
+        const FACES = { top: '#dbe9ff', left: '#9bbcf0', right: '#5f8fd8' };
+        const RED = { top: '#ffb3b3', left: '#e66b6b', right: '#c62828' };
+
+        function el(tag, attrs, parent) {
+            const e = document.createElementNS(NS, tag);
+            for (const k in attrs) e.setAttribute(k, attrs[k]);
+            if (parent) parent.appendChild(e);
+            return e;
+        }
+
+        function text(parent, x, y, str, attrs) {
+            const t = el('text', Object.assign({ x, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle' }, attrs || {}), parent);
+            t.textContent = str;
+            return t;
+        }
+
+        // Isometric projection. x goes down-left, y goes down-right, z goes up.
+        // The faces you see are the top (z), the left side (+x) and the right side (+y).
+        const proj = (S, x, y, z) => [(y - x) * C30 * S, (x + y) * 0.5 * S - z * S];
+
+        function cubeFaces(x, y, z) {
+            return {
+                top:   [[x, y, z + 1], [x + 1, y, z + 1], [x + 1, y + 1, z + 1], [x, y + 1, z + 1]],
+                left:  [[x + 1, y, z], [x + 1, y + 1, z], [x + 1, y + 1, z + 1], [x + 1, y, z + 1]],
+                right: [[x, y + 1, z], [x + 1, y + 1, z], [x + 1, y + 1, z + 1], [x, y + 1, z + 1]]
+            };
+        }
+
+        // An svg that fits all the cubes in `bounds` (so pictures in a row line up).
+        function isoSvg(id, bounds, S) {
+            const pts = [];
+            bounds.forEach(([x, y, z]) => {
+                for (const dx of [0, 1]) for (const dy of [0, 1]) for (const dz of [0, 1])
+                    pts.push(proj(S, x + dx, y + dy, z + dz));
+            });
+            const pad = 8;
+            const minX = Math.min(...pts.map(p => p[0])) - pad, maxX = Math.max(...pts.map(p => p[0])) + pad;
+            const minY = Math.min(...pts.map(p => p[1])) - pad, maxY = Math.max(...pts.map(p => p[1])) + pad;
+            const svg = el('svg', {
+                viewBox: `${minX} ${minY} ${maxX - minX} ${maxY - minY}`,
+                width: maxX - minX, height: maxY - minY, 'font-family': 'sans-serif'
+            });
+            document.getElementById(id).appendChild(svg);
+            return svg;
+        }
+
+        function drawCube(svg, S, [x, y, z], colors, opacity) {
+            const f = cubeFaces(x, y, z);
+            const g = el('g', { opacity: opacity ?? 1 }, svg);
+            for (const side of ['left', 'right', 'top']) {
+                el('polygon', {
+                    points: f[side].map(p => proj(S, ...p).join(',')).join(' '),
+                    fill: colors[side], stroke: '#1d3557', 'stroke-width': 1.5, 'stroke-linejoin': 'round'
+                }, g);
+            }
+        }
+
+        // Back cubes first, front cubes last.
+        const byDepth = (a, b) => (a[0] + a[1] + a[2]) - (b[0] + b[1] + b[2]);
+
+        function building(id, cubes, S, opts) {
+            opts = opts || {};
+            const svg = isoSvg(id, opts.bounds || cubes, S);
+            const shown = opts.count ? cubes.slice(0, opts.count) : cubes;
+            const hidden = opts.hidden || [];
+            const isHidden = c => hidden.some(h => h[0] === c[0] && h[1] === c[1] && h[2] === c[2]);
+            [...shown].sort(byDepth).forEach(c => {
+                if (opts.reveal && isHidden(c)) return;
+                drawCube(svg, S, c, FACES, opts.reveal ? 0.25 : 1);
+            });
+            if (opts.reveal) hidden.forEach(c => drawCube(svg, S, c, RED, 1));
+            return svg;
+        }
+
+        // Flat view: squares at [column, row], row 0 at the bottom.
+        function view(id, cells, S) {
+            const cols = cells.map(c => c[0]), rows = cells.map(c => c[1]);
+            const c0 = Math.min(...cols), r0 = Math.min(...rows);
+            const w = Math.max(...cols) - c0 + 1, h = Math.max(...rows) - r0 + 1;
+            const svg = el('svg', { viewBox: `-4 -4 ${w * S + 8} ${h * S + 8}`, width: w * S + 8, height: h * S + 8 });
+            const seen = new Set();
+            cells.forEach(([c, r]) => {
+                const key = c + ',' + r;
+                if (seen.has(key)) return;
+                seen.add(key);
+                el('rect', { x: (c - c0) * S, y: (h - 1 - (r - r0)) * S, width: S, height: S,
+                             fill: FACES.top, stroke: '#1d3557', 'stroke-width': 1.5 }, svg);
+            });
+            document.getElementById(id).appendChild(svg);
+        }
+
+        // Front: looking from +x (left-hand faces). Side: from +y (right-hand faces). Top: from above.
+        const frontView = cubes => cubes.map(([x, y, z]) => [y, z]);
+        const sideView  = cubes => cubes.map(([x, y, z]) => [-x, z]);
+        const topView   = cubes => cubes.map(([x, y]) => [y, -x]);
+
+        // --- The problem: flat square vs isometric cube ---
+        (function () {
+            const S = 90;
+            const svg = el('svg', { viewBox: '-10 -10 110 110', width: 110, height: 110 });
+            el('rect', { x: 0, y: 0, width: S, height: S, fill: FACES.left, stroke: '#1d3557', 'stroke-width': 2 }, svg);
+            document.getElementById('flat').appendChild(svg);
+            building('iso', [[0, 0, 0]], 70);
+        })();
+
+        // --- The 30° angles ---
+        (function () {
+            const S = 90;
+            const svg = isoSvg('angles', [[0, 0, 0]], S);
+            svg.setAttribute('viewBox', '-150 -110 300 215');
+            svg.setAttribute('width', 300); svg.setAttribute('height', 215);
+            drawCube(svg, S, [0, 0, 0], FACES, 1);
+            const [bx, by] = proj(S, 1, 1, 0);
+            el('line', { x1: bx - 140, y1: by, x2: bx + 140, y2: by, stroke: '#d62728', 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }, svg);
+            const r = 45, s = Math.sin(Math.PI / 6);
+            el('path', { d: `M ${bx + r} ${by} A ${r} ${r} 0 0 0 ${bx + r * C30} ${by - r * s}`, fill: 'none', stroke: '#d62728', 'stroke-width': 2 }, svg);
+            el('path', { d: `M ${bx - r} ${by} A ${r} ${r} 0 0 1 ${bx - r * C30} ${by - r * s}`, fill: 'none', stroke: '#d62728', 'stroke-width': 2 }, svg);
+            text(svg, bx + r + 22, by - 10, '30°', { fill: '#d62728', 'font-weight': 'bold', 'font-size': 15 });
+            text(svg, bx - r - 22, by - 10, '30°', { fill: '#d62728', 'font-weight': 'bold', 'font-size': 15 });
+        })();
+
+        // --- Drawing a cube on dot paper, step by step ---
+        (function () {
+            const S = 50;
+            const P = (x, y, z) => proj(S, x, y, z);
+            const steps = [
+                [[[1, 1, 0], [1, 1, 1]]],
+                [[[1, 1, 0], [0, 1, 0]], [[1, 1, 0], [1, 0, 0]]],
+                [[[0, 1, 0], [0, 1, 1]], [[1, 0, 0], [1, 0, 1]],
+                 [[1, 1, 1], [0, 1, 1]], [[1, 1, 1], [1, 0, 1]], [[0, 1, 1], [0, 0, 1]], [[1, 0, 1], [0, 0, 1]]],
+                []
+            ];
+            steps.forEach((_, i) => {
+                const svg = el('svg', { viewBox: '-75 -72 150 152', width: 150, height: 152 });
+                for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) {
+                    const [dx, dy] = P(a, b, 0);
+                    if (Math.abs(dx) <= 70 && dy >= -68 && dy <= 76) el('circle', { cx: dx, cy: dy, r: 2, fill: '#999' }, svg);
+                }
+                if (i === 3) {
+                    const f = cubeFaces(0, 0, 0);
+                    for (const side of ['left', 'right', 'top'])
+                        el('polygon', { points: f[side].map(p => P(...p).join(',')).join(' '), fill: FACES[side] }, svg);
+                }
+                steps.slice(0, i + 1).forEach((lines, j) => {
+                    lines.forEach(([p, q]) => {
+                        const [x1, y1] = P(...p), [x2, y2] = P(...q);
+                        el('line', { x1, y1, x2, y2, stroke: j === i ? '#d62728' : '#1d3557', 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
+                    });
+                });
+                document.getElementById('step' + (i + 1)).appendChild(svg);
+            });
+        })();
+
+        // --- Building with cubes, one at a time (back first) ---
+        const BUILD = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]];
+        [1, 2, 3, 4].forEach(n => building('build' + n, BUILD, 38, { count: n, bounds: BUILD }));
+
+        // --- Views of the same building ---
+        building('viewIso', BUILD, 38);
+        view('viewFront', frontView(BUILD), 34);
+        view('viewSide', sideView(BUILD), 34);
+        view('viewTop', topView(BUILD), 34);
+
+        // --- Hidden cubes ---
+        const HIDDEN = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]];
+        building('hidden1', HIDDEN, 44);
+        building('hidden2', HIDDEN, 44, { hidden: [[0, 0, 0]], reveal: true });
+
+        // --- More examples: 4, 5 and 8 cubes ---
+        building('ex1', [[0, 0, 0], [0, 1, 0], [0, 2, 0], [0, 1, 1]], 34);
+        building('ex2', [[0, 0, 0], [0, 1, 0], [0, 2, 0], [0, 0, 1], [0, 1, 1]], 34);
+        const CUBE8 = [];
+        for (let x = 0; x < 2; x++) for (let y = 0; y < 2; y++) for (let z = 0; z < 2; z++) CUBE8.push([x, y, z]);
+        building('ex3', CUBE8, 34);
+
+        // --- Problems ---
+        building('p1', [[0, 0, 0], [0, 1, 0], [0, 2, 0], [1, 0, 0], [1, 1, 0], [1, 2, 0], [0, 0, 1], [0, 1, 1]], 30);
+        building('p2', [[0, 0, 0], [0, 0, 1], [0, 0, 2], [0, 1, 0], [0, 1, 1], [0, 2, 0]], 30);
+        building('p3', [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 2, 0], [0, 0, 1], [0, 0, 2]], 30);
+        building('p5', [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1]], 34);
+    </script>
+</body>
+</html>

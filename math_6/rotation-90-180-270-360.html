@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rotation by 90°, 180°, 270° and 360°</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        ol li { margin-bottom: 1em; font-size: 1.2em; }
+        ol { list-style: none; counter-reset: problem; padding-left: 1em; }
+        ol li { counter-increment: problem; }
+        ol li::before { content: counter(problem) ")\00a0\00a0"; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .rules { background: #f5f5f5; padding: 0.5em 1em; border-radius: 6px; }
+        .figs { display: flex; flex-wrap: wrap; gap: 1.5em; justify-content: center; margin: 1em 0; }
+        figure { margin: 0; text-align: center; }
+        figure svg { max-width: 100%; height: auto; }
+        figcaption { font-size: 0.95em; color: #333; max-width: 360px; margin: 0.3em auto 0; }
+        @media print { iframe, .back { display: none; } }
+    </style>
+</head>
+
+<body>
+    <h1>Rotation by 90°, 180°, 270° and 360°</h1>
+
+    <iframe
+        src="https://player.vimeo.com/video/1255315747?autoplay=0&loop=1&muted=0"
+        width="800"
+        height="450"
+        style="border:0;"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <div class="rules">
+        <p><strong>What a rotation is:</strong> a figure turns around a fixed point $O$, called the <strong>centre</strong> of rotation.</p>
+        <p>To describe a rotation you need three things:</p>
+        <p>
+            the <strong>centre</strong> $O$ &nbsp;•&nbsp;
+            the <strong>angle</strong> &nbsp;•&nbsp;
+            the <strong>direction</strong>
+        </p>
+        <p>In this lesson all turns go <strong>counterclockwise</strong>, the opposite way to the hands of a clock.</p>
+    </div>
+
+    <h2>Angles of a turn</h2>
+
+    <div class="figs">
+        <figure><div id="pie90"></div><figcaption>$90^\circ$ — a quarter turn</figcaption></figure>
+        <figure><div id="pie180"></div><figcaption>$180^\circ$ — a half turn</figcaption></figure>
+        <figure><div id="pie270"></div><figcaption>$270^\circ$ — three quarters of a turn</figcaption></figure>
+        <figure><div id="pie360"></div><figcaption>$360^\circ$ — a full turn</figcaption></figure>
+    </div>
+
+    <p>A turn of $360^\circ$ brings the figure back to where it started.</p>
+
+    <h2>Rotations on a grid</h2>
+
+    <p>Triangle $ABC$ turns around $O$. Watch point $B$: it starts <strong>4 right</strong> of $O$.
+       The arc shows the angle of the turn. The dashed lines show that $B$ and its new position $B'$
+       are the same distance from $O$. Every point of the triangle stays the same distance from $O$.</p>
+
+    <div class="figs">
+        <figure>
+            <div id="rot90"></div>
+            <figcaption><strong>$90^\circ$:</strong> $B$ goes from 4 right of $O$ to <strong>4 up</strong>.</figcaption>
+        </figure>
+        <figure>
+            <div id="rot180"></div>
+            <figcaption><strong>$180^\circ$:</strong> $B$ goes from 4 right to <strong>4 left</strong>. The triangle ends up upside down.</figcaption>
+        </figure>
+        <figure>
+            <div id="rot270"></div>
+            <figcaption><strong>$270^\circ$:</strong> $B$ goes from 4 right to <strong>4 down</strong>.</figcaption>
+        </figure>
+    </div>
+
+    <div class="rules">
+        <p><strong>Good to know:</strong> $270^\circ$ counterclockwise is the same as $90^\circ$ clockwise.
+           Both turns end in the same place.</p>
+    </div>
+
+    <h2>All together</h2>
+
+    <div class="figs">
+        <figure>
+            <div id="pinwheel"></div>
+            <figcaption>The original triangle (blue) and its turns by $90^\circ$ (green), $180^\circ$ (orange)
+                and $270^\circ$ (purple) make a pinwheel.</figcaption>
+        </figure>
+    </div>
+
+    <p>All four triangles have the same <strong>size</strong> and the same <strong>shape</strong>.
+       A rotation only makes the figure point a new way.</p>
+
+    <h2>More examples</h2>
+
+    <div class="figs">
+        <figure><div id="ex1"></div><figcaption>3 right, turned $90^\circ$ → <strong>3 up</strong></figcaption></figure>
+        <figure><div id="ex2"></div><figcaption>2 up, turned $180^\circ$ → <strong>2 down</strong></figcaption></figure>
+        <figure><div id="ex3"></div><figcaption>4 right, turned $270^\circ$ → <strong>4 down</strong></figcaption></figure>
+    </div>
+
+    <h2 id="problems">Problems</h2>
+    <p>All turns are counterclockwise around $O$, unless the problem says otherwise.</p>
+
+    <ol>
+        <li>A point is 5 right of $O$. It is turned $90^\circ$. Where does it end up?</li>
+        <li>A point is 3 up from $O$. It is turned $90^\circ$. Where does it end up?</li>
+        <li>A point is 2 left of $O$. It is turned $180^\circ$. Where does it end up?</li>
+        <li>A point is 4 down from $O$. It is turned $90^\circ$. Where does it end up?</li>
+        <li>A point is 1 right of $O$. It is turned $270^\circ$. Where does it end up?</li>
+        <li>A point is 6 up from $O$. It is turned $270^\circ$. Where does it end up?</li>
+        <li>A point is 5 right of $O$. It is turned $360^\circ$. Where does it end up?</li>
+        <li>A point moves from 2 right of $O$ to 2 left of $O$. By what angle was it turned?</li>
+        <li>A point is turned $90^\circ$ <strong>clockwise</strong>. Which counterclockwise turn gives the same result?</li>
+        <li>On squared paper, mark $O$ and draw a triangle with corners 1 right of $O$, 3 right of $O$,
+            and 3 right and 2 up from $O$. Draw the triangle after turns of $90^\circ$, $180^\circ$ and $270^\circ$ around $O$.</li>
+    </ol>
+
+    <script>
+        const NS = 'http://www.w3.org/2000/svg';
+        const COLORS = { 0: '#1f5fbf', 90: '#2e8b2e', 180: '#e67e00', 270: '#8e44ad' };
+        const FILLS  = { 0: '#cfe3ff', 90: '#d4f2d4', 180: '#ffe3c2', 270: '#ead7f5' };
+
+        function el(tag, attrs, parent) {
+            const e = document.createElementNS(NS, tag);
+            for (const k in attrs) e.setAttribute(k, attrs[k]);
+            if (parent) parent.appendChild(e);
+            return e;
+        }
+
+        function text(parent, x, y, str, attrs) {
+            const t = el('text', Object.assign({ x, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle' }, attrs || {}), parent);
+            t.textContent = str;
+            return t;
+        }
+
+        // Counterclockwise rotation by 0, 90, 180 or 270 degrees around the origin.
+        function rot([x, y], deg) {
+            if (deg === 90) return [-y, x];
+            if (deg === 180) return [-x, -y];
+            if (deg === 270) return [y, -x];
+            return [x, y];
+        }
+
+        function makeGrid(id, n, unit) {
+            const size = (2 * n + 2) * unit;
+            const c = size / 2;
+            const svg = el('svg', {
+                viewBox: `0 0 ${size} ${size}`, width: size, height: size,
+                'font-family': 'sans-serif', 'font-size': Math.max(12, Math.round(unit * 0.55))
+            });
+            const defs = el('defs', {}, svg);
+            for (const deg of [90, 180, 270]) {
+                const m = el('marker', {
+                    id: `${id}-tip-${deg}`, viewBox: '0 0 10 10', refX: 8, refY: 5,
+                    markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse'
+                }, defs);
+                el('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: COLORS[deg] }, m);
+            }
+            const P = (x, y) => [c + x * unit, c - y * unit];
+            for (let i = -n; i <= n; i++) {
+                const [gx] = P(i, 0), [, gy] = P(0, i);
+                el('line', { x1: gx, y1: unit, x2: gx, y2: size - unit, stroke: '#e2e2e2' }, svg);
+                el('line', { x1: unit, y1: gy, x2: size - unit, y2: gy, stroke: '#e2e2e2' }, svg);
+            }
+            el('line', { x1: unit, y1: c, x2: size - unit, y2: c, stroke: '#999', 'stroke-width': 1.5 }, svg);
+            el('line', { x1: c, y1: unit, x2: c, y2: size - unit, stroke: '#999', 'stroke-width': 1.5 }, svg);
+            document.getElementById(id).appendChild(svg);
+            return { svg, P, unit, id };
+        }
+
+        function drawO(g) {
+            const [ox, oy] = g.P(0, 0);
+            el('circle', { cx: ox, cy: oy, r: 4, fill: '#000' }, g.svg);
+            text(g.svg, ox - g.unit * 0.4, oy + g.unit * 0.45, 'O', { 'font-weight': 'bold' });
+        }
+
+        function drawTriangle(g, pts, deg, labels) {
+            const color = COLORS[deg];
+            const px = pts.map(p => g.P(...p));
+            el('polygon', { points: px.map(p => p.join(',')).join(' '), fill: FILLS[deg], stroke: color, 'stroke-width': 2 }, g.svg);
+            const cx = px.reduce((s, p) => s + p[0], 0) / 3, cy = px.reduce((s, p) => s + p[1], 0) / 3;
+            px.forEach(([x, y], i) => {
+                el('circle', { cx: x, cy: y, r: 3, fill: color }, g.svg);
+                if (labels) {
+                    const dx = x - cx, dy = y - cy, len = Math.hypot(dx, dy) || 1;
+                    text(g.svg, x + dx / len * g.unit * 0.55, y + dy / len * g.unit * 0.55, labels[i],
+                         { fill: color, 'font-weight': 'bold' });
+                }
+            });
+        }
+
+        // Arc around O from point p, turning counterclockwise by deg.
+        function drawArc(g, p, deg) {
+            const r = Math.hypot(p[0], p[1]) * g.unit;
+            const [sx, sy] = g.P(...p);
+            const [ex, ey] = g.P(...rot(p, deg));
+            const large = deg > 180 ? 1 : 0;
+            el('path', {
+                d: `M ${sx} ${sy} A ${r} ${r} 0 ${large} 0 ${ex} ${ey}`,
+                fill: 'none', stroke: COLORS[deg], 'stroke-width': 2, 'stroke-dasharray': '6 4',
+                'marker-end': `url(#${g.id}-tip-${deg})`
+            }, g.svg);
+        }
+
+        function drawRadius(g, p) {
+            const [ox, oy] = g.P(0, 0), [x, y] = g.P(...p);
+            el('line', { x1: ox, y1: oy, x2: x, y2: y, stroke: '#555', 'stroke-width': 1.5, 'stroke-dasharray': '3 3' }, g.svg);
+        }
+
+        // Pie circles for the angles of a turn.
+        function pie(id, deg) {
+            const s = 120, c = s / 2, r = 45;
+            const svg = el('svg', { viewBox: `0 0 ${s} ${s}`, width: s, height: s });
+            el('circle', { cx: c, cy: c, r, fill: '#fff', stroke: '#333', 'stroke-width': 2 }, svg);
+            if (deg === 360) {
+                el('circle', { cx: c, cy: c, r, fill: '#7fb3ff', stroke: '#1f5fbf', 'stroke-width': 2 }, svg);
+            } else {
+                const a = deg * Math.PI / 180;
+                const ex = c + r * Math.cos(a), ey = c - r * Math.sin(a);
+                el('path', {
+                    d: `M ${c} ${c} L ${c + r} ${c} A ${r} ${r} 0 ${deg > 180 ? 1 : 0} 0 ${ex} ${ey} Z`,
+                    fill: '#7fb3ff', stroke: '#1f5fbf', 'stroke-width': 2
+                }, svg);
+            }
+            el('line', { x1: c, y1: c, x2: c + r, y2: c, stroke: '#333', 'stroke-width': 2 }, svg);
+            el('circle', { cx: c, cy: c, r: 3, fill: '#000' }, svg);
+            document.getElementById(id).appendChild(svg);
+        }
+
+        // Triangle ABC: A(1, 0), B(4, 0), C(2, 2).
+        const TRI = [[1, 0], [4, 0], [2, 2]];
+        const B = TRI[1];
+
+        [90, 180, 270, 360].forEach(d => pie('pie' + d, d));
+
+        for (const deg of [90, 180, 270]) {
+            const g = makeGrid('rot' + deg, 5, 30);
+            drawTriangle(g, TRI, 0, ['A', 'B', 'C']);
+            drawTriangle(g, TRI.map(p => rot(p, deg)), deg, ["A'", "B'", "C'"]);
+            drawRadius(g, B);
+            drawRadius(g, rot(B, deg));
+            drawArc(g, B, deg);
+            drawO(g);
+        }
+
+        const pw = makeGrid('pinwheel', 5, 36);
+        for (const deg of [0, 90, 180, 270]) drawTriangle(pw, TRI.map(p => rot(p, deg)), deg, null);
+        drawO(pw);
+
+        // Your-turn examples: one point, its turn, and where it ends up.
+        [['ex1', [3, 0], 90], ['ex2', [0, 2], 180], ['ex3', [4, 0], 270]].forEach(([id, p, deg]) => {
+            const g = makeGrid(id, 4, 24);
+            drawRadius(g, p);
+            drawRadius(g, rot(p, deg));
+            drawArc(g, p, deg);
+            const [sx, sy] = g.P(...p), [ex, ey] = g.P(...rot(p, deg));
+            el('circle', { cx: sx, cy: sy, r: 5, fill: COLORS[0] }, g.svg);
+            el('circle', { cx: ex, cy: ey, r: 5, fill: COLORS[deg] }, g.svg);
+            drawO(g);
+        });
+    </script>
+</body>
+</html>

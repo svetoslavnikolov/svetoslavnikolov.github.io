@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mirroring (Reflection)</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        ol li { margin-bottom: 1em; font-size: 1.2em; }
+        ol { list-style: none; counter-reset: problem; padding-left: 1em; }
+        ol li { counter-increment: problem; }
+        ol li::before { content: counter(problem) ")\00a0\00a0"; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .rules { background: #f5f5f5; padding: 0.5em 1em; border-radius: 6px; }
+        .figs { display: flex; flex-wrap: wrap; gap: 1.5em; justify-content: center; margin: 1em 0; }
+        figure { margin: 0; text-align: center; }
+        figure svg { max-width: 100%; height: auto; }
+        figcaption { font-size: 0.95em; color: #333; max-width: 380px; margin: 0.3em auto 0; }
+        .two-col { display: flex; flex-wrap: wrap; gap: 1em; }
+        .two-col > div { flex: 1 1 300px; border: 1px solid #ccc; border-radius: 6px; padding: 0.5em 1em; }
+        @media print { iframe, .back { display: none; } }
+    </style>
+</head>
+
+<body>
+    <h1>Mirroring (Reflection)</h1>
+
+    <iframe
+        src="https://player.vimeo.com/video/1255318620?autoplay=0&loop=1&muted=0"
+        width="800"
+        height="450"
+        style="border:0;"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <div class="rules">
+        <p><strong>What mirroring is:</strong> a shape <strong>flips over</strong> the mirror line,
+           like a page turning in a book.</p>
+        <p><strong>The rule:</strong> each point goes <strong>straight across</strong> the mirror line,
+           at a <strong>right angle</strong> to it, and ends up the <strong>same number of squares</strong>
+           on the other side. So 3 squares left of the line becomes 3 squares right of it.</p>
+    </div>
+
+    <h2>Vertical mirror line</h2>
+
+    <p>Take one corner at a time. Count the squares from the corner to the mirror line,
+       then count the same number of squares on the other side. Do this for $A$, $B$ and $C$,
+       then join $A'$, $B'$ and $C'$.</p>
+
+    <div class="figs">
+        <figure>
+            <div id="vertical"></div>
+            <figcaption>$A$ is 4 squares left of the line, so $A'$ is 4 squares right of it.
+                $B$: 1 and 1. $C$: 3 and 3. The new triangle points the other way.</figcaption>
+        </figure>
+    </div>
+
+    <h2>Horizontal mirror line</h2>
+
+    <p>With a horizontal mirror line the points go straight <strong>down</strong> (or up) across the line.</p>
+
+    <div class="figs">
+        <figure>
+            <div id="horizontal"></div>
+            <figcaption>$A$ is 1 square above the line, $B$ is 2 and $C$ is 4.
+                Their images are the same number of squares below it. The triangle ends up upside down.</figcaption>
+        </figure>
+    </div>
+
+    <h2>What stays the same and what changes</h2>
+
+    <div class="two-col">
+        <div>
+            <p><strong>Stays the same</strong></p>
+            <ul>
+                <li>the size</li>
+                <li>the shape</li>
+                <li>every point's distance from the mirror line</li>
+            </ul>
+        </div>
+        <div>
+            <p><strong>Changes</strong></p>
+            <ul>
+                <li>the shape is flipped: it points the other way</li>
+            </ul>
+            <p>A point <strong>on</strong> the mirror line does not move.</p>
+        </div>
+    </div>
+
+    <h2>Symmetry</h2>
+
+    <p>A shape is <strong>symmetric</strong> when it has a line of symmetry: fold it along that line
+       and the two halves match exactly. Each half is the mirror image of the other.</p>
+
+    <div class="figs">
+        <figure><div id="house"></div><figcaption>House</figcaption></figure>
+        <figure><div id="heart"></div><figcaption>Heart</figcaption></figure>
+        <figure><div id="letterA"></div><figcaption>The letter A</figcaption></figure>
+    </div>
+
+    <h2>More examples</h2>
+
+    <div class="figs">
+        <figure><div id="ex1"></div><figcaption>3 squares left of the line → <strong>3 squares right</strong></figcaption></figure>
+        <figure><div id="ex2"></div><figcaption>1 square above the line → <strong>1 square below</strong></figcaption></figure>
+        <figure><div id="ex3"></div><figcaption>A point on the line → <strong>stays where it is</strong></figcaption></figure>
+    </div>
+
+    <h2 id="problems">Problems</h2>
+
+    <ol>
+        <li>A point is 5 squares left of a vertical mirror line. Where is its mirror image?</li>
+        <li>A point is 2 squares right of a vertical mirror line. Where is its mirror image?</li>
+        <li>A point is 4 squares below a horizontal mirror line. Where is its mirror image?</li>
+        <li>A point is 6 squares above a horizontal mirror line. Where is its mirror image?</li>
+        <li>A point lies on the mirror line. Where is its mirror image?</li>
+        <li>The mirror line is the vertical line through $x = 5$. Mirror the point $(2,\ 3)$.</li>
+        <li>The mirror line is the horizontal line through $y = 4$. Mirror the point $(6,\ 7)$.</li>
+        <li>The mirror line is the vertical line through $x = 5$. Mirror the triangle $A(1,\ 1)$, $B(3,\ 1)$, $C(1,\ 4)$.
+            Find $A'$, $B'$ and $C'$, then draw both triangles on squared paper.</li>
+        <li>A point and its mirror image are 8 squares apart, on opposite sides of a vertical mirror line.
+            How far is the point from the mirror line?</li>
+        <li>Which of these letters have a vertical line of symmetry: A, B, H, M, N, S, T? Draw the line on each one.</li>
+    </ol>
+
+    <script>
+        const NS = 'http://www.w3.org/2000/svg';
+        const BLUE = '#1f5fbf', BLUE_FILL = '#cfe3ff';
+        const GREEN = '#2e8b2e', GREEN_FILL = '#d4f2d4';
+        const MIRROR = '#d62728', GREY = '#555';
+
+        function el(tag, attrs, parent) {
+            const e = document.createElementNS(NS, tag);
+            for (const k in attrs) e.setAttribute(k, attrs[k]);
+            if (parent) parent.appendChild(e);
+            return e;
+        }
+
+        function text(parent, x, y, str, attrs) {
+            const t = el('text', Object.assign({ x, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle' }, attrs || {}), parent);
+            t.textContent = str;
+            return t;
+        }
+
+        function newSvg(id, w, h) {
+            const svg = el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, 'font-family': 'sans-serif' });
+            document.getElementById(id).appendChild(svg);
+            return svg;
+        }
+
+        // Squared grid w x h squares; (0, 0) is the bottom-left corner.
+        function makeGrid(id, w, h, unit) {
+            const svg = newSvg(id, (w + 2) * unit, (h + 2) * unit);
+            svg.setAttribute('font-size', Math.max(12, Math.round(unit * 0.5)));
+            const P = (x, y) => [unit + x * unit, unit + (h - y) * unit];
+            for (let i = 0; i <= w; i++) {
+                const [x] = P(i, 0);
+                el('line', { x1: x, y1: unit, x2: x, y2: unit + h * unit, stroke: '#e2e2e2' }, svg);
+            }
+            for (let j = 0; j <= h; j++) {
+                const [, y] = P(0, j);
+                el('line', { x1: unit, y1: y, x2: unit + w * unit, y2: y, stroke: '#e2e2e2' }, svg);
+            }
+            return { svg, P, unit, w, h };
+        }
+
+        function mirrorLine(g, kind, m) {
+            const [x1, y1] = kind === 'v' ? g.P(m, -0.4) : g.P(-0.4, m);
+            const [x2, y2] = kind === 'v' ? g.P(m, g.h + 0.4) : g.P(g.w + 0.4, m);
+            el('line', { x1, y1, x2, y2, stroke: MIRROR, 'stroke-width': 3 }, g.svg);
+        }
+
+        function reflect([x, y], kind, m) {
+            return kind === 'v' ? [2 * m - x, y] : [x, 2 * m - y];
+        }
+
+        function triangle(g, pts, stroke, fill, labels) {
+            const px = pts.map(p => g.P(...p));
+            el('polygon', { points: px.map(p => p.join(',')).join(' '), fill, stroke, 'stroke-width': 2 }, g.svg);
+            const cx = px.reduce((s, p) => s + p[0], 0) / 3, cy = px.reduce((s, p) => s + p[1], 0) / 3;
+            px.forEach(([x, y], i) => {
+                el('circle', { cx: x, cy: y, r: 3.5, fill: stroke }, g.svg);
+                const dx = x - cx, dy = y - cy, len = Math.hypot(dx, dy) || 1;
+                text(g.svg, x + dx / len * g.unit * 0.5, y + dy / len * g.unit * 0.5, labels[i],
+                     { fill: stroke, 'font-weight': 'bold' });
+            });
+        }
+
+        // Dashed path from a point straight across the mirror line to its image,
+        // with a right-angle mark and the number of squares on each side.
+        function crossing(g, p, kind, m) {
+            const q = reflect(p, kind, m);
+            const [x1, y1] = g.P(...p), [x2, y2] = g.P(...q);
+            el('line', { x1, y1, x2, y2, stroke: GREY, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, g.svg);
+            const at = kind === 'v' ? g.P(m, p[1]) : g.P(p[0], m);
+            const s = g.unit * 0.28;
+            el('path', { d: `M ${at[0] + s} ${at[1]} L ${at[0] + s} ${at[1] - s} L ${at[0]} ${at[1] - s}`,
+                         fill: 'none', stroke: GREY, 'stroke-width': 1.2 }, g.svg);
+            const d = Math.abs(kind === 'v' ? p[0] - m : p[1] - m);
+            const off = g.unit * 0.3;
+            if (kind === 'v') {
+                text(g.svg, (x1 + at[0]) / 2, y1 - off, d, { fill: GREY });
+                text(g.svg, (x2 + at[0]) / 2, y2 - off, d, { fill: GREY });
+            } else {
+                text(g.svg, x1 + off, (y1 + at[1]) / 2, d, { fill: GREY, 'text-anchor': 'start' });
+                text(g.svg, x2 + off, (y2 + at[1]) / 2, d, { fill: GREY, 'text-anchor': 'start' });
+            }
+        }
+
+        function mirrorFigure(id, w, h, unit, kind, m, tri) {
+            const g = makeGrid(id, w, h, unit);
+            const img = tri.map(p => reflect(p, kind, m));
+            triangle(g, tri, BLUE, BLUE_FILL, ['A', 'B', 'C']);
+            triangle(g, img, GREEN, GREEN_FILL, ["A'", "B'", "C'"]);
+            tri.forEach(p => crossing(g, p, kind, m));
+            mirrorLine(g, kind, m);
+        }
+
+        // Vertical line x = 5: A(1, 1), B(4, 2), C(2, 4).
+        mirrorFigure('vertical', 10, 5, 34, 'v', 5, [[1, 1], [4, 2], [2, 4]]);
+        // Horizontal line y = 4: A(1, 5), B(4, 6), C(2, 8).
+        mirrorFigure('horizontal', 8, 8, 30, 'h', 4, [[1, 5], [4, 6], [2, 8]]);
+
+        // Your-turn examples on small grids.
+        function pointExample(id, w, h, kind, m, p) {
+            const g = makeGrid(id, w, h, 24);
+            const q = reflect(p, kind, m);
+            if (p[0] !== q[0] || p[1] !== q[1]) crossing(g, p, kind, m);
+            mirrorLine(g, kind, m);
+            const [x1, y1] = g.P(...p), [x2, y2] = g.P(...q);
+            el('circle', { cx: x1, cy: y1, r: 6, fill: BLUE }, g.svg);
+            el('circle', { cx: x2, cy: y2, r: 9, fill: 'none', stroke: GREEN, 'stroke-width': 3 }, g.svg);
+        }
+        pointExample('ex1', 8, 4, 'v', 4, [1, 2]);
+        pointExample('ex2', 6, 4, 'h', 2, [3, 3]);
+        pointExample('ex3', 6, 4, 'v', 3, [3, 2]);
+
+        // Symmetry pictures, each with its line of symmetry (dashed red).
+        function symmetryLine(svg, x, y1, y2) {
+            el('line', { x1: x, y1, x2: x, y2, stroke: MIRROR, 'stroke-width': 2.5, 'stroke-dasharray': '8 5' }, svg);
+        }
+
+        const house = newSvg('house', 140, 170);
+        el('polygon', { points: '20,155 120,155 120,85 70,30 20,85', fill: '#ffe3c2', stroke: '#b35c00', 'stroke-width': 2 }, house);
+        el('rect', { x: 58, y: 115, width: 24, height: 40, fill: '#fff', stroke: '#b35c00', 'stroke-width': 2 }, house);
+        el('rect', { x: 30, y: 95, width: 18, height: 18, fill: '#fff', stroke: '#b35c00', 'stroke-width': 2 }, house);
+        el('rect', { x: 92, y: 95, width: 18, height: 18, fill: '#fff', stroke: '#b35c00', 'stroke-width': 2 }, house);
+        symmetryLine(house, 70, 12, 165);
+
+        const heart = newSvg('heart', 140, 170);
+        el('path', { d: 'M 70 145 C 15 105, 5 55, 40 40 C 58 33, 70 45, 70 60 C 70 45, 82 33, 100 40 C 135 55, 125 105, 70 145 Z',
+                     fill: '#ffd0d6', stroke: '#c2185b', 'stroke-width': 2 }, heart);
+        symmetryLine(heart, 70, 15, 165);
+
+        const letterA = newSvg('letterA', 140, 170);
+        text(letterA, 70, 92, 'A', { 'font-size': 130, 'font-weight': 'bold', fill: '#cfe3ff', stroke: BLUE, 'stroke-width': 2 });
+        symmetryLine(letterA, 70, 12, 165);
+    </script>
+</body>
+</html>
