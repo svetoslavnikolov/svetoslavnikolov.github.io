@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adding and Subtracting Fractions</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        ol li { margin-bottom: 1em; font-size: 1.2em; }
+        ol { list-style: none; counter-reset: problem; padding-left: 1em; }
+        ol li { counter-increment: problem; }
+        ol li::before { content: counter(problem) ")\00a0\00a0"; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .rules { background: #f5f5f5; padding: 0.5em 1em; border-radius: 6px; }
+        .examples { display: flex; flex-wrap: wrap; gap: 1em; }
+        .example { flex: 1 1 380px; border: 1px solid #ccc; border-radius: 6px; padding: 0.5em 1em; }
+        @media print { iframe, .back { display: none; } }
+    </style>
+</head>
+
+<body>
+    <h1>Adding and Subtracting Fractions</h1>
+
+    <iframe
+        src="https://player.vimeo.com/video/1255382945?autoplay=0&loop=1&muted=0"
+        width="800"
+        height="450"
+        style="border:0;"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <div class="rules">
+        <p><strong>Same bottom number: add (or subtract) the tops, keep the bottom.</strong></p>
+        <p>$\dfrac{1}{5} + \dfrac{2}{5} = \dfrac{3}{5}$ &nbsp;&nbsp; Never add the bottoms: $\dfrac{1}{5} + \dfrac{2}{5} \neq \dfrac{3}{10}$</p>
+        <p><strong>Different bottom numbers: make the pieces the same size first.</strong>
+           Find a common denominator. Multiply the top and the bottom of each fraction by the same number.</p>
+        <p>$\dfrac{1}{3} + \dfrac{1}{4} = \dfrac{1 \cdot 4}{3 \cdot 4} + \dfrac{1 \cdot 3}{4 \cdot 3} = \dfrac{4}{12} + \dfrac{3}{12} = \dfrac{7}{12}$</p>
+        <p><strong>Simplify at the end:</strong> divide the top and the bottom by the same number.
+           $\;\dfrac{2}{6} = \dfrac{2 : 2}{6 : 2} = \dfrac{1}{3}$</p>
+    </div>
+
+    <h2>Examples</h2>
+
+    <div class="examples">
+        <div class="example">
+            <p><strong>Example 1.</strong> Same bottom number</p>
+            \[
+            \begin{aligned}
+                \frac{1}{5} + \frac{2}{5} &= \frac{1 + 2}{5} = \frac{3}{5} \\[0.5em]
+                \frac{5}{8} - \frac{2}{8} &= \frac{5 - 2}{8} = \frac{3}{8}
+            \end{aligned}
+            \]
+        </div>
+
+        <div class="example">
+            <p><strong>Example 2.</strong> One bottom fits into the other</p>
+            \[
+            \begin{aligned}
+                \frac{1}{2} + \frac{1}{4} &= \frac{1 \cdot 2}{2 \cdot 2} + \frac{1}{4} \\
+                &= \frac{2}{4} + \frac{1}{4} \\
+                &= \frac{3}{4}
+            \end{aligned}
+            \]
+        </div>
+
+        <div class="example">
+            <p><strong>Example 3.</strong> Subtracting with different bottom numbers</p>
+            \[
+            \begin{aligned}
+                \frac{2}{3} - \frac{1}{2} &= \frac{2 \cdot 2}{3 \cdot 2} - \frac{1 \cdot 3}{2 \cdot 3} \\
+                &= \frac{4}{6} - \frac{3}{6} \\
+                &= \frac{1}{6}
+            \end{aligned}
+            \]
+        </div>
+
+        <div class="example">
+            <p><strong>Example 4.</strong> Simplifying the answer</p>
+            \[
+            \begin{aligned}
+                \frac{1}{6} + \frac{1}{6} &= \frac{2}{6} \\
+                &= \frac{2 : 2}{6 : 2} \\
+                &= \frac{1}{3}
+            \end{aligned}
+            \]
+        </div>
+    </div>
+
+    <h2>Problems</h2>
+    <p>Add or subtract. Simplify the answer if possible:</p>
+
+    <ol>
+        <li>$\dfrac{1}{7} + \dfrac{3}{7}$</li>
+        <li>$\dfrac{2}{9} + \dfrac{5}{9}$</li>
+        <li>$\dfrac{3}{11} + \dfrac{4}{11}$</li>
+        <li>$\dfrac{7}{8} - \dfrac{3}{8}$</li>
+        <li>$\dfrac{9}{10} - \dfrac{4}{10}$</li>
+        <li>$\dfrac{5}{6} - \dfrac{1}{6}$</li>
+        <li>$\dfrac{3}{8} + \dfrac{1}{8}$</li>
+        <li>$\dfrac{1}{2} + \dfrac{1}{6}$</li>
+        <li>$\dfrac{1}{3} + \dfrac{1}{6}$</li>
+        <li>$\dfrac{3}{4} - \dfrac{1}{8}$</li>
+        <li>$\dfrac{5}{6} - \dfrac{1}{3}$</li>
+        <li>$\dfrac{1}{2} + \dfrac{1}{5}$</li>
+        <li>$\dfrac{2}{3} + \dfrac{1}{4}$</li>
+        <li>$\dfrac{3}{5} - \dfrac{1}{4}$</li>
+        <li>$\dfrac{4}{5} - \dfrac{1}{2}$</li>
+        <li>$\dfrac{1}{4} + \dfrac{1}{6}$</li>
+        <li>$\dfrac{5}{6} - \dfrac{3}{4}$</li>
+        <li>$\dfrac{2}{3} - \dfrac{1}{6}$</li>
+        <li>$\dfrac{1}{2} + \dfrac{1}{3} + \dfrac{1}{6}$</li>
+        <li>$\dfrac{3}{4} + \dfrac{1}{6} - \dfrac{1}{3}$</li>
+    </ol>
+</body>
+</html>

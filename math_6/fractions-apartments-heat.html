@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fractions: Sharing the Heating Bill</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        ol li { margin-bottom: 1em; font-size: 1.2em; }
+        ol { list-style: none; counter-reset: problem; padding-left: 1em; }
+        ol li { counter-increment: problem; }
+        ol li::before { content: counter(problem) ")\00a0\00a0"; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .rules { background: #f5f5f5; padding: 0.5em 1em; border-radius: 6px; }
+        .examples { display: flex; flex-wrap: wrap; gap: 1em; }
+        .example { flex: 1 1 380px; border: 1px solid #ccc; border-radius: 6px; padding: 0.5em 1em; }
+        .building { display: flex; align-items: flex-end; gap: 6px; margin: 1em 0; }
+        .apt { height: 70px; border: 2px solid #333; border-radius: 4px; display: flex; flex-direction: column;
+               align-items: center; justify-content: center; font-weight: bold; background: #e8f0fe; }
+        .apt.big { background: #fde7d4; }
+        .apt small { font-weight: normal; }
+        @media print { iframe, .back { display: none; } }
+    </style>
+</head>
+
+<body>
+    <h1>Fractions: Sharing the Heating Bill</h1>
+
+    <iframe
+        src="https://player.vimeo.com/video/1255387312?autoplay=0&loop=1&muted=0"
+        width="800"
+        height="450"
+        style="border:0;"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <h2>The problem</h2>
+    <p>There are 5 apartments. They pay for heat based on their size.
+       3 apartments (A, B and C) are 80 m². 2 apartments (D and E) are 120 m².
+       The total bill is 3000 DKK. How much does each apartment pay?</p>
+
+    <div class="building">
+        <div class="apt" style="width: 80px;">A<small>80 m²</small></div>
+        <div class="apt" style="width: 80px;">B<small>80 m²</small></div>
+        <div class="apt" style="width: 80px;">C<small>80 m²</small></div>
+        <div class="apt big" style="width: 120px;">D<small>120 m²</small></div>
+        <div class="apt big" style="width: 120px;">E<small>120 m²</small></div>
+    </div>
+
+    <div class="rules">
+        <p><strong>The method: fraction of a whole.</strong>
+           Find each apartment's fraction of the whole building, then take that fraction of the bill.</p>
+        <p>
+            1. <strong>Understand:</strong> what do we know, and what do we need to find? <br>
+            2. <strong>Plan:</strong> whole → fraction for each part → fraction of the bill. <br>
+            3. <strong>Calculate.</strong> <br>
+            4. <strong>Check:</strong> the fractions add up to 1, and the money adds up to the bill. <br>
+            5. <strong>Answer</strong> with a sentence.
+        </p>
+    </div>
+
+    <h2>Solution</h2>
+
+    <div class="examples">
+        <div class="example">
+            <p><strong>Step 1. Understand</strong></p>
+            <p><em>We know:</em> 3 apartments of 80 m², 2 apartments of 120 m², the bill is 3000 DKK.</p>
+            <p><em>We need to find:</em> how much each apartment pays.</p>
+            <p>Bigger apartments should pay more.</p>
+        </div>
+
+        <div class="example">
+            <p><strong>Step 2. Plan</strong></p>
+            <p>Find the whole (the total area). <br>
+               Find each apartment's fraction of the whole. <br>
+               Take that fraction of 3000 DKK.</p>
+        </div>
+
+        <div class="example">
+            <p><strong>Step 3. Calculate</strong></p>
+            <p>The whole:</p>
+            \[ 3 \cdot 80 + 2 \cdot 120 = 240 + 240 = 480 \text{ m}^2 \]
+            <p>The fractions:</p>
+            \[
+            \begin{aligned}
+                \text{A: } \frac{80}{480} &= \frac{80 : 80}{480 : 80} = \frac{1}{6} \\[0.5em]
+                \text{D: } \frac{120}{480} &= \frac{120 : 120}{480 : 120} = \frac{1}{4}
+            \end{aligned}
+            \]
+            <p>The money:</p>
+            \[
+            \begin{aligned}
+                \frac{1}{6} \text{ of } 3000 &= 3000 : 6 = 500 \text{ DKK} \\[0.5em]
+                \frac{1}{4} \text{ of } 3000 &= 3000 : 4 = 750 \text{ DKK}
+            \end{aligned}
+            \]
+        </div>
+
+        <div class="example">
+            <p><strong>Step 4. Check</strong></p>
+            <p>The fractions make one whole:</p>
+            \[ \frac{1}{6} + \frac{1}{6} + \frac{1}{6} + \frac{1}{4} + \frac{1}{4} = \frac{3}{6} + \frac{2}{4} = \frac{1}{2} + \frac{1}{2} = 1 \]
+            <p>The money adds up to the bill:</p>
+            \[ 3 \cdot 500 + 2 \cdot 750 = 1500 + 1500 = 3000 \text{ DKK} \; ✓ \]
+
+            <p><strong>Step 5. Answer</strong></p>
+            <p>A, B and C each pay 500 DKK. D and E each pay 750 DKK.</p>
+        </div>
+    </div>
+
+    <h2>Problems</h2>
+    <p>Use the 5 steps. Find each apartment's fraction of the whole, then its share of the bill:</p>
+
+    <ol>
+        <li>4 apartments share a heating bill of 1800 DKK. A and B are 50 m². C and D are 100 m².
+            How much does each apartment pay?</li>
+        <li>3 apartments share a heating bill of 2400 DKK. A and B are 60 m². C is 120 m².
+            How much does each apartment pay?</li>
+        <li>3 apartments share a heating bill of 2700 DKK. A is 50 m², B is 100 m² and C is 150 m².
+            How much does each apartment pay?</li>
+        <li>5 apartments share a heating bill of 4200 DKK. A, B, C and D are 100 m². E is 200 m².
+            How much does each apartment pay?</li>
+        <li>4 apartments share a heating bill of 3600 DKK. A and B are 60 m². C and D are 90 m².
+            How much does each apartment pay?</li>
+        <li>6 apartments share a water bill of 6000 DKK based on size. 4 apartments are 75 m².
+            2 apartments are 150 m². How much does each apartment pay?</li>
+    </ol>
+</body>
+</html>
