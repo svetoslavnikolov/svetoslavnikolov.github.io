@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Parallel Projection</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        ol li { margin-bottom: 1em; font-size: 1.2em; }
+        ol { list-style: none; counter-reset: problem; padding-left: 1em; }
+        ol li { counter-increment: problem; }
+        ol li::before { content: counter(problem) ")\00a0\00a0"; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .rules { background: #f5f5f5; padding: 0.5em 1em; border-radius: 6px; }
+        .figs { display: flex; flex-wrap: wrap; gap: 1.5em; justify-content: center; align-items: flex-end; margin: 1em 0; }
+        figure { margin: 0; text-align: center; }
+        figure svg { max-width: 100%; height: auto; }
+        figcaption { font-size: 0.95em; color: #333; max-width: 300px; margin: 0.3em auto 0; }
+        table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 0.4em 0.8em; text-align: left; }
+        th { background: #f5f5f5; }
+        .qa { border: 1px solid #ccc; border-radius: 6px; padding: 0.5em 1em; margin: 0.6em 0; }
+        @media print { iframe, .back { display: none; } }
+    </style>
+</head>
+
+<body>
+    <h1>Parallel Projection</h1>
+
+    <iframe
+        src="https://player.vimeo.com/video/1255950787?autoplay=0&loop=1&muted=0"
+        width="800"
+        height="450"
+        style="border:0;"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <h2>What it is</h2>
+
+    <p>The rays of the sun are parallel. When they shine on a box, they make a flat picture of it on the paper.
+       That picture is a <strong>parallel projection</strong>.
+       The key idea: <strong>lines that are parallel on the box stay parallel in the drawing.</strong>
+       The 4 depth edges of the box (red) are parallel, and they are drawn parallel.</p>
+
+    <div class="figs">
+        <figure><div id="sun"></div><figcaption>Parallel rays of the sun. The 4 red depth edges stay parallel.</figcaption></figure>
+    </div>
+
+    <h2>Three rules for square paper</h2>
+
+    <div class="rules">
+        <p><strong>1.</strong> The <strong>front face</strong> keeps its real shape and size.</p>
+        <p><strong>2.</strong> <strong>Depth lines</strong> go diagonally across the squares, at $45^\circ$.</p>
+        <p><strong>3.</strong> Depth is drawn <strong>half as long</strong>: 4 deep is drawn as 2 diagonal squares.</p>
+    </div>
+
+    <div class="figs">
+        <figure><div id="rule1"></div><figcaption><strong>Rule 1:</strong> a $4 \times 4$ front is drawn as a real $4 \times 4$ square.</figcaption></figure>
+        <figure><div id="rule2"></div><figcaption><strong>Rule 2:</strong> the depth line makes $45^\circ$ with the horizontal.</figcaption></figure>
+        <figure><div id="rule3"></div><figcaption><strong>Rule 3:</strong> depth $4$ → $4 : 2 = 2$ diagonal squares.</figcaption></figure>
+    </div>
+
+    <h2>Draw a $4 \times 4 \times 4$ cube</h2>
+
+    <p>The new lines in each step are red.</p>
+
+    <div class="figs">
+        <figure><div id="cube1"></div><figcaption><strong>1.</strong> The front face: a $4 \times 4$ square.</figcaption></figure>
+        <figure><div id="cube2"></div><figcaption><strong>2.</strong> The depth lines: 2 diagonal squares from 3 corners.</figcaption></figure>
+        <figure><div id="cube3"></div><figcaption><strong>3.</strong> The back face: join the ends of the depth lines.</figcaption></figure>
+        <figure><div id="cube4"></div><figcaption><strong>4.</strong> The hidden edges, drawn dashed.</figcaption></figure>
+    </div>
+
+    <h2>Draw a $6 \times 3 \times 4$ box</h2>
+
+    <p>The box is 6 wide, 3 high and 4 deep. Use the same steps. The depth $4$ is drawn as $2$ diagonal squares.</p>
+
+    <div class="figs">
+        <figure><div id="box1"></div><figcaption><strong>1.</strong> The front face: $6 \times 3$.</figcaption></figure>
+        <figure><div id="box2"></div><figcaption><strong>2.</strong> The depth lines.</figcaption></figure>
+        <figure><div id="box3"></div><figcaption><strong>3.</strong> The back face.</figcaption></figure>
+        <figure><div id="box4"></div><figcaption><strong>4.</strong> The hidden edges, dashed.</figcaption></figure>
+    </div>
+
+    <h2>Isometric vs. parallel projection</h2>
+
+    <div class="figs">
+        <figure><div id="isoCube"></div><figcaption>Isometric drawing on dot paper</figcaption></figure>
+        <figure><div id="parCube"></div><figcaption>Parallel projection on square paper</figcaption></figure>
+    </div>
+
+    <table>
+        <tr><th></th><th>Isometric drawing</th><th>Parallel projection</th></tr>
+        <tr><td>Paper</td><td>dot paper</td><td>square paper</td></tr>
+        <tr><td>True shape</td><td>no face keeps its true shape</td><td>the front face keeps its true shape</td></tr>
+        <tr><td>Depth lines</td><td>tilted $30^\circ$, full length</td><td>diagonal at $45^\circ$, half length</td></tr>
+        <tr><td>Parallel lines</td><td colspan="2">stay parallel in both</td></tr>
+    </table>
+
+    <h2>More examples</h2>
+
+    <div class="qa"><p><strong>What shape is the front of a cube in the drawing?</strong><br>
+        A real square, with its true size.</p></div>
+    <div class="qa"><p><strong>How are the depth lines drawn?</strong><br>
+        Diagonally across the squares, and half as long as the real depth.</p></div>
+    <div class="qa"><p><strong>How many edges of a cube are hidden, and how are they drawn?</strong><br>
+        3 edges are hidden. They are drawn as dashed lines.</p></div>
+
+    <h2>Summary</h2>
+
+    <div class="rules">
+        <p>• Parallel rays make a flat picture in which parallel lines stay parallel.</p>
+        <p>• The front face is drawn in its true shape and size.</p>
+        <p>• Depth lines go diagonally at $45^\circ$ and are drawn half as long.</p>
+        <p>• Hidden edges are drawn dashed.</p>
+        <p>• Steps: front face → depth lines → back face → hidden edges.</p>
+    </div>
+
+    <h2>Problems</h2>
+
+    <ol>
+        <li>On square paper, draw a $2 \times 2 \times 2$ cube in parallel projection. Draw the hidden edges dashed.</li>
+        <li>On square paper, draw a box that is 5 wide, 2 high and 6 deep.
+            How many diagonal squares long are the depth lines?</li>
+        <li>In a drawing, the depth lines of a box are 3 diagonal squares long. How deep is the real box?
+            Draw the box if its front is 4 wide and 2 high.</li>
+    </ol>
+
+    <script>
+        const NS = 'http://www.w3.org/2000/svg';
+        const INK = '#1d3557', NEW = '#d62728';
+        const FILL = { front: '#cfe3ff', top: '#e8f1ff', side: '#9bbcf0' };
+
+        function el(tag, attrs, parent) {
+            const e = document.createElementNS(NS, tag);
+            for (const k in attrs) e.setAttribute(k, attrs[k]);
+            if (parent) parent.appendChild(e);
+            return e;
+        }
+
+        function text(parent, x, y, str, attrs) {
+            const t = el('text', Object.assign({ x, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle' }, attrs || {}), parent);
+            t.textContent = str;
+            return t;
+        }
+
+        // Square paper with `cols` x `rows` squares. P(x, y, z): x right, y up, z depth.
+        // Depth z is drawn as z/2 diagonal squares (z/2 right and z/2 up).
+        function paper(id, cols, rows, U) {
+            const pad = U * 0.5;
+            const W = cols * U + 2 * pad, H = rows * U + 2 * pad;
+            const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, 'font-family': 'sans-serif' });
+            for (let i = 0; i <= cols; i++) el('line', { x1: pad + i * U, y1: pad, x2: pad + i * U, y2: H - pad, stroke: '#e2e2e2' }, svg);
+            for (let j = 0; j <= rows; j++) el('line', { x1: pad, y1: pad + j * U, x2: W - pad, y2: pad + j * U, stroke: '#e2e2e2' }, svg);
+            document.getElementById(id).appendChild(svg);
+            const P = (x, y, z) => [pad + U + (x + z / 2) * U, pad + (rows - 1 - (y + z / 2)) * U];
+            return { svg, P, U };
+        }
+
+        function line(g, a, b, color, dashed, width) {
+            const [x1, y1] = g.P(...a), [x2, y2] = g.P(...b);
+            el('line', { x1, y1, x2, y2, stroke: color, 'stroke-width': width || 3, 'stroke-linecap': 'round',
+                         'stroke-dasharray': dashed ? '7 6' : 'none' }, g.svg);
+        }
+
+        function poly(g, pts, fill) {
+            el('polygon', { points: pts.map(p => g.P(...p).join(',')).join(' '), fill }, g.svg);
+        }
+
+        // The edges of a W x H x D box, grouped by drawing step.
+        function boxSteps(W, H, D) {
+            return [
+                { lines: [[[0, 0, 0], [W, 0, 0]], [[W, 0, 0], [W, H, 0]], [[W, H, 0], [0, H, 0]], [[0, H, 0], [0, 0, 0]]] },
+                { lines: [[[0, H, 0], [0, H, D]], [[W, H, 0], [W, H, D]], [[W, 0, 0], [W, 0, D]]] },
+                { lines: [[[0, H, D], [W, H, D]], [[W, H, D], [W, 0, D]]] },
+                { lines: [[[0, 0, 0], [0, 0, D]], [[0, 0, D], [W, 0, D]], [[0, 0, D], [0, H, D]]], dashed: true }
+            ];
+        }
+
+        function paperFor(id, W, H, D, U) {
+            return paper(id, W + D / 2 + 2, H + D / 2 + 2, U);
+        }
+
+        function shadeBox(g, W, H, D) {
+            poly(g, [[0, H, 0], [W, H, 0], [W, H, D], [0, H, D]], FILL.top);
+            poly(g, [[W, 0, 0], [W, 0, D], [W, H, D], [W, H, 0]], FILL.side);
+            poly(g, [[0, 0, 0], [W, 0, 0], [W, H, 0], [0, H, 0]], FILL.front);
+        }
+
+        // Four panels: each step adds its lines in red.
+        function stepByStep(prefix, W, H, D, U) {
+            const steps = boxSteps(W, H, D);
+            steps.forEach((_, i) => {
+                const g = paperFor(prefix + (i + 1), W, H, D, U);
+                steps.slice(0, i + 1).forEach((s, j) =>
+                    s.lines.forEach(([a, b]) => line(g, a, b, j === i ? NEW : INK, s.dashed)));
+            });
+        }
+
+        function finishedBox(g, W, H, D, depthColor) {
+            shadeBox(g, W, H, D);
+            boxSteps(W, H, D).forEach((s, j) => s.lines.forEach(([a, b]) =>
+                line(g, a, b, (j === 1 || (j === 3 && a[2] !== b[2])) && depthColor ? depthColor : INK, s.dashed)));
+        }
+
+        // --- What it is: sun with parallel rays and a cube with red depth edges ---
+        (function () {
+            const g = paper('sun', 11, 9, 30);
+            finishedBox(g, 4, 4, 4, NEW);
+            const [sx, sy] = g.P(9, 7.2, 0);
+            el('circle', { cx: sx, cy: sy, r: 20, fill: '#ffd34d', stroke: '#e6a800', 'stroke-width': 2 }, g.svg);
+            for (let k = 0; k < 8; k++) {
+                const a = k * Math.PI / 4;
+                el('line', { x1: sx + 25 * Math.cos(a), y1: sy + 25 * Math.sin(a), x2: sx + 32 * Math.cos(a), y2: sy + 32 * Math.sin(a),
+                             stroke: '#e6a800', 'stroke-width': 2 }, g.svg);
+            }
+            const defs = el('defs', {}, g.svg);
+            const m = el('marker', { id: 'ray', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' }, defs);
+            el('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: '#e6a800' }, m);
+            [[6.6, 7.2], [7.6, 5.8], [8.6, 4.6]].forEach(([x, y]) => {
+                const [x1, y1] = g.P(x, y, 0), [x2, y2] = g.P(x - 2.4, y - 2.4, 0);
+                el('line', { x1, y1, x2, y2, stroke: '#e6a800', 'stroke-width': 2, 'stroke-dasharray': '6 4', 'marker-end': 'url(#ray)' }, g.svg);
+            });
+        })();
+
+        // --- Rule 1: the front face keeps its real shape ---
+        (function () {
+            const g = paper('rule1', 6, 6, 26);
+            poly(g, [[0, 0, 0], [4, 0, 0], [4, 4, 0], [0, 4, 0]], FILL.front);
+            boxSteps(4, 4, 0)[0].lines.forEach(([a, b]) => line(g, a, b, INK));
+            const [bx, by] = g.P(2, 0, 0), [lx, ly] = g.P(0, 2, 0);
+            text(g.svg, bx, by + 14, '4', { 'font-weight': 'bold', fill: NEW });
+            text(g.svg, lx - 12, ly, '4', { 'font-weight': 'bold', fill: NEW });
+        })();
+
+        // --- Rule 2: 45° ---
+        (function () {
+            const g = paper('rule2', 6, 6, 26);
+            line(g, [0, 0, 0], [3, 0, 0], INK);
+            line(g, [0, 0, 0], [0, 0, 6], NEW);
+            const [ox, oy] = g.P(0, 0, 0);
+            el('line', { x1: ox, y1: oy, x2: ox + 4.2 * g.U, y2: oy, stroke: '#888', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, g.svg);
+            const r = 40, c = Math.SQRT1_2;
+            el('path', { d: `M ${ox + r} ${oy} A ${r} ${r} 0 0 0 ${ox + r * c} ${oy - r * c}`, fill: 'none', stroke: NEW, 'stroke-width': 2 }, g.svg);
+            text(g.svg, ox + r + 20, oy - 14, '45°', { fill: NEW, 'font-weight': 'bold' });
+        })();
+
+        // --- Rule 3: half as long ---
+        (function () {
+            const g = paper('rule3', 6, 6, 26);
+            line(g, [0, 0, 0], [0, 0, 4], NEW);
+            for (let k = 0; k <= 2; k++) {
+                const [x, y] = g.P(0, 0, 2 * k);
+                el('circle', { cx: x, cy: y, r: 4, fill: INK }, g.svg);
+            }
+            const [x1, y1] = g.P(0, 0, 1), [x2, y2] = g.P(0, 0, 3);
+            text(g.svg, x1 + 12, y1 + 10, '1', { 'font-weight': 'bold' });
+            text(g.svg, x2 + 12, y2 + 10, '2', { 'font-weight': 'bold' });
+            const [tx, ty] = g.P(1.5, 3.2, 0);
+            text(g.svg, tx, ty, '4 deep', { fill: NEW, 'font-weight': 'bold' });
+        })();
+
+        // --- Step by step ---
+        stepByStep('cube', 4, 4, 4, 22);
+        stepByStep('box', 6, 3, 4, 20);
+
+        // --- Isometric vs parallel ---
+        (function () {
+            const S = 60, C30 = Math.cos(Math.PI / 6);
+            const proj = (x, y, z) => [(y - x) * C30 * S, (x + y) * 0.5 * S - z * S];
+            const svg = el('svg', { viewBox: '-90 -85 180 180', width: 180, height: 180 });
+            for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) {
+                const [x, y] = proj(a, b, 0);
+                if (Math.abs(x) <= 85 && y >= -82 && y <= 92) el('circle', { cx: x, cy: y, r: 2, fill: '#999' }, svg);
+            }
+            const faces = {
+                top:   [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]],
+                left:  [[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]],
+                right: [[0, 1, 0], [1, 1, 0], [1, 1, 1], [0, 1, 1]]
+            };
+            const fills = { top: FILL.top, left: FILL.front, right: FILL.side };
+            for (const k of ['left', 'right', 'top'])
+                el('polygon', { points: faces[k].map(p => proj(...p).join(',')).join(' '), fill: fills[k], stroke: INK, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, svg);
+            document.getElementById('isoCube').appendChild(svg);
+
+            const g = paperFor('parCube', 4, 4, 4, 22);
+            finishedBox(g, 4, 4, 4, null);
+        })();
+    </script>
+</body>
+</html>

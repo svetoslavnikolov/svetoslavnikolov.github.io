@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Median from a Histogram</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        ol li { margin-bottom: 1.2em; font-size: 1.2em; }
+        ol { list-style: none; counter-reset: problem; padding-left: 1em; }
+        ol li { counter-increment: problem; }
+        ol li::before { content: counter(problem) ")\00a0\00a0"; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .rules { background: #f5f5f5; padding: 0.5em 1em; border-radius: 6px; }
+        .dk { display: inline-block; background: #d62728; color: #fff; font-size: 0.8em; font-weight: bold;
+              padding: 0 0.45em; border-radius: 4px; margin-left: 0.3em; vertical-align: middle; }
+        .figs { display: flex; flex-wrap: wrap; gap: 1.5em; justify-content: center; align-items: flex-end; margin: 1em 0; }
+        ol li .figs { justify-content: flex-start; }
+        figure { margin: 0; text-align: center; }
+        figure svg { max-width: 100%; height: auto; }
+        figcaption { font-size: 0.95em; color: #333; max-width: 460px; margin: 0.3em auto 0; }
+        table { border-collapse: collapse; margin: 0.8em 0; }
+        th, td { border: 1px solid #ccc; padding: 0.3em 0.9em; text-align: center; }
+        th { background: #f5f5f5; text-align: left; }
+        .steps p { margin: 0.4em 0; }
+        @media print { iframe, .back { display: none; } }
+    </style>
+</head>
+
+<body>
+    <h1>Median from a Histogram <span class="dk">median</span></h1>
+
+    <iframe
+        src="https://player.vimeo.com/video/1255958333?autoplay=0&loop=1&muted=0"
+        width="800"
+        height="450"
+        style="border:0;"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <h2>Recap</h2>
+
+    <p>The <strong>median</strong> is the middle observation when all the observations are in order.
+       In a chart the observations are <strong>already in order</strong>, from left to right.
+       Here each bar is drawn as a stack of blocks: <strong>one block = one student</strong>.</p>
+
+    <h2>The 3 steps</h2>
+
+    <div class="rules steps">
+        <p><strong>1. Find the total</strong> <span class="dk">antal observationer</span>: add up all the bars. Call it $n$.</p>
+        <p><strong>2. Find the middle position</strong> <span class="dk">midterste observation</span>: $\;(n + 1) : 2$.</p>
+        <p><strong>3. Count from the left</strong> <span class="dk">summeret hyppighed</span>: add the bars one by one
+           until you reach the middle position. The bar you land in is the median.</p>
+    </div>
+
+    <h2>Example 1. An odd total</h2>
+
+    <p>19 students wrote down how many hours of sport they do per week.</p>
+
+    <div class="figs">
+        <figure><div id="odd"></div><figcaption>Hours of sport per week. Block 10 (red) is the median.</figcaption></figure>
+    </div>
+
+    <p><strong>1. Total:</strong> $\;2 + 4 + 6 + 3 + 2 + 2 = 19$</p>
+    <p><strong>2. Middle position:</strong> $\;(19 + 1) : 2 = 20 : 2 = 10$. The median is the $10$th observation,
+       with $9$ before it and $9$ after it.</p>
+    <p><strong>3. Count from the left:</strong></p>
+    <div id="oddTable"></div>
+    <p>After the "2" bar we have counted $6$ blocks, after the "3" bar $12$. Block $10$ is in the "3" bar,
+       so the <strong>median is $3$ hours</strong>.</p>
+
+    <h2>Example 2. An even total</h2>
+
+    <p>Now 20 students answer the same question.</p>
+
+    <div class="figs">
+        <figure><div id="even"></div><figcaption>Blocks 10 and 11 (red) are in different bars.</figcaption></figure>
+    </div>
+
+    <p><strong>1. Total:</strong> $\;2 + 4 + 4 + 5 + 3 + 2 = 20$</p>
+    <p><strong>2. Middle position:</strong> $\;(20 + 1) : 2 = 10\tfrac{1}{2}$.
+       The middle is <strong>between</strong> the $10$th and the $11$th observation.</p>
+    <p><strong>3. Count from the left:</strong></p>
+    <div id="evenTable"></div>
+    <p>The $10$th observation is the last block in the "3" bar, and the $11$th is the first block in the "4" bar.
+       The median is halfway between them:</p>
+    <p>\[ \text{median} = (3 + 4) : 2 = 3.5 \]</p>
+    <p>In Danish this is written <strong>median = 3,5</strong>.</p>
+
+    <h2>Example 3. A histogram with intervals <span class="dk">intervaller</span></h2>
+
+    <p>The heights of 24 students are grouped in intervals of $10$ cm.</p>
+
+    <div class="figs">
+        <figure><div id="grouped"></div><figcaption>Heights of 24 students. Blocks 12 and 13 (red) are both in the 150–160 cm bar.</figcaption></figure>
+    </div>
+
+    <p><strong>1. Total:</strong> $\;3 + 6 + 8 + 5 + 2 = 24$</p>
+    <p><strong>2. Middle position:</strong> $\;(24 + 1) : 2 = 12\tfrac{1}{2}$, between the $12$th and $13$th observation.</p>
+    <p><strong>3. Count from the left:</strong></p>
+    <div id="groupedTable"></div>
+    <p>Both the $12$th and the $13$th are in the 150–160 cm bar. We cannot find the exact median,
+       because we do not know the exact heights, but we know the interval:</p>
+    <div class="rules"><p><strong>The median lies in the interval 150–160 cm.</strong><br>
+        <span class="dk">medianen ligger i intervallet 150–160 cm</span></p></div>
+
+    <h2>More examples</h2>
+
+    <p>15 students counted their pets.</p>
+
+    <div class="figs">
+        <figure><div id="pets"></div><figcaption>Number of pets. Block 8 (red) is the median.</figcaption></figure>
+    </div>
+
+    <p>Total: $2 + 2 + 3 + 5 + 3 = 15$. Middle position: $(15 + 1) : 2 = 8$.
+       Counting from the left: $2,\ 4,\ 7,\ 12$. The $8$th block is in the "3" bar, so the <strong>median is $3$</strong>.</p>
+
+    <h2>Summary</h2>
+
+    <table>
+        <tr><th>Step</th><th>English</th><th>Danish</th></tr>
+        <tr><td>1</td><td>Find the total $n$</td><td>antal observationer</td></tr>
+        <tr><td>2</td><td>Find the middle position $(n + 1) : 2$</td><td>midterste observation</td></tr>
+        <tr><td>3</td><td>Count from the left (running total)</td><td>summeret hyppighed</td></tr>
+    </table>
+    <div class="rules">
+        <p>• If $n$ is odd, the median is one observation.</p>
+        <p>• If $n$ is even, the median is halfway between the two middle observations.</p>
+        <p>• In a histogram with intervals, find the interval the median lies in.</p>
+    </div>
+
+    <h2>Problems</h2>
+    <p>Find the median.</p>
+
+    <ol>
+        <li>Goals scored in 15 football matches:
+            <div class="figs"><figure><div id="p1"></div></figure></div></li>
+        <li>Number of brothers and sisters of 21 students:
+            <div class="figs"><figure><div id="p2"></div></figure></div></li>
+        <li>Books read by 20 students:
+            <div class="figs"><figure><div id="p3"></div></figure></div></li>
+        <li>Number of pets of 16 students:
+            <div class="figs"><figure><div id="p4"></div></figure></div></li>
+        <li>Hours of homework per week:
+            <table>
+                <tr><th>Hours</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+                <tr><th>Frequency</th><td>2</td><td>6</td><td>7</td><td>4</td><td>3</td><td>1</td></tr>
+            </table></li>
+        <li>Hours of TV per day:
+            <table>
+                <tr><th>Hours</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+                <tr><th>Frequency</th><td>1</td><td>3</td><td>6</td><td>5</td><td>4</td><td>1</td></tr>
+            </table></li>
+        <li>Times of 25 students in a sprint. In which interval does the median lie?
+            <div class="figs"><figure><div id="p7"></div></figure></div></li>
+        <li>Weights of 22 students. In which interval does the median lie?
+            <div class="figs"><figure><div id="p8"></div></figure></div></li>
+        <li>A histogram shows 31 observations. Which observation is the median? What if there are 26 observations?</li>
+        <li>Draw a bar chart with 11 students where the median is $2$.</li>
+    </ol>
+
+    <script>
+        const NS = 'http://www.w3.org/2000/svg';
+        const BLUE = '#5f8fd8', BLUE_DARK = '#1d3557', RED = '#d62728';
+
+        function el(tag, attrs, parent) {
+            const e = document.createElementNS(NS, tag);
+            for (const k in attrs) e.setAttribute(k, attrs[k]);
+            if (parent) parent.appendChild(e);
+            return e;
+        }
+
+        function text(parent, x, y, str, attrs) {
+            const t = el('text', Object.assign({ x, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle' }, attrs || {}), parent);
+            t.textContent = str;
+            return t;
+        }
+
+        // Bars drawn as stacks of blocks, one block per observation.
+        // labels: one per bar; freqs: blocks per bar; marked: observation numbers to colour red.
+        // grouped: bars touch and labels sit on the edges (interval histogram).
+        function blockChart(id, opts) {
+            const { labels, freqs, marked = [], grouped = false, numbers = true, xTitle = '', block = 26 } = opts;
+            const gap = grouped ? 0 : 12, bw = grouped ? block * 2 : block * 1.6;
+            const maxF = Math.max(...freqs);
+            const left = 40, top = 20, bottom = top + maxF * block;
+            const W = left + gap + freqs.length * (bw + gap) + (grouped ? 30 : 10);
+            const H = bottom + 50;
+            const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, 'font-family': 'sans-serif', 'font-size': 13 });
+            for (let f = 0; f <= maxF; f++) {
+                const y = bottom - f * block;
+                el('line', { x1: left, y1: y, x2: W - 5, y2: y, stroke: '#eee' }, svg);
+                if (f % (maxF > 8 ? 2 : 1) === 0) text(svg, left - 12, y, f, { fill: '#333' });
+            }
+            let n = 0;
+            freqs.forEach((f, i) => {
+                const x = left + gap + i * (bw + gap);
+                for (let k = 0; k < f; k++) {
+                    n++;
+                    const y = bottom - (k + 1) * block;
+                    const isMarked = marked.includes(n);
+                    el('rect', { x, y, width: bw, height: block, fill: isMarked ? RED : BLUE, stroke: '#fff', 'stroke-width': 2 }, svg);
+                    if (numbers) text(svg, x + bw / 2, y + block / 2 + 1, n, { fill: '#fff', 'font-weight': 'bold' });
+                }
+                if (grouped) el('rect', { x, y: bottom - f * block, width: bw, height: f * block, fill: 'none', stroke: BLUE_DARK, 'stroke-width': 1.5 }, svg);
+                if (!grouped) text(svg, x + bw / 2, bottom + 14, labels[i], { fill: '#333' });
+            });
+            if (grouped) labels.forEach((lab, i) => text(svg, left + i * bw, bottom + 14, lab, { fill: '#333' }));
+            el('line', { x1: left, y1: bottom, x2: W - 5, y2: bottom, stroke: '#000', 'stroke-width': 1.5 }, svg);
+            el('line', { x1: left, y1: bottom, x2: left, y2: top - 8, stroke: '#000', 'stroke-width': 1.5 }, svg);
+            text(svg, (left + W) / 2, bottom + 36, xTitle, { fill: '#333' });
+            document.getElementById(id).appendChild(svg);
+        }
+
+        // Running-total table (summeret hyppighed).
+        function runningTable(id, labels, freqs, title) {
+            let sum = 0;
+            const running = freqs.map(f => (sum += f));
+            const row = (head, cells) => `<tr><th>${head}</th>${cells.map(c => `<td>${c}</td>`).join('')}</tr>`;
+            document.getElementById(id).innerHTML = `<table>
+                ${row(title, labels)}
+                ${row('Frequency <span class="dk">hyppighed</span>', freqs)}
+                ${row('Running total <span class="dk">summeret hyppighed</span>', running)}
+            </table>`;
+        }
+
+        // Example 1: 19 students, median is the 10th.
+        const ODD = { labels: [1, 2, 3, 4, 5, 6], freqs: [2, 4, 6, 3, 2, 2] };
+        blockChart('odd', Object.assign({ marked: [10], xTitle: 'hours of sport per week' }, ODD));
+        runningTable('oddTable', ODD.labels, ODD.freqs, 'Hours');
+
+        // Example 2: 20 students, median between the 10th and 11th.
+        const EVEN = { labels: [1, 2, 3, 4, 5, 6], freqs: [2, 4, 4, 5, 3, 2] };
+        blockChart('even', Object.assign({ marked: [10, 11], xTitle: 'hours of sport per week' }, EVEN));
+        runningTable('evenTable', EVEN.labels, EVEN.freqs, 'Hours');
+
+        // Example 3: heights of 24 students in intervals.
+        const GROUPED = { labels: [130, 140, 150, 160, 170, 180], freqs: [3, 6, 8, 5, 2] };
+        blockChart('grouped', Object.assign({ marked: [12, 13], grouped: true, xTitle: 'height in cm', block: 22 }, GROUPED));
+        runningTable('groupedTable', ['130–140', '140–150', '150–160', '160–170', '170–180'], GROUPED.freqs, 'Height in cm');
+
+        // Your turn: pets, 15 students.
+        blockChart('pets', { labels: [0, 1, 2, 3, 4], freqs: [2, 2, 3, 5, 3], marked: [8], xTitle: 'number of pets' });
+
+        // Problems: blocks without numbers, so students count themselves.
+        const P = { numbers: false, block: 20 };
+        blockChart('p1', Object.assign({ labels: [0, 1, 2, 3, 4], freqs: [3, 5, 4, 2, 1], xTitle: 'goals' }, P));
+        blockChart('p2', Object.assign({ labels: [0, 1, 2, 3, 4], freqs: [4, 7, 5, 3, 2], xTitle: 'brothers and sisters' }, P));
+        blockChart('p3', Object.assign({ labels: [1, 2, 3, 4, 5], freqs: [3, 5, 4, 6, 2], xTitle: 'books' }, P));
+        blockChart('p4', Object.assign({ labels: [0, 1, 2, 3], freqs: [4, 4, 5, 3], xTitle: 'pets' }, P));
+        blockChart('p7', Object.assign({ labels: [10, 12, 14, 16, 18, 20], freqs: [2, 5, 9, 6, 3], grouped: true, xTitle: 'time in seconds' }, P));
+        blockChart('p8', Object.assign({ labels: [30, 35, 40, 45, 50], freqs: [3, 9, 5, 5], grouped: true, xTitle: 'weight in kg' }, P));
+    </script>
+</body>
+</html>

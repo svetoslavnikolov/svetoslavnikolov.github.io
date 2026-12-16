@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Statistics - statistik</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        ol li { margin-bottom: 1em; font-size: 1.2em; }
+        ol { list-style: none; counter-reset: problem; padding-left: 1em; }
+        ol li { counter-increment: problem; }
+        ol li::before { content: counter(problem) ")\00a0\00a0"; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .rules { background: #f5f5f5; padding: 0.5em 1em; border-radius: 6px; }
+        .dk { display: inline-block; background: #d62728; color: #fff; font-size: 0.8em; font-weight: bold;
+              padding: 0 0.45em; border-radius: 4px; margin-left: 0.3em; vertical-align: middle; }
+        .cards { display: flex; flex-wrap: wrap; gap: 0.4em; margin: 1em 0; }
+        .card { width: 2.2em; height: 2.6em; display: flex; align-items: center; justify-content: center;
+                border: 2px solid #1f5fbf; border-radius: 6px; background: #eef4ff; font-size: 1.2em; font-weight: bold; color: #1d3557; }
+        .card.lit { background: #ffd34d; border-color: #e6a800; }
+        .card.mid { background: #d62728; border-color: #a01c1c; color: #fff; }
+        table { border-collapse: collapse; margin: 1em 0; }
+        th, td { border: 1px solid #ccc; padding: 0.35em 1em; text-align: center; }
+        th { background: #f5f5f5; }
+        tr.total td { font-weight: bold; background: #fafafa; }
+        #freqTable tbody tr { cursor: pointer; }
+        #freqTable tbody tr:hover, #freqTable tbody tr.lit { background: #fff3c4; }
+        .figs { display: flex; flex-wrap: wrap; gap: 1.5em; justify-content: center; align-items: flex-end; margin: 1em 0; }
+        figure { margin: 0; text-align: center; }
+        figure svg { max-width: 100%; height: auto; }
+        figcaption { font-size: 0.95em; color: #333; max-width: 420px; margin: 0.3em auto 0; }
+        .note { font-size: 0.95em; color: #555; }
+        @media print { iframe, .back { display: none; } }
+    </style>
+</head>
+
+<body>
+    <h1>Statistics <span class="dk">statistik</span></h1>
+
+    <iframe
+        src="https://player.vimeo.com/video/1255956489?autoplay=0&loop=1&muted=0"
+        width="800"
+        height="450"
+        style="border:0;"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <p>Every term is written in English, with the Danish word in a red tag next to it.</p>
+
+    <div class="rules">
+        <p><strong>Our example:</strong> 20 students answered the question
+           <em>"How many books did you read last month?"</em></p>
+    </div>
+
+    <h2>Observations <span class="dk">observationer</span></h2>
+
+    <p>Each answer is one <strong>observation</strong>. Here are all 20:</p>
+
+    <div class="cards" id="cards"></div>
+
+    <h2>Frequency <span class="dk">hyppighed</span></h2>
+
+    <p>The <strong>frequency</strong> of a value is how many times it appears. Count each value and write it in a table.
+       Check that the frequencies add up to the number of observations: $20$.</p>
+    <p class="note">Click a row in the table to light up those answers in the cards above.</p>
+
+    <h2>Relative frequency <span class="dk">frekvens</span></h2>
+
+    <p>The <strong>relative frequency</strong> is the frequency as a percentage of all the observations:</p>
+    <p>\[ \text{relative frequency} = \text{frequency} : \text{number of observations} \cdot 100\,\% \]</p>
+    <p>For the value $2$: $\;5 : 20 \cdot 100\,\% = 25\,\%$. The relative frequencies add up to $100\,\%$.</p>
+
+    <table id="freqTable">
+        <thead>
+            <tr><th>Books</th><th>Frequency <span class="dk">hyppighed</span></th><th>Relative frequency <span class="dk">frekvens</span></th></tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <h2>Bar chart <span class="dk">søjlediagram</span></h2>
+
+    <p>In a <strong>bar chart</strong> each value gets a bar, and the height of the bar is the frequency.</p>
+
+    <div class="figs">
+        <figure><div id="bars"></div>
+            <figcaption>Number of books read last month. The tallest bar (red) is the typetal.
+                The bracket shows the variationsbredde.</figcaption></figure>
+        <figure><div id="histogram"></div>
+            <figcaption><strong>Histogram</strong> <span class="dk">histogram</span>: heights of 20 students in cm,
+                grouped in intervals. In a histogram the bars touch.</figcaption></figure>
+    </div>
+
+    <h2>Mode <span class="dk">typetal</span></h2>
+
+    <p>The <strong>mode</strong> is the value that appears most often: the tallest bar.
+       The value $2$ appears $5$ times, more than any other, so the <strong>typetal is $2$</strong>.</p>
+
+    <h2>Minimum, maximum and range <span class="dk">mindsteværdi, størsteværdi, variationsbredde</span></h2>
+
+    <p>The <strong>minimum</strong> <span class="dk">mindsteværdi</span> is the smallest value: $0$.
+       The <strong>maximum</strong> <span class="dk">størsteværdi</span> is the largest value: $6$.</p>
+    <p>The <strong>range</strong> <span class="dk">variationsbredde</span> is the difference:</p>
+    <p>\[ \text{range} = \text{maximum} - \text{minimum} = 6 - 0 = 6 \]</p>
+
+    <h2>Mean <span class="dk">middeltal / gennemsnit</span></h2>
+
+    <p>Multiply each value by its frequency and add up. That gives the total number of books.
+       Then divide by the number of observations.</p>
+
+    <table id="meanTable">
+        <thead><tr><th>Books</th><th>Frequency</th><th>Books $\cdot$ frequency</th></tr></thead>
+        <tbody></tbody>
+    </table>
+
+    <p>\[ \text{mean} = 60 : 20 = 3 \]</p>
+    <p>On average, each student read <strong>3 books</strong>. The middeltal is $3$.</p>
+
+    <h2>Median <span class="dk">median</span></h2>
+
+    <p>Put all the observations in order, from smallest to largest. The <strong>median</strong> is the middle value.</p>
+    <p>With $20$ observations there are two middle values: the $10$th and the $11$th (red).</p>
+
+    <div class="cards" id="sorted"></div>
+
+    <p>Both are $3$, so the <strong>median is $3$</strong>.</p>
+
+    <div class="rules">
+        <p><strong>If the two middle values are different,</strong> the median is halfway between them:
+           add them and divide by $2$. For example, with middle values $2$ and $4$:
+           $\;(2 + 4) : 2 = 3$.</p>
+        <p>With an <strong>odd</strong> number of observations there is just one middle value, and that is the median.</p>
+    </div>
+
+    <h2>More examples</h2>
+
+    <p>7 observations: $\;5,\ 2,\ 8,\ 1,\ 4,\ 2,\ 6$. In order: $\;1,\ 2,\ 2,\ 4,\ 5,\ 6,\ 8$.</p>
+
+    <table>
+        <tr><th>Typetal</th><td>$2$ (appears twice)</td></tr>
+        <tr><th>Mindsteværdi</th><td>$1$</td></tr>
+        <tr><th>Størsteværdi</th><td>$8$</td></tr>
+        <tr><th>Variationsbredde</th><td>$8 - 1 = 7$</td></tr>
+        <tr><th>Middeltal</th><td>$(5 + 2 + 8 + 1 + 4 + 2 + 6) : 7 = 28 : 7 = 4$</td></tr>
+        <tr><th>Median</th><td>$4$ (the 4th of 7 values)</td></tr>
+    </table>
+
+    <h2>Summary</h2>
+
+    <table>
+        <tr><th>English</th><th>Danish</th><th>Meaning</th></tr>
+        <tr><td>observation</td><td>observation</td><td>one answer in the data</td></tr>
+        <tr><td>frequency</td><td>hyppighed</td><td>how many times a value appears</td></tr>
+        <tr><td>relative frequency</td><td>frekvens</td><td>frequency : number of observations $\cdot$ 100 %</td></tr>
+        <tr><td>bar chart</td><td>søjlediagram</td><td>one bar for each value</td></tr>
+        <tr><td>histogram</td><td>histogram</td><td>bars for intervals; the bars touch</td></tr>
+        <tr><td>mode</td><td>typetal</td><td>the value that appears most often</td></tr>
+        <tr><td>minimum</td><td>mindsteværdi</td><td>the smallest value</td></tr>
+        <tr><td>maximum</td><td>størsteværdi</td><td>the largest value</td></tr>
+        <tr><td>range</td><td>variationsbredde</td><td>maximum − minimum</td></tr>
+        <tr><td>mean</td><td>middeltal / gennemsnit</td><td>the sum of all values : the number of observations</td></tr>
+        <tr><td>median</td><td>median</td><td>the middle value when the values are in order</td></tr>
+    </table>
+
+    <h2>Problems</h2>
+
+    <ol>
+        <li>10 students gave a film a score from 1 to 10:
+            $\;4,\ 7,\ 5,\ 7,\ 3,\ 8,\ 7,\ 5,\ 6,\ 8$.
+            Make a table with the frequency <span class="dk">hyppighed</span> and the relative frequency <span class="dk">frekvens</span> of each score.</li>
+        <li>For the scores in problem 1, find the typetal, mindsteværdi, størsteværdi, variationsbredde, middeltal and median.</li>
+        <li>Draw a bar chart <span class="dk">søjlediagram</span> of the scores in problem 1.</li>
+        <li>The shoe sizes of 12 students are:
+            $\;36,\ 38,\ 37,\ 38,\ 39,\ 38,\ 40,\ 37,\ 36,\ 38,\ 40,\ 39$.
+            Find the typetal, the median and the middeltal.</li>
+        <li>The middeltal of 5 numbers is $6$. Four of the numbers are $4$, $5$, $7$ and $9$. What is the fifth number?</li>
+    </ol>
+
+    <script>
+        const NS = 'http://www.w3.org/2000/svg';
+        const DATA = [3, 1, 2, 4, 0, 2, 5, 3, 6, 2, 4, 1, 2, 3, 4, 6, 1, 2, 5, 4];
+        const VALUES = [0, 1, 2, 3, 4, 5, 6];
+        const freq = v => DATA.filter(d => d === v).length;
+
+        function el(tag, attrs, parent) {
+            const e = document.createElementNS(NS, tag);
+            for (const k in attrs) e.setAttribute(k, attrs[k]);
+            if (parent) parent.appendChild(e);
+            return e;
+        }
+
+        function text(parent, x, y, str, attrs) {
+            const t = el('text', Object.assign({ x, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle' }, attrs || {}), parent);
+            t.textContent = str;
+            return t;
+        }
+
+        function cards(id, values, cls) {
+            const box = document.getElementById(id);
+            values.forEach((v, i) => {
+                const c = document.createElement('div');
+                c.className = 'card' + (cls ? cls(i) : '');
+                c.dataset.value = v;
+                c.textContent = v;
+                box.appendChild(c);
+            });
+        }
+
+        // Observations, and the sorted list with the 10th and 11th marked.
+        cards('cards', DATA);
+        cards('sorted', [...DATA].sort((a, b) => a - b), i => (i === 9 || i === 10 ? ' mid' : ''));
+
+        // Frequency table; clicking a row lights up the matching cards.
+        (function () {
+            const body = document.querySelector('#freqTable tbody');
+            VALUES.forEach(v => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${v}</td><td>${freq(v)}</td><td>${freq(v)} : 20 · 100 % = ${freq(v) * 5} %</td>`;
+                tr.addEventListener('click', () => {
+                    const on = !tr.classList.contains('lit');
+                    body.querySelectorAll('tr').forEach(r => r.classList.remove('lit'));
+                    document.querySelectorAll('#cards .card').forEach(c => c.classList.toggle('lit', on && +c.dataset.value === v));
+                    if (on) tr.classList.add('lit');
+                });
+                body.appendChild(tr);
+            });
+            const total = document.createElement('tr');
+            total.className = 'total';
+            total.innerHTML = '<td>Total</td><td>20</td><td>100 %</td>';
+            body.appendChild(total);
+        })();
+
+        // Mean table.
+        (function () {
+            const body = document.querySelector('#meanTable tbody');
+            let sum = 0;
+            VALUES.forEach(v => {
+                sum += v * freq(v);
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${v}</td><td>${freq(v)}</td><td>${v} · ${freq(v)} = ${v * freq(v)}</td>`;
+                body.appendChild(tr);
+            });
+            const total = document.createElement('tr');
+            total.className = 'total';
+            total.innerHTML = `<td>Total</td><td>${DATA.length}</td><td>${sum}</td>`;
+            body.appendChild(total);
+        })();
+
+        // Bar chart with the mode highlighted and a bracket for the range.
+        (function () {
+            const W = 470, H = 320, left = 50, bottom = 240, top = 30, unit = (bottom - top) / 6;
+            const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, 'font-family': 'sans-serif', 'font-size': 14 });
+            const bw = 40, gap = 15;
+            const maxF = Math.max(...VALUES.map(freq));
+            for (let f = 0; f <= 6; f++) {
+                const y = bottom - f * unit;
+                el('line', { x1: left, y1: y, x2: W - 10, y2: y, stroke: '#e2e2e2' }, svg);
+                text(svg, left - 14, y, f, { fill: '#333' });
+            }
+            VALUES.forEach((v, i) => {
+                const x = left + gap + i * (bw + gap), h = freq(v) * unit;
+                const isMode = freq(v) === maxF;
+                el('rect', { x, y: bottom - h, width: bw, height: h, fill: isMode ? '#d62728' : '#5f8fd8' }, svg);
+                text(svg, x + bw / 2, bottom - h - 10, freq(v), { 'font-weight': 'bold', fill: isMode ? '#d62728' : '#1d3557' });
+                text(svg, x + bw / 2, bottom + 14, v, { fill: '#333' });
+            });
+            el('line', { x1: left, y1: bottom, x2: W - 10, y2: bottom, stroke: '#000', 'stroke-width': 1.5 }, svg);
+            el('line', { x1: left, y1: bottom, x2: left, y2: top - 10, stroke: '#000', 'stroke-width': 1.5 }, svg);
+            text(svg, (left + W) / 2, bottom + 34, 'books', { fill: '#333' });
+            text(svg, 16, top - 18, 'frequency', { 'text-anchor': 'start', fill: '#333' });
+            // range bracket from 0 to 6
+            const x0 = left + gap + bw / 2, x6 = left + gap + 6 * (bw + gap) + bw / 2, yb = bottom + 52;
+            el('path', { d: `M ${x0} ${yb - 8} L ${x0} ${yb} L ${x6} ${yb} L ${x6} ${yb - 8}`, fill: 'none', stroke: '#2e8b2e', 'stroke-width': 2 }, svg);
+            text(svg, (x0 + x6) / 2, yb + 16, 'variationsbredde = 6 − 0 = 6', { fill: '#2e8b2e', 'font-weight': 'bold' });
+            document.getElementById('bars').appendChild(svg);
+        })();
+
+        // Histogram: heights in cm, bars touching.
+        (function () {
+            const groups = [['130–140', 3], ['140–150', 7], ['150–160', 6], ['160–170', 4]];
+            const W = 320, H = 260, left = 40, bottom = 200, top = 30, unit = (bottom - top) / 8, bw = 64;
+            const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, 'font-family': 'sans-serif', 'font-size': 13 });
+            for (let f = 0; f <= 8; f += 2) {
+                const y = bottom - f * unit;
+                el('line', { x1: left, y1: y, x2: W - 10, y2: y, stroke: '#e2e2e2' }, svg);
+                text(svg, left - 12, y, f, { fill: '#333' });
+            }
+            groups.forEach(([, f], i) => {
+                const x = left + 10 + i * bw;
+                el('rect', { x, y: bottom - f * unit, width: bw, height: f * unit, fill: '#9bbcf0', stroke: '#1d3557', 'stroke-width': 1.5 }, svg);
+                text(svg, x + bw / 2, bottom - f * unit - 10, f, { 'font-weight': 'bold', fill: '#1d3557' });
+            });
+            [130, 140, 150, 160, 170].forEach((cm, i) => text(svg, left + 10 + i * bw, bottom + 14, cm, { fill: '#333' }));
+            el('line', { x1: left, y1: bottom, x2: W - 10, y2: bottom, stroke: '#000', 'stroke-width': 1.5 }, svg);
+            el('line', { x1: left, y1: bottom, x2: left, y2: top - 10, stroke: '#000', 'stroke-width': 1.5 }, svg);
+            text(svg, (left + W) / 2, bottom + 36, 'height in cm', { fill: '#333' });
+            document.getElementById('histogram').appendChild(svg);
+        })();
+    </script>
+</body>
+</html>

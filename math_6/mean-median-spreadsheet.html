@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mean and Median in a Spreadsheet</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        ol li { margin-bottom: 1.1em; font-size: 1.15em; }
+        ol { list-style: none; counter-reset: problem; padding-left: 1em; }
+        ol li { counter-increment: problem; }
+        ol li::before { content: counter(problem) ")\00a0\00a0"; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .rules { background: #f5f5f5; padding: 0.5em 1em; border-radius: 6px; }
+        .dk { display: inline-block; background: #d62728; color: #fff; font-size: 0.8em; font-weight: bold;
+              padding: 0 0.45em; border-radius: 4px; margin-left: 0.3em; vertical-align: middle; }
+        code { font-family: Consolas, monospace; background: #f0f0f0; border: 1px solid #ddd; border-radius: 4px; padding: 0.05em 0.35em; }
+        .tip { border-left: 4px solid #e67e00; background: #fff6ea; padding: 0.4em 1em; margin: 1em 0; }
+
+        /* Spreadsheet look */
+        .sheet { border-collapse: collapse; font-family: Calibri, Arial, sans-serif; font-size: 0.95em; margin: 0.8em 0; }
+        .sheet th { background: #e9ecef; color: #555; font-weight: normal; border: 1px solid #c8c8c8; padding: 0.15em 0.6em; min-width: 1.6em; }
+        .sheet td { border: 1px solid #d4d4d4; padding: 0.2em 0.7em; min-width: 5.5em; text-align: right; background: #fff; }
+        .sheet td.label { text-align: left; font-weight: bold; }
+        .sheet td.formula { font-family: Consolas, monospace; color: #0b6b2e; text-align: left; }
+        .sheet tr.hi td { background: #fff3c4; }
+        .sheet td.hi { background: #ffd34d !important; font-weight: bold; }
+        .buttons { margin: 0.5em 0; }
+        .buttons button { font-size: 1em; padding: 0.3em 0.9em; border: 1px solid #0366d6; border-radius: 6px; background: #fff; color: #0366d6; cursor: pointer; }
+        .buttons button:hover { background: #0366d6; color: #fff; }
+
+        table.plain { border-collapse: collapse; margin: 0.8em 0; }
+        table.plain th, table.plain td { border: 1px solid #ccc; padding: 0.3em 0.9em; text-align: left; }
+        table.plain th { background: #f5f5f5; }
+        figure { margin: 1em 0; text-align: center; }
+        figure svg { max-width: 100%; height: auto; }
+        @media print { iframe, .back, .buttons { display: none; } }
+    </style>
+</head>
+
+<body>
+    <h1>Mean and Median in a Spreadsheet</h1>
+
+    <iframe
+        src="https://player.vimeo.com/video/1255959175?autoplay=0&loop=1&muted=0"
+        width="800"
+        height="450"
+        style="border:0;"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <p>We use a spreadsheet such as Excel to find the mean and the median from a <strong>frequency table</strong>.
+       The example: how many books 20 students read last month.</p>
+
+    <div class="rules">
+        <p>Every formula starts with <code>=</code>. In a formula, <code>*</code> means multiply ($\cdot$) and <code>/</code> means divide ($:$).</p>
+    </div>
+
+    <h2>The frequency table <span class="dk">hyppighedstabel</span></h2>
+
+    <p>Column A holds each <strong>value</strong> <span class="dk">værdi</span>, and column B its
+       <strong>frequency</strong> <span class="dk">hyppighed</span>. Columns C and D are added in the steps below.</p>
+
+    <div class="buttons">
+        <button type="button" onclick="setMode('main', 'value')">Show results</button>
+        <button type="button" onclick="setMode('main', 'formula')">Show formulas</button>
+    </div>
+    <div id="main"></div>
+
+    <h2>Number of observations <span class="dk">antal observationer</span></h2>
+
+    <p>In <strong>B9</strong> type <code>=SUM(B2:B8)</code>. It adds up the frequencies: <strong>20</strong> students.</p>
+    <p><code>B2:B8</code> means "all the cells from B2 to B8".</p>
+
+    <h2>The mean <span class="dk">middeltal</span></h2>
+
+    <ol class="steps">
+        <li>Column C is <strong>value $\cdot$ frequency</strong>. In <strong>C2</strong> type <code>=A2*B2</code>.
+            Then drag the small square in the corner of C2 down to C8. The formula changes by itself:
+            C3 becomes <code>=A3*B3</code>, C4 becomes <code>=A4*B4</code>, and so on.</li>
+        <li>In <strong>C9</strong> type <code>=SUM(C2:C8)</code>. That gives <strong>60</strong> books in total.</li>
+        <li>In <strong>B10</strong> type <code>=C9/B9</code>. That gives $60 : 20 = 3$. The mean is <strong>3 books</strong>.</li>
+    </ol>
+
+    <h2>The median <span class="dk">median</span></h2>
+
+    <ol class="steps">
+        <li>Column D is a <strong>running total</strong> <span class="dk">summeret hyppighed</span>.
+            In <strong>D2</strong> type <code>=B2</code>. In <strong>D3</strong> type <code>=D2+B3</code>, then drag it down to D8.</li>
+        <li>Find the middle position: $(20 + 1) : 2 = 10.5$. We need the $10$th and the $11$th observation.</li>
+        <li>Look down column D: $1,\ 4,\ 9,\ 12, \ldots$ The running total passes $10$ and $11$ in the row for the value $3$
+            (yellow in the table). So the <strong>median is 3</strong>.</li>
+    </ol>
+
+    <h2>Make a chart</h2>
+
+    <ol class="steps">
+        <li>Select the cells <strong>A1:B8</strong>.</li>
+        <li>Click <strong>Insert</strong> <span class="dk">Indsæt</span> and choose <strong>Column chart</strong> <span class="dk">Søjlediagram</span>.</li>
+    </ol>
+
+    <figure><div id="chart"></div></figure>
+
+    <div class="tip">
+        <p><strong>Tip for Danish Excel:</strong></p>
+        <p>• Decimals use a comma: <code>2,5</code> instead of <code>2.5</code>.</p>
+        <p>• The parts of a function are separated by a semicolon: <code>=SUM(B2;B5)</code> instead of <code>=SUM(B2,B5)</code>.</p>
+        <p>• <code>SUM</code> and all the formulas on this page are written the same way in Danish and English Excel.</p>
+    </div>
+
+    <h2>More examples</h2>
+
+    <p>A frequency table with 10 observations:</p>
+    <div id="yourTurn"></div>
+    <p>Mean: $29 : 10 = 2.9$ (Danish Excel shows <code>2,9</code>).
+       Middle position: $(10 + 1) : 2 = 5.5$, so we need the $5$th and $6$th observation.
+       The running total shows the $5$th is a $2$ and the $6$th is a $3$, so the median is $(2 + 3) : 2 = 2.5$ (<code>2,5</code>).</p>
+
+    <h2>Summary</h2>
+
+    <table class="plain">
+        <tr><th>Cell</th><th>Formula</th><th>What it gives</th></tr>
+        <tr><td>B9</td><td><code>=SUM(B2:B8)</code></td><td>number of observations <span class="dk">antal observationer</span></td></tr>
+        <tr><td>C2 (drag down)</td><td><code>=A2*B2</code></td><td>value $\cdot$ frequency</td></tr>
+        <tr><td>C9</td><td><code>=SUM(C2:C8)</code></td><td>the total of all observations</td></tr>
+        <tr><td>B10</td><td><code>=C9/B9</code></td><td>the mean <span class="dk">middeltal</span></td></tr>
+        <tr><td>D2</td><td><code>=B2</code></td><td>start of the running total</td></tr>
+        <tr><td>D3 (drag down)</td><td><code>=D2+B3</code></td><td>running total <span class="dk">summeret hyppighed</span></td></tr>
+        <tr><td>—</td><td>$(n + 1) : 2$</td><td>the middle position; read the median from column D</td></tr>
+    </table>
+
+    <h2>Problems</h2>
+
+    <p>Problems 1–4 use this frequency table of goals scored in 20 football matches:</p>
+    <table class="plain">
+        <tr><th>Goals</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+        <tr><th>Frequency</th><td>4</td><td>6</td><td>5</td><td>3</td><td>2</td></tr>
+    </table>
+
+    <ol>
+        <li>Type the table into a spreadsheet, with the goals in column A and the frequencies in column B.
+            Use <code>SUM</code> to find the number of observations.</li>
+        <li>Add a column C with goals $\cdot$ frequency and find the mean.</li>
+        <li>Add a column D with the running total and find the median.</li>
+        <li>Make a column chart of the table.</li>
+        <li>Pets of 15 students: 0 pets: 3, 1 pet: 5, 2 pets: 4, 3 pets: 2, 4 pets: 1.
+            Use a spreadsheet to find the mean and the median.</li>
+        <li>Test scores of 20 students: score 4: 2, score 5: 3, score 6: 5, score 7: 6, score 8: 3, score 9: 1.
+            Use a spreadsheet to find the mean and the median.</li>
+        <li>D2 contains <code>=B2</code> and D3 contains <code>=D2+B3</code>. Which formula is in D5 after dragging down?</li>
+        <li>Mads typed <code>=A2+B2</code> in C2 to find value $\cdot$ frequency. What is wrong, and what should he type?</li>
+        <li>Explain in your own words why <code>=C9/B9</code> gives the mean.</li>
+        <li>A frequency table has the values in A2:A10 and the frequencies in B2:B10.
+            Write the formulas for the number of observations, the total (value $\cdot$ frequency) and the mean, and say which cell each one goes in.</li>
+    </ol>
+
+    <script>
+        const NS = 'http://www.w3.org/2000/svg';
+
+        // Builds a frequency-table spreadsheet with columns value, frequency, value·frequency, running total.
+        function sheetData(values, freqs, header) {
+            const last = values.length + 1;            // last data row
+            const rows = [];
+            rows.push([[header, 'label'], ['Frequency', 'label'], ['Value · frequency', 'label'], ['Running total', 'label']]);
+            let running = 0;
+            values.forEach((v, i) => {
+                const r = i + 2;
+                running += freqs[i];
+                rows.push([
+                    [v], [freqs[i]],
+                    [v * freqs[i], `=A${r}*B${r}`],
+                    [running, r === 2 ? '=B2' : `=D${r - 1}+B${r}`]
+                ]);
+            });
+            const n = freqs.reduce((a, b) => a + b, 0);
+            const total = values.reduce((s, v, i) => s + v * freqs[i], 0);
+            rows.push([['Total', 'label'], [n, `=SUM(B2:B${last})`], [total, `=SUM(C2:C${last})`], ['']]);
+            rows.push([['Mean', 'label'], [+(total / n).toFixed(2), `=C${last + 1}/B${last + 1}`], [''], ['']]);
+            return rows;
+        }
+
+        const SHEETS = {};
+
+        function renderSheet(id, mode) {
+            const { rows, medianRows } = SHEETS[id];
+            const cols = ['', 'A', 'B', 'C', 'D'];
+            let html = '<table class="sheet"><tr>' + cols.map(c => `<th>${c}</th>`).join('') + '</tr>';
+            rows.forEach((row, i) => {
+                const r = i + 1;
+                html += `<tr class="${medianRows.includes(r) ? 'hi' : ''}"><th>${r}</th>`;
+                row.forEach(([value, extra]) => {
+                    if (extra === 'label') html += `<td class="label">${value}</td>`;
+                    else if (extra && mode === 'formula') html += `<td class="formula">${extra}</td>`;
+                    else html += `<td>${value}</td>`;
+                });
+                html += '</tr>';
+            });
+            document.getElementById(id).innerHTML = html + '</table>';
+        }
+
+        function setMode(id, mode) { renderSheet(id, mode); }
+
+        function makeSheet(id, values, freqs, header, medianRows) {
+            SHEETS[id] = { rows: sheetData(values, freqs, header), medianRows };
+            renderSheet(id, 'value');
+        }
+
+        // Books read by 20 students: values 0–6.
+        const BOOKS = [0, 1, 2, 3, 4, 5, 6], BOOK_F = [1, 3, 5, 3, 4, 2, 2];
+        makeSheet('main', BOOKS, BOOK_F, 'Books', [5]);           // row 5 = value 3
+        makeSheet('yourTurn', [1, 2, 3, 4, 5], [1, 4, 2, 1, 2], 'Value', [3, 4]);
+
+        // Column chart, like the one Excel makes from A1:B8.
+        (function () {
+            const W = 460, H = 280, left = 50, bottom = 220, top = 30, unit = (bottom - top) / 6, bw = 40, gap = 16;
+            const svg = document.createElementNS(NS, 'svg');
+            svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+            svg.setAttribute('width', W); svg.setAttribute('height', H);
+            svg.setAttribute('font-family', 'Calibri, Arial, sans-serif');
+            const add = (tag, attrs, str) => {
+                const e = document.createElementNS(NS, tag);
+                for (const k in attrs) e.setAttribute(k, attrs[k]);
+                if (str !== undefined) e.textContent = str;
+                svg.appendChild(e);
+            };
+            add('text', { x: W / 2, y: 16, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 'bold' }, 'Frequency');
+            for (let f = 0; f <= 6; f++) {
+                const y = bottom - f * unit;
+                add('line', { x1: left, y1: y, x2: W - 10, y2: y, stroke: '#ddd' });
+                add('text', { x: left - 10, y: y + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#555' }, f);
+            }
+            BOOKS.forEach((v, i) => {
+                const x = left + gap + i * (bw + gap), h = BOOK_F[i] * unit;
+                add('rect', { x, y: bottom - h, width: bw, height: h, fill: '#4472c4' });
+                add('text', { x: x + bw / 2, y: bottom + 16, 'text-anchor': 'middle', 'font-size': 12, fill: '#555' }, v);
+            });
+            add('line', { x1: left, y1: bottom, x2: W - 10, y2: bottom, stroke: '#999' });
+            add('text', { x: W / 2, y: bottom + 40, 'text-anchor': 'middle', 'font-size': 13, fill: '#555' }, 'Books');
+            document.getElementById('chart').appendChild(svg);
+        })();
+    </script>
+</body>
+</html>

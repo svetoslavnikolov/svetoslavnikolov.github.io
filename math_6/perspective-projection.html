@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Perspective Projection</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        ol li { margin-bottom: 1em; font-size: 1.2em; }
+        ol { list-style: none; counter-reset: problem; padding-left: 1em; }
+        ol li { counter-increment: problem; }
+        ol li::before { content: counter(problem) ")\00a0\00a0"; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .rules { background: #f5f5f5; padding: 0.5em 1em; border-radius: 6px; }
+        .figs { display: flex; flex-wrap: wrap; gap: 1.5em; justify-content: center; align-items: flex-end; margin: 1em 0; }
+        figure { margin: 0; text-align: center; }
+        figure svg { max-width: 100%; height: auto; }
+        figcaption { font-size: 0.95em; color: #333; max-width: 380px; margin: 0.3em auto 0; }
+        .qa { border: 1px solid #ccc; border-radius: 6px; padding: 0.5em 1em; margin: 0.6em 0; }
+        @media print { iframe, .back { display: none; } }
+    </style>
+</head>
+
+<body>
+    <h1>Perspective Projection</h1>
+
+    <iframe
+        src="https://player.vimeo.com/video/1255953636?autoplay=0&loop=1&muted=0"
+        width="800"
+        height="450"
+        style="border:0;"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <h2>Looking down a road</h2>
+
+    <p>Stand in the middle of a long, straight road. The two sides of the road are parallel,
+       but far away they seem to <strong>meet</strong>. The lamp posts are all the same height,
+       but they look <strong>smaller and smaller</strong> the farther away they are.
+       A drawing that shows this is called a <strong>perspective</strong> drawing.</p>
+
+    <div class="figs">
+        <figure><div id="road"></div><figcaption>The sides of the road meet far away, and the lamp posts get smaller.</figcaption></figure>
+    </div>
+
+    <h2>Two key words</h2>
+
+    <div class="rules">
+        <p><strong>Horizon line:</strong> a horizontal line at the height of your eyes (eye level).</p>
+        <p><strong>Vanishing point:</strong> the point on the horizon where all lines going away from us meet.</p>
+    </div>
+
+    <div class="figs">
+        <figure><div id="roadGuides"></div><figcaption>The dashed lines show that everything going away from us meets in the vanishing point.</figcaption></figure>
+    </div>
+
+    <h2>Parallel vs. perspective</h2>
+
+    <div class="figs">
+        <figure><div id="cmpParallel"></div><figcaption><strong>Parallel projection:</strong> the depth lines (red) stay parallel.</figcaption></figure>
+        <figure><div id="cmpPersp"></div><figcaption><strong>Perspective:</strong> the depth lines (red) meet in the vanishing point.</figcaption></figure>
+    </div>
+
+    <h2>Draw a box in perspective</h2>
+
+    <p>The new lines in each step are red.</p>
+
+    <div class="figs">
+        <figure><div id="step1"></div><figcaption><strong>1.</strong> Draw the horizon and mark the vanishing point.</figcaption></figure>
+        <figure><div id="step2"></div><figcaption><strong>2.</strong> Draw the front of the box in its real shape.</figcaption></figure>
+        <figure><div id="step3"></div><figcaption><strong>3.</strong> Draw guide lines from each corner to the vanishing point.</figcaption></figure>
+        <figure><div id="step4"></div><figcaption><strong>4.</strong> Draw the back edges: straight across and straight up, between the guide lines.</figcaption></figure>
+        <figure><div id="step5"></div><figcaption><strong>5.</strong> Erase the guide lines and draw the hidden edges dashed.</figcaption></figure>
+    </div>
+
+    <h2>Above, on or below the horizon</h2>
+
+    <div class="figs">
+        <figure><div id="levels"></div><figcaption>Where the box is compared with the horizon decides which faces you see.</figcaption></figure>
+    </div>
+
+    <div class="rules">
+        <p>• <strong>Below</strong> the horizon: you see the <strong>top</strong> of the box.</p>
+        <p>• <strong>On</strong> the horizon: you see neither the top nor the bottom.</p>
+        <p>• <strong>Above</strong> the horizon: you see the <strong>bottom</strong> of the box.</p>
+    </div>
+
+    <h2>Two-point perspective</h2>
+
+    <p>When you look at the <strong>corner</strong> of a building, the walls go away from you in two directions.
+       Then there are <strong>two vanishing points</strong>, one on each side, both on the horizon.
+       Vertical lines stay vertical.</p>
+
+    <div class="figs">
+        <figure><div id="twoPoint"></div><figcaption>A building corner with a vanishing point on each side.</figcaption></figure>
+    </div>
+
+    <h2>More examples</h2>
+
+    <div class="qa"><p><strong>Where do the lines that go away from us meet?</strong><br>
+        In the vanishing point.</p></div>
+    <div class="qa"><p><strong>What happens to things that are farther away?</strong><br>
+        They look smaller.</p></div>
+    <div class="qa"><p><strong>A box is below the horizon. Which face can you see besides the front?</strong><br>
+        The top.</p></div>
+
+    <h2>Summary</h2>
+
+    <div class="rules">
+        <p>• In perspective, lines that go away from us meet in the <strong>vanishing point</strong>.</p>
+        <p>• The vanishing point lies on the <strong>horizon line</strong>, at eye level.</p>
+        <p>• Things farther away look smaller.</p>
+        <p>• Steps: horizon and vanishing point → front → guide lines → back edges → erase guides, dash hidden edges.</p>
+        <p>• Below the horizon you see the top, above it you see the bottom.</p>
+        <p>• Two-point perspective has a vanishing point on each side.</p>
+    </div>
+
+    <h2>Problems</h2>
+
+    <ol>
+        <li>Draw a horizon line and a vanishing point. Draw a box below the horizon and to the left of the vanishing point.
+            Draw the hidden edges dashed. Which faces of the box can you see?</li>
+        <li>Draw a horizon line and a vanishing point. Draw three boxes: one above the horizon, one on it and one below it.
+            Next to each box, write which face you can see besides the front.</li>
+        <li>Draw a straight road going to a vanishing point, with 4 trees along one side.
+            Use guide lines so that the trees get smaller the farther away they are.</li>
+    </ol>
+
+    <script>
+        const NS = 'http://www.w3.org/2000/svg';
+        const INK = '#1d3557', NEW = '#d62728', GUIDE = '#888';
+        const FILL = { front: '#cfe3ff', top: '#e8f1ff', side: '#9bbcf0', bottom: '#7fa6e0' };
+
+        function el(tag, attrs, parent) {
+            const e = document.createElementNS(NS, tag);
+            for (const k in attrs) e.setAttribute(k, attrs[k]);
+            if (parent) parent.appendChild(e);
+            return e;
+        }
+
+        function text(parent, x, y, str, attrs) {
+            const t = el('text', Object.assign({ x, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle' }, attrs || {}), parent);
+            t.textContent = str;
+            return t;
+        }
+
+        function svgIn(id, w, h) {
+            const svg = el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, 'font-family': 'sans-serif', 'font-size': 14 });
+            document.getElementById(id).appendChild(svg);
+            return svg;
+        }
+
+        const seg = (svg, a, b, color, opts) => el('line', Object.assign({
+            x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: color, 'stroke-width': 2.5, 'stroke-linecap': 'round'
+        }, opts || {}), svg);
+        const dashed = (svg, a, b, color, w) => seg(svg, a, b, color, { 'stroke-dasharray': '6 5', 'stroke-width': w || 1.5 });
+        const polygon = (svg, pts, fill, stroke) => el('polygon', {
+            points: pts.map(p => p.join(',')).join(' '), fill, stroke: stroke || 'none', 'stroke-width': 2, 'stroke-linejoin': 'round'
+        }, svg);
+        const toward = (p, vp, k) => [p[0] + (vp[0] - p[0]) * k, p[1] + (vp[1] - p[1]) * k];
+
+        function horizon(svg, w, hy, vps, labels) {
+            seg(svg, [10, hy], [w - 10, hy], '#2e8b2e', { 'stroke-width': 2 });
+            vps.forEach(vp => el('circle', { cx: vp[0], cy: vp[1], r: 5, fill: NEW }, svg));
+            if (labels) {
+                text(svg, 14, hy - 12, 'horizon (eye level)', { 'text-anchor': 'start', fill: '#2e8b2e', 'font-weight': 'bold' });
+                vps.forEach(vp => text(svg, vp[0], vp[1] - 16, 'vanishing point', { fill: NEW, 'font-weight': 'bold' }));
+            }
+        }
+
+        // --- The road ---
+        function road(id, guides) {
+            const W = 600, H = 320, hy = 90, vp = [300, hy];
+            const svg = svgIn(id, W, H);
+            el('rect', { x: 0, y: 0, width: W, height: hy, fill: '#eaf4ff' }, svg);
+            el('rect', { x: 0, y: hy, width: W, height: H - hy, fill: '#eef6e8' }, svg);
+            const L = [120, H], R = [480, H];
+            polygon(svg, [L, R, vp], '#bbb');
+            seg(svg, L, vp, '#555', { 'stroke-width': 2 });
+            seg(svg, R, vp, '#555', { 'stroke-width': 2 });
+            const postH = 150, posts = [];
+            for (let d = 0; d < 6; d++) {
+                const s = 1 / (1 + 0.65 * d);              // equal spacing on the road looks closer and closer together
+                for (const side of [[60, H - 10], [540, H - 10]]) {
+                    const base = toward(side, vp, 1 - s);
+                    const top = [base[0], base[1] - postH * s];
+                    posts.push([base, top]);
+                    seg(svg, base, top, '#333', { 'stroke-width': Math.max(1.5, 5 * s) });
+                    const arm = (side[0] < vp[0] ? 1 : -1) * 22 * s;
+                    seg(svg, top, [top[0] + arm, top[1]], '#333', { 'stroke-width': Math.max(1.5, 4 * s) });
+                    el('circle', { cx: top[0] + arm, cy: top[1] + 4 * s, r: Math.max(2, 7 * s), fill: '#ffd34d' }, svg);
+                }
+            }
+            if (guides) {
+                dashed(svg, [60, H - 10], vp, NEW);
+                dashed(svg, [540, H - 10], vp, NEW);
+                dashed(svg, [60, H - 10 - postH], vp, NEW);
+                dashed(svg, [540, H - 10 - postH], vp, NEW);
+            }
+            horizon(svg, W, hy, [vp], guides);
+        }
+        road('road', false);
+        road('roadGuides', true);
+
+        // --- Parallel vs perspective ---
+        (function () {
+            const svg = svgIn('cmpParallel', 260, 220);
+            const F = [[40, 110], [150, 110], [150, 200], [40, 200]];
+            const off = [55, -55];
+            const B = F.map(p => [p[0] + off[0], p[1] + off[1]]);
+            polygon(svg, [F[0], F[1], B[1], B[0]], FILL.top);
+            polygon(svg, [F[1], F[2], B[2], B[1]], FILL.side);
+            polygon(svg, F, FILL.front, INK);
+            seg(svg, B[0], B[1], INK); seg(svg, B[1], B[2], INK);
+            [0, 1, 2].forEach(i => seg(svg, F[i], B[i], NEW));
+            dashed(svg, F[3], B[3], NEW, 2.5); dashed(svg, B[3], B[0], INK, 2); dashed(svg, B[3], B[2], INK, 2);
+        })();
+        (function () {
+            const svg = svgIn('cmpPersp', 300, 220);
+            const hy = 40, vp = [250, hy];
+            horizon(svg, 300, hy, [vp], false);
+            const F = [[40, 110], [150, 110], [150, 200], [40, 200]];
+            const B = F.map(p => toward(p, vp, 0.4));
+            F.forEach(p => dashed(svg, p, vp, GUIDE, 1));
+            polygon(svg, [F[0], F[1], B[1], B[0]], FILL.top);
+            polygon(svg, [F[1], F[2], B[2], B[1]], FILL.side);
+            polygon(svg, F, FILL.front, INK);
+            seg(svg, B[0], B[1], INK); seg(svg, B[1], B[2], INK);
+            [0, 1, 2].forEach(i => seg(svg, F[i], B[i], NEW));
+            dashed(svg, F[3], B[3], NEW, 2.5); dashed(svg, B[3], B[0], INK, 2); dashed(svg, B[3], B[2], INK, 2);
+        })();
+
+        // --- Step by step ---
+        (function () {
+            const W = 320, H = 230, hy = 45, vp = [270, hy];
+            const F = [[45, 120], [145, 120], [145, 200], [45, 200]];   // TL, TR, BR, BL
+            const B = F.map(p => toward(p, vp, 0.38));
+            for (let step = 1; step <= 5; step++) {
+                const svg = svgIn('step' + step, W, H);
+                const c = n => (n === step ? NEW : INK);
+                if (step === 5) {
+                    polygon(svg, [F[0], F[1], B[1], B[0]], FILL.top);
+                    polygon(svg, [F[1], F[2], B[2], B[1]], FILL.side);
+                    polygon(svg, F, FILL.front);
+                }
+                horizon(svg, W, hy, [vp], false);
+                if (step === 1) {
+                    seg(svg, [10, hy], [W - 10, hy], NEW, { 'stroke-width': 2.5 });
+                    el('circle', { cx: vp[0], cy: vp[1], r: 6, fill: NEW }, svg);
+                }
+                if (step >= 3 && step <= 4) F.forEach(p => dashed(svg, p, vp, step === 3 ? NEW : GUIDE, 1.2));
+                if (step >= 2) polygon(svg, F, 'none', c(2));
+                if (step >= 4) {
+                    [0, 1, 2].forEach(i => seg(svg, F[i], B[i], c(4)));
+                    seg(svg, B[0], B[1], c(4));
+                    seg(svg, B[1], B[2], c(4));
+                }
+                if (step === 5) {
+                    dashed(svg, F[3], B[3], NEW, 2.5);
+                    dashed(svg, B[3], B[0], NEW, 2.5);
+                    dashed(svg, B[3], B[2], NEW, 2.5);
+                }
+            }
+        })();
+
+        // --- Above, on or below the horizon ---
+        (function () {
+            const W = 620, H = 360, hy = 180, vp = [550, hy];
+            const svg = svgIn('levels', W, H);
+            horizon(svg, W, hy, [vp], false);
+            text(svg, W - 14, hy + 16, 'horizon', { 'text-anchor': 'end', fill: '#2e8b2e', 'font-weight': 'bold' });
+            text(svg, vp[0], hy - 16, 'vanishing point', { fill: NEW, 'font-weight': 'bold' });
+            const boxes = [
+                { y0: 40, y1: 110, label: 'above: you see the bottom' },
+                { y0: 145, y1: 215, label: 'on: neither top nor bottom' },
+                { y0: 250, y1: 320, label: 'below: you see the top' }
+            ];
+            boxes.forEach(({ y0, y1, label }) => {
+                const F = [[50, y0], [150, y0], [150, y1], [50, y1]];
+                const B = F.map(p => toward(p, vp, 0.35));
+                F.forEach(p => dashed(svg, p, vp, '#ccc', 1));
+                polygon(svg, [F[1], F[2], B[2], B[1]], FILL.side, INK);
+                if (y0 > hy) polygon(svg, [F[0], F[1], B[1], B[0]], FILL.top, INK);
+                if (y1 < hy) polygon(svg, [F[3], F[2], B[2], B[3]], FILL.bottom, INK);
+                polygon(svg, F, FILL.front, INK);
+                const onLine = y0 < hy && y1 > hy;
+                text(svg, 305, onLine ? hy + 16 : (y0 + y1) / 2, label,
+                     { 'text-anchor': 'start', 'font-weight': 'bold', fill: INK });
+            });
+        })();
+
+        // --- Two-point perspective ---
+        (function () {
+            const W = 600, H = 300, hy = 110;
+            const vpL = [20, hy], vpR = [580, hy];
+            const svg = svgIn('twoPoint', W, H);
+            horizon(svg, W, hy, [vpL, vpR], false);
+            text(svg, vpL[0] + 4, hy - 16, 'vanishing point', { 'text-anchor': 'start', fill: NEW, 'font-weight': 'bold' });
+            text(svg, vpR[0] - 4, hy - 16, 'vanishing point', { 'text-anchor': 'end', fill: NEW, 'font-weight': 'bold' });
+            const top = [300, 40], bot = [300, 270];
+            // A point on the line from p to vp at a given x.
+            const atX = (p, vp, x) => [x, p[1] + (vp[1] - p[1]) * (x - p[0]) / (vp[0] - p[0])];
+            const tl = atX(top, vpL, 170), bl = atX(bot, vpL, 170);
+            const tr = atX(top, vpR, 450), br = atX(bot, vpR, 450);
+            [top, bot].forEach(p => { dashed(svg, p, vpL, GUIDE, 1); dashed(svg, p, vpR, GUIDE, 1); });
+            polygon(svg, [top, bot, bl, tl], FILL.front, INK);
+            polygon(svg, [top, bot, br, tr], FILL.side, INK);
+            // windows, following the guide lines
+            for (const [x0, x1, vp] of [[190, 270, vpL], [330, 420, vpR]]) {
+                for (const yf of [0.25, 0.6]) {
+                    const yTop = top[1] + (bot[1] - top[1]) * yf, yBot = yTop + 40;
+                    const a = atX([300, yTop], vp, x0), b = atX([300, yTop], vp, x1);
+                    const c = atX([300, yBot], vp, x1), d = atX([300, yBot], vp, x0);
+                    polygon(svg, [a, b, c, d], '#fff', INK);
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
