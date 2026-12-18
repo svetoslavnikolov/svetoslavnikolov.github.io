@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Opgave 6: Brøker og rumfang – Svømmehallen</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .problem, .tip, .answer { background: #f5f5f5; padding: 0.75em 1em; border-radius: 6px; margin: 1em 0; }
+        .answer { background: #eef8ee; }
+        .calculation { text-align: center; margin: 1em 0; }
+        table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+        th, td { border: 1px solid #ccc; padding: 0.5em 0.75em; text-align: left; }
+        th { background: #f5f5f5; }
+        @media print {
+            @page {
+                size: A4;
+                margin: 25mm;
+            }
+
+            body {
+                font-family: "Latin Modern Roman", "Times New Roman", serif;
+                font-size: 10pt;
+                line-height: 1.2;
+            }
+
+            h1 { font-size: 17.28pt; }
+            h2 { font-size: 14.4pt; }
+            h3 { font-size: 12pt; }
+            .back { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Opgave 6: Brøker og rumfang (Svømmehallen)</h1>
+    <p>Vi gennemgår opgaven <strong>trin for trin</strong>, så en elev i 6. klasse kan forstå både beregningerne og tankegangen bag.</p>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <h2>🏊 Opgaven</h2>
+    <div class="problem">
+        <p>Et svømmebassin kan indeholde <strong>48.000 liter vand</strong>, når det er helt fyldt.</p>
+        <ul>
+            <li>Om morgenen er bassinet $\frac{5}{8}$ fyldt.</li>
+            <li>Derefter fyldes yderligere $\frac{1}{4}$ af bassinets samlede kapacitet i.</li>
+        </ul>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Hvor mange liter vand er der i bassinet om morgenen?</li>
+            <li>Hvor mange liter vand bliver der fyldt i?</li>
+            <li>Hvor stor en brøkdel af bassinet er nu fyldt?</li>
+            <li>Hvor mange liter mangler der, før bassinet er helt fyldt?</li>
+        </ol>
+    </div>
+
+    <h2>1. Hvor mange liter er der om morgenen?</h2>
+    <p>Vi ved, at bassinet er $\frac{5}{8}$ fyldt.</p>
+    <p>Det betyder, at vi forestiller os bassinet delt i <strong>8 lige store dele</strong>, hvoraf 5 er fyldt med vand.</p>
+
+    <h3>Trin 1: Find størrelsen af én del</h3>
+    <p>Vi dividerer den samlede kapacitet med 8:</p>
+    <div class="calculation">\[48.000 \div 8 = 6.000\]</div>
+    <p><strong>Én ottendedel svarer altså til 6.000 liter.</strong></p>
+
+    <h3>Trin 2: Find størrelsen af fem dele</h3>
+    <p>Vi ganger med 5:</p>
+    <div class="calculation">\[6.000 \times 5 = 30.000\]</div>
+    <div class="answer">✅ <strong>Svar 1: Der er 30.000 liter vand i bassinet om morgenen.</strong></div>
+
+    <div class="tip">
+        <h3>Huskereglen</h3>
+        <p>Når du skal finde en brøkdel af et tal:</p>
+        <div class="calculation">\[\boxed{\text{Tal}\div\text{nævner}\times\text{tæller}}\]</div>
+        <p>Eksempel:</p>
+        <div class="calculation">\[\frac{5}{8}\text{ af }48.000=48.000\div8\times5=30.000\]</div>
+    </div>
+
+    <h2>2. Hvor mange liter bliver der fyldt i?</h2>
+    <p>Der bliver fyldt yderligere $\frac{1}{4}$ af <strong>hele bassinets kapacitet</strong> i.</p>
+    <p>Det er vigtigt at forstå, at vi skal finde en fjerdedel af 48.000 liter, ikke en fjerdedel af de 30.000 liter, der allerede er i bassinet.</p>
+
+    <h3>Beregning</h3>
+    <div class="calculation">\[48.000\div4=12.000\]</div>
+    <div class="answer">✅ <strong>Svar 2: Der bliver fyldt 12.000 liter vand i.</strong></div>
+    <p>Nu indeholder bassinet:</p>
+    <div class="calculation">\[30.000+12.000=42.000\]</div>
+    <p>Altså <strong>42.000 liter</strong>.</p>
+
+    <h2>3. Hvor stor en brøkdel er nu fyldt?</h2>
+    <p>Vi ved, at:</p>
+    <ul>
+        <li>Først var $\frac{5}{8}$ fyldt.</li>
+        <li>Derefter blev $\frac{1}{4}$ fyldt i.</li>
+    </ul>
+    <p>Vi skal derfor lægge brøkerne sammen:</p>
+    <div class="calculation">\[\frac{5}{8}+\frac{1}{4}\]</div>
+
+    <h3>Trin 1: Find en fælles nævner</h3>
+    <p>Vi kan ikke direkte lægge brøker med forskellige nævnere sammen. Derfor omskriver vi $\frac{1}{4}$ til ottendedele:</p>
+    <div class="calculation">\[\frac{1}{4}=\frac{2}{8}\]</div>
+    <p>Hvorfor? Fordi vi ganger både tæller og nævner med 2:</p>
+    <div class="calculation">\[\frac{1\times2}{4\times2}=\frac{2}{8}\]</div>
+
+    <h3>Trin 2: Læg brøkerne sammen</h3>
+    <p>Nu har begge brøker samme nævner:</p>
+    <div class="calculation">\[\frac{5}{8}+\frac{2}{8}=\frac{7}{8}\]</div>
+    <div class="answer">✅ <strong>Svar 3: Bassinet er nu $\frac{7}{8}$ fyldt.</strong></div>
+
+    <h3>Kontrol</h3>
+    <p>Vi kan kontrollere svaret ved at bruge liter:</p>
+    <div class="calculation">\[\frac{42.000}{48.000}=\frac{7}{8}\]</div>
+    <p>Det stemmer!</p>
+
+    <h2>4. Hvor mange liter mangler der?</h2>
+    <p>Vi kan løse dette på to forskellige måder.</p>
+
+    <h3>Metode A: Brug liter</h3>
+    <p>Bassinet kan indeholde 48.000 liter. Der er nu 42.000 liter i bassinet.</p>
+    <div class="calculation">\[48.000-42.000=6.000\]</div>
+    <div class="answer">✅ <strong>Der mangler 6.000 liter.</strong></div>
+
+    <h3>Metode B: Brug brøker</h3>
+    <p>Hele bassinet svarer til:</p>
+    <div class="calculation">\[\frac{8}{8}=1\]</div>
+    <p>Vi ved, at $\frac{7}{8}$ er fyldt. Der mangler derfor:</p>
+    <div class="calculation">\[\frac{8}{8}-\frac{7}{8}=\frac{1}{8}\]</div>
+    <p>Vi beregner:</p>
+    <div class="calculation">\[48.000\div8=6.000\]</div>
+    <div class="answer">✅ <strong>Svar 4: Der mangler $\frac{1}{8}$ af bassinet, svarende til 6.000 liter.</strong></div>
+
+    <h2>Samlet facit</h2>
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Spørgsmål</th>
+                <th scope="col">Beregning</th>
+                <th scope="col">Svar</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>1. Vand om morgenen</td><td>$48.000\times\frac{5}{8}$</td><td><strong>30.000 liter</strong></td></tr>
+            <tr><td>2. Vand der fyldes i</td><td>$48.000\times\frac{1}{4}$</td><td><strong>12.000 liter</strong></td></tr>
+            <tr><td>3. Brøkdel der er fyldt</td><td>$\frac{5}{8}+\frac{2}{8}$</td><td><strong>$\frac{7}{8}$</strong></td></tr>
+            <tr><td>4. Vand der mangler</td><td>$48.000-42.000$</td><td><strong>6.000 liter</strong></td></tr>
+        </tbody>
+    </table>
+</body>
+</html>
