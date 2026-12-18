@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Opgave 16: Undersøgelse af skærmtid – Løsning</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .problem, .tip, .answer, .example { background: #f5f5f5; padding: 0.75em 1em; border-radius: 6px; margin: 1em 0; }
+        .answer { background: #eef8ee; }
+        .calculation { text-align: center; margin: 0.75em 0; }
+        table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+        th, td { border: 1px solid #ccc; padding: 0.5em 0.75em; text-align: left; vertical-align: top; }
+        th { background: #f5f5f5; }
+        figure { margin: 1.5em auto; max-width: 620px; }
+        figure svg { display: block; width: 100%; height: auto; }
+        figcaption { text-align: center; font-size: 0.95em; margin-top: 0.5em; }
+        @media print {
+            @page {
+                size: A4;
+                margin: 25mm;
+            }
+
+            body {
+                font-family: "Latin Modern Roman", "Times New Roman", serif;
+                font-size: 10pt;
+                line-height: 1.2;
+            }
+
+            h1 { font-size: 17.28pt; }
+            h2 { font-size: 14.4pt; }
+            h3 { font-size: 12pt; }
+            .back { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Opgave 16: Undersøgelse af skærmtid</h1>
+    <p><strong>Detaljeret løsning, 6. klasse ⭐⭐⭐</strong></p>
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <h2>Opgaven</h2>
+    <div class="problem">
+        <p>Du vil undersøge, hvor meget tid elever i 6. klasse bruger på skærme hver dag.</p>
+        <p>Du skal besvare fem spørgsmål:</p>
+        <ol>
+            <li>Formulér et præcist spørgsmål, du kan stille eleverne.</li>
+            <li>Forklar, hvordan du vil indsamle svarene.</li>
+            <li>Hvilket diagram vil du bruge til at præsentere resultaterne?</li>
+            <li>Hvilke statistiske mål vil være nyttige?</li>
+            <li>Hvorfor er det vigtigt at spørge flere elever og ikke kun dine nærmeste venner?</li>
+        </ol>
+    </div>
+
+    <h2>1. Formulér et præcist spørgsmål</h2>
+    <h3>Forslag til svar</h3>
+    <p><strong>“Hvor mange minutter bruger du i gennemsnit hver dag på mobiltelefon, tablet, computer eller fjernsyn i din fritid?”</strong></p>
+    <p>Det er vigtigt, at spørgsmålet er præcist. Vi skal blandt andet beslutte:</p>
+    <ul>
+        <li><strong>Hvad måles?</strong> Tid foran en skærm.</li>
+        <li><strong>Hvilken enhed?</strong> Minutter.</li>
+        <li><strong>Hvilken periode?</strong> En almindelig dag eller et gennemsnit over en uge.</li>
+        <li><strong>Hvilken skærmtid?</strong> Kun fritid eller også skolearbejde?</li>
+    </ul>
+
+    <h3>Hvorfor er præcision vigtig?</h3>
+    <p>Forestil dig, at vi spørger: “Hvor meget bruger du din telefon?”</p>
+    <p>Nogle elever vil svare:</p>
+    <ul>
+        <li>“Meget.”</li>
+        <li>“Lidt.”</li>
+        <li>“To timer.”</li>
+    </ul>
+    <p>Disse svar er svære at sammenligne. Hvis alle derimod svarer i minutter, kan vi lave statistiske beregninger.</p>
+    <div class="answer">✅ <strong>Svar 1:</strong> Et godt spørgsmål er: “Hvor mange minutter bruger du dagligt på skærme i din fritid, målt som gennemsnit over de seneste syv dage?”</div>
+
+    <h2>2. Hvordan indsamler vi svarene?</h2>
+    <h3>Trin 1: Vælg elever</h3>
+    <p>Vi kan eksempelvis spørge 30 elever fra forskellige 6. klasser.</p>
+
+    <h3>Trin 2: Lav et spørgeskema</h3>
+    <p>Eleverne skal skrive deres gennemsnitlige daglige skærmtid i minutter. Det kan eksempelvis gøres anonymt med Microsoft Forms eller på papir.</p>
+
+    <h3>Trin 3: Saml svarene</h3>
+    <p>Forestil dig, at vi har spurgt 10 elever og fået følgende svar.</p>
+    <p><strong>Bemærk: Tallene er opdigtede og bruges kun til at vise metoden.</strong></p>
+    <table>
+        <thead>
+            <tr><th scope="col">Elev</th><th scope="col">Skærmtid pr. dag</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>1</td><td>60 minutter</td></tr>
+            <tr><td>2</td><td>90 minutter</td></tr>
+            <tr><td>3</td><td>120 minutter</td></tr>
+            <tr><td>4</td><td>90 minutter</td></tr>
+            <tr><td>5</td><td>150 minutter</td></tr>
+            <tr><td>6</td><td>120 minutter</td></tr>
+            <tr><td>7</td><td>180 minutter</td></tr>
+            <tr><td>8</td><td>90 minutter</td></tr>
+            <tr><td>9</td><td>120 minutter</td></tr>
+            <tr><td>10</td><td>180 minutter</td></tr>
+        </tbody>
+    </table>
+    <p>Vi har nu et <strong>datasæt med 10 observationer</strong>.</p>
+
+    <h3>Trin 4: Lav en hyppighedstabel</h3>
+    <p>Vi tæller, hvor mange gange hver skærmtid forekommer.</p>
+    <table>
+        <thead>
+            <tr><th scope="col">Skærmtid</th><th scope="col">Hyppighed</th><th scope="col">Frekvens</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>60 min.</td><td>1</td><td>10 %</td></tr>
+            <tr><td>90 min.</td><td>3</td><td>30 %</td></tr>
+            <tr><td>120 min.</td><td>3</td><td>30 %</td></tr>
+            <tr><td>150 min.</td><td>1</td><td>10 %</td></tr>
+            <tr><td>180 min.</td><td>2</td><td>20 %</td></tr>
+            <tr><th scope="row">I alt</th><td><strong>10</strong></td><td><strong>100 %</strong></td></tr>
+        </tbody>
+    </table>
+    <p>Eksempel på frekvensberegning: Tre elever bruger 90 minutter.</p>
+    <div class="calculation">\[\text{Frekvens}=\frac{3}{10}=0,30=30\%\]</div>
+    <div class="answer">✅ <strong>Svar 2:</strong> Jeg vil spørge eleverne anonymt, registrere deres svar i minutter og samle resultaterne i en hyppighedstabel.</div>
+
+    <h2>3. Hvilket diagram vil du bruge?</h2>
+    <h3>Søjlediagram</h3>
+    <p>Et søjlediagram er velegnet til at vise, hvor mange elever der har angivet forskellige skærmtider.</p>
+    <p><strong>Sådan tegnes diagrammet:</strong></p>
+    <ol>
+        <li>Tegn en vandret akse (x-aksen).</li>
+        <li>Skriv skærmtiderne: 60, 90, 120, 150 og 180 minutter.</li>
+        <li>Tegn en lodret akse (y-aksen).</li>
+        <li>Skriv antal elever på y-aksen fra 0 til 3.</li>
+        <li>Tegn en søjle for hver skærmtid med højden fra hyppighedstabellen.</li>
+    </ol>
+    <p>Diagrammets titel kan være: <strong>“Daglig skærmtid blandt 10 elever i 6. klasse”</strong>.</p>
+
+    <figure>
+        <svg viewBox="0 0 560 330" role="img" aria-labelledby="chart-title chart-desc">
+            <title id="chart-title">Daglig skærmtid blandt 10 elever i 6. klasse</title>
+            <desc id="chart-desc">Søjlediagram over hyppigheden for fem skærmtider. 60 minutter: 1 elev, 90 minutter: 3 elever, 120 minutter: 3 elever, 150 minutter: 1 elev, 180 minutter: 2 elever.</desc>
+            <text x="280" y="24" text-anchor="middle" font-size="16" font-weight="bold">Daglig skærmtid blandt 10 elever i 6. klasse</text>
+            <g stroke="#d7d7d7" stroke-width="1">
+                <line x1="75" y1="250" x2="520" y2="250" />
+                <line x1="75" y1="190" x2="520" y2="190" />
+                <line x1="75" y1="130" x2="520" y2="130" />
+                <line x1="75" y1="70" x2="520" y2="70" />
+            </g>
+            <g stroke="#333" stroke-width="2">
+                <line x1="75" y1="70" x2="75" y2="250" />
+                <line x1="75" y1="250" x2="520" y2="250" />
+            </g>
+            <g fill="#333" font-size="13" text-anchor="end">
+                <text x="64" y="255">0</text>
+                <text x="64" y="195">1</text>
+                <text x="64" y="135">2</text>
+                <text x="64" y="75">3</text>
+            </g>
+            <g fill="#4a86c5">
+                <rect x="101" y="190" width="48" height="60" />
+                <rect x="185" y="70" width="48" height="180" />
+                <rect x="269" y="70" width="48" height="180" />
+                <rect x="353" y="190" width="48" height="60" />
+                <rect x="437" y="130" width="48" height="120" />
+            </g>
+            <g fill="#333" font-size="13" text-anchor="middle">
+                <text x="125" y="181">1</text>
+                <text x="209" y="61">3</text>
+                <text x="293" y="61">3</text>
+                <text x="377" y="181">1</text>
+                <text x="461" y="121">2</text>
+                <text x="125" y="272">60</text>
+                <text x="209" y="272">90</text>
+                <text x="293" y="272">120</text>
+                <text x="377" y="272">150</text>
+                <text x="461" y="272">180</text>
+            </g>
+            <text x="298" y="305" text-anchor="middle" font-size="14">Skærmtid pr. dag (minutter)</text>
+            <text x="20" y="160" text-anchor="middle" font-size="14" transform="rotate(-90 20 160)">Antal elever</text>
+        </svg>
+        <figcaption>Hyppigheden for de fem forskellige skærmtider. Tallene over søjlerne viser antal elever.</figcaption>
+    </figure>
+
+    <h3>Hvad kan vi se?</h3>
+    <ul>
+        <li>90 og 120 minutter er de mest almindelige skærmtider.</li>
+        <li>Én elev bruger 60 minutter.</li>
+        <li>To elever bruger 180 minutter.</li>
+    </ul>
+    <p>Hvis elevernes skærmtider varierer meget, kan vi i stedet gruppere dem i intervaller, eksempelvis 0–59, 60–119 og 120–179 minutter.</p>
+    <div class="answer">✅ <strong>Svar 3:</strong> Jeg vil bruge et søjlediagram, fordi det gør det nemt at sammenligne, hvor mange elever der har forskellige skærmtider.</div>
+
+    <h2>4. Hvilke statistiske mål er nyttige?</h2>
+    <p>Her kan vi bruge fem statistiske begreber:</p>
+    <ol>
+        <li>Gennemsnit</li>
+        <li>Median</li>
+        <li>Typetal</li>
+        <li>Variationsbredde</li>
+        <li>Hyppighed og frekvens</li>
+    </ol>
+    <p>Vi bruger de samme 10 observationer:</p>
+    <div class="calculation">\[60,\ 90,\ 120,\ 90,\ 150,\ 120,\ 180,\ 90,\ 120,\ 180\]</div>
+
+    <h3>A. Gennemsnit</h3>
+    <p>Gennemsnittet fortæller, hvor meget skærmtid eleverne har i gennemsnit.</p>
+    <h4>Trin 1: Læg alle observationerne sammen</h4>
+    <div class="calculation">\[60+90+120+90+150+120+180+90+120+180\]</div>
+    <div class="calculation">\[=1200\]</div>
+    <h4>Trin 2: Divider med antallet af elever</h4>
+    <p>Der er 10 elever.</p>
+    <div class="calculation">\[\frac{1200}{10}=120\]</div>
+    <div class="answer">✅ <strong>Gennemsnit = 120 minutter = 2 timer.</strong></div>
+
+    <h3>B. Median</h3>
+    <p>Medianen er den midterste værdi, når tallene står i rækkefølge.</p>
+    <h4>Trin 1: Sortér observationerne</h4>
+    <div class="calculation">\[60,\ 90,\ 90,\ 90,\ 120,\ 120,\ 120,\ 150,\ 180,\ 180\]</div>
+    <h4>Trin 2: Find midten</h4>
+    <p>Der er 10 observationer. Derfor skal vi finde gennemsnittet af den 5. og 6. observation. Begge er 120.</p>
+    <div class="calculation">\[\text{Median}=\frac{120+120}{2}=120\]</div>
+    <div class="answer">✅ <strong>Median = 120 minutter.</strong></div>
+    <p>Det betyder, at halvdelen af observationerne er højst 120 minutter, og halvdelen er mindst 120 minutter.</p>
+
+    <h3>C. Typetal</h3>
+    <p>Typetallet er den værdi, som forekommer flest gange.</p>
+    <table>
+        <thead><tr><th scope="col">Skærmtid</th><th scope="col">Antal</th></tr></thead>
+        <tbody>
+            <tr><td>60</td><td>1</td></tr>
+            <tr><td>90</td><td>3</td></tr>
+            <tr><td>120</td><td>3</td></tr>
+            <tr><td>150</td><td>1</td></tr>
+            <tr><td>180</td><td>2</td></tr>
+        </tbody>
+    </table>
+    <p>Både 90 og 120 forekommer tre gange. Derfor har datasættet <strong>to typetal</strong>.</p>
+    <div class="answer">✅ <strong>Typetal = 90 og 120 minutter.</strong></div>
+    <p><strong>Vigtigt:</strong> Et datasæt kan godt have mere end ét typetal.</p>
+
+    <h3>D. Variationsbredde</h3>
+    <p>Variationsbredden viser forskellen mellem den største og mindste observation.</p>
+    <h4>Trin 1: Find største og mindste værdi</h4>
+    <ul>
+        <li>Største skærmtid: 180 minutter.</li>
+        <li>Mindste skærmtid: 60 minutter.</li>
+    </ul>
+    <h4>Trin 2: Beregn forskellen</h4>
+    <div class="calculation">\[180-60=120\]</div>
+    <div class="answer">✅ <strong>Variationsbredde = 120 minutter.</strong></div>
+    <p>Det betyder, at forskellen mellem den højeste og laveste daglige skærmtid er 2 timer.</p>
+
+    <h3>E. Hyppighed og frekvens</h3>
+    <p>Vi kan også undersøge, hvor mange elever der bruger mindst 120 minutter om dagen.</p>
+    <p>Fra datasættet:</p>
+    <ul>
+        <li>120 minutter: 3 elever.</li>
+        <li>150 minutter: 1 elev.</li>
+        <li>180 minutter: 2 elever.</li>
+    </ul>
+    <p>I alt:</p>
+    <div class="calculation">\[3+1+2=6\]</div>
+    <p>Frekvensen bliver:</p>
+    <div class="calculation">\[\frac{6}{10}=0,60=60\%\]</div>
+    <div class="answer">✅ <strong>60 % af eleverne bruger mindst 2 timer på skærme om dagen.</strong></div>
+
+    <h3>Samlet oversigt</h3>
+    <table>
+        <thead><tr><th scope="col">Statistisk mål</th><th scope="col">Resultat</th></tr></thead>
+        <tbody>
+            <tr><td>Antal observationer</td><td>10</td></tr>
+            <tr><td>Gennemsnit</td><td>120 minutter</td></tr>
+            <tr><td>Median</td><td>120 minutter</td></tr>
+            <tr><td>Typetal</td><td>90 og 120 minutter</td></tr>
+            <tr><td>Mindste værdi</td><td>60 minutter</td></tr>
+            <tr><td>Største værdi</td><td>180 minutter</td></tr>
+            <tr><td>Variationsbredde</td><td>120 minutter</td></tr>
+            <tr><td>Mindst 2 timers skærmtid</td><td>60 %</td></tr>
+        </tbody>
+    </table>
+    <div class="answer">✅ <strong>Svar 4:</strong> Jeg vil beregne gennemsnit, median, typetal og variationsbredde samt bruge hyppighed og frekvens til at beskrive elevernes skærmtid.</div>
+
+    <h2>5. Hvorfor skal vi spørge flere elever?</h2>
+    <p>Forestil dig, at du kun spørger dine tre bedste venner. De bruger måske alle sammen meget tid på computerspil.</p>
+    <p>Du får disse svar:</p>
+    <div class="calculation">\[180,\ 240,\ 300\]</div>
+    <p>Gennemsnittet bliver:</p>
+    <div class="calculation">\[\frac{180+240+300}{3}=240\]</div>
+    <p>Det svarer til 4 timer om dagen. Men betyder det, at alle elever i 6. klasse bruger 4 timer på skærme?</p>
+    <p><strong>Nej!</strong></p>
+    <p>Dine venner repræsenterer måske ikke alle elever.</p>
+
+    <h3>Problemet med en lille og skæv undersøgelse</h3>
+    <p>Hvis du kun spørger dine venner:</p>
+    <ul>
+        <li>Har de måske de samme interesser.</li>
+        <li>Bruger de måske skærme på samme måde.</li>
+        <li>Er der måske andre elever med helt andre vaner, som ikke bliver spurgt.</li>
+    </ul>
+    <p>Dette kaldes en <strong>skæv stikprøve</strong>.</p>
+
+    <h3>Hvordan laver vi en bedre undersøgelse?</h3>
+    <ol>
+        <li>Spørge flere elever, eksempelvis 30–60.</li>
+        <li>Vælge elever fra forskellige klasser.</li>
+        <li>Undgå kun at spørge vores venner.</li>
+        <li>Bruge præcis det samme spørgsmål til alle.</li>
+        <li>Lade eleverne svare anonymt.</li>
+    </ol>
+    <p>Det er vigtigt, at eleverne udvælges på en måde, der repræsenterer den gruppe, vi vil undersøge.</p>
+    <p><strong>Bemærk:</strong> Flere svar giver ikke automatisk en bedre undersøgelse, hvis alle svarene kommer fra den samme skæve gruppe.</p>
+    <div class="answer">✅ <strong>Svar 5:</strong> Det er vigtigt at spørge mange forskellige elever, fordi resultaterne ellers kan blive misvisende. En god undersøgelse skal repræsentere den gruppe, man ønsker at undersøge.</div>
+
+    <h2>Samlet facit til læreren</h2>
+    <table>
+        <thead>
+            <tr><th scope="col">Nr.</th><th scope="col">Spørgsmål</th><th scope="col">Forventet svar</th></tr>
+        </thead>
+        <tbody>
+            <tr><th scope="row">1</th><td>Formulér et spørgsmål</td><td>Præcist spørgsmål om daglig skærmtid, med tidsperiode og enhed</td></tr>
+            <tr><th scope="row">2</th><td>Indsamling af data</td><td>Anonym undersøgelse, registrering af minutter og hyppighedstabel</td></tr>
+            <tr><th scope="row">3</th><td>Diagram</td><td>Søjlediagram med skærmtid på x-aksen og antal elever på y-aksen</td></tr>
+            <tr><th scope="row">4</th><td>Statistiske mål</td><td>Gennemsnit, median, typetal, variationsbredde og frekvens</td></tr>
+            <tr><th scope="row">5</th><td>Repræsentativitet</td><td>Mange forskellige elever giver et mere retvisende billede</td></tr>
+        </tbody>
+    </table>
+
+    <h3>Eksempel på en god elevbesvarelse</h3>
+    <blockquote class="example">
+        <p>Jeg vil undersøge, hvor mange minutter elever i 6. klasse bruger på skærme i deres fritid hver dag. Jeg vil spørge 30 elever fra forskellige klasser og skrive deres svar i en tabel.</p>
+        <p>Derefter vil jeg lave et søjlediagram og beregne gennemsnit, median, typetal og variationsbredde.</p>
+        <p>Jeg vil også beregne, hvor mange procent der bruger mere end to timer om dagen.</p>
+        <p>Det er vigtigt at spørge forskellige elever, fordi mine venner måske har de samme skærmvaner som mig. Hvis jeg kun spørger dem, kan resultatet blive misvisende.</p>
+    </blockquote>
+    <p><strong>Lærerens vurdering:</strong> Dette er en god besvarelse på 6.-klasseniveau, fordi eleven både kan planlægge en statistisk undersøgelse, vælge relevante metoder og forklare, hvorfor dataindsamlingen skal være repræsentativ.</p>
+    <p>Den vigtigste læring er, at <strong>statistik ikke kun handler om at regne på tal, men også om at stille gode spørgsmål, indsamle pålidelige data og drage begrundede konklusioner.</strong></p>
+</body>
+</html>
