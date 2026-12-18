@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Matematik: Tekstopgaver med brøker</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .instructions { background: #f5f5f5; padding: 0.5em 1em; border-radius: 6px; }
+        .skills-table { width: 100%; border-collapse: collapse; margin: 1em 0 1.5em; }
+        .skills-table th, .skills-table td { border: 1px solid #ccc; padding: 0.5em 0.75em; text-align: left; }
+        .skills-table th { background: #f5f5f5; }
+        .task { border: 1px solid #ccc; border-radius: 6px; padding: 0.5em 1em; margin: 1.5em 0; }
+        .task h2 { margin-top: 0.4em; }
+        .task ul { padding-left: 1.5em; }
+        ol { list-style: none; counter-reset: problem; padding-left: 1em; }
+        ol li { margin-bottom: 0.7em; font-size: 1.1em; }
+        ol li::before { content: counter(problem) ")\00a0\00a0"; }
+        ol.subquestions { list-style: decimal; counter-reset: none; padding-left: 2em; }
+        ol.subquestions li { counter-increment: none; }
+        ol.subquestions li::before { content: none; }
+        @media print {
+            @page {
+                size: A4;
+                margin: 25mm;
+            }
+
+            body {
+                font-family: "Latin Modern Roman", "Times New Roman", serif;
+                font-size: 10pt;
+                line-height: 1.2;
+            }
+
+            h1 { font-size: 17.28pt; }
+            h2 { font-size: 14.4pt; }
+            h3 { font-size: 12pt; }
+            .back { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Matematik: 10 tekstopgaver med brøker</h1>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <div class="instructions">
+        <p><strong>Niveau:</strong> 6. klasse (Danmark)</p>
+        <p><strong>Tid:</strong> 35–45 minutter</p>
+        <p><strong>Hjælpemidler:</strong> Papir og blyant, ingen lommeregner</p>
+        <p><strong>Sværhedsgrad:</strong> Fra let til udfordrende</p>
+        <p><em>Vis dine mellemregninger, og forkort brøkerne mest muligt.</em></p>
+    </div>
+
+    <h2>Hvilke færdigheder bliver testet?</h2>
+    <table class="skills-table">
+        <thead>
+            <tr>
+                <th scope="col">Opgave</th>
+                <th scope="col">Færdigheder</th>
+                <th scope="col">Sværhedsgrad</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>1</td><td>Addition og subtraktion af brøker</td><td>⭐⭐</td></tr>
+            <tr><td>2</td><td>Brøkdel af et helt tal</td><td>⭐⭐</td></tr>
+            <tr><td>3</td><td>Brøker og afstande</td><td>⭐⭐</td></tr>
+            <tr><td>4</td><td>Brøker og vægt</td><td>⭐⭐</td></tr>
+            <tr><td>5</td><td>Brøker og penge</td><td>⭐⭐</td></tr>
+            <tr><td>6</td><td>Brøker og rumfang</td><td>⭐⭐⭐</td></tr>
+            <tr><td>7</td><td>Brøker og enhedsomregning</td><td>⭐⭐⭐</td></tr>
+            <tr><td>8</td><td>Brøkdel af en rest</td><td>⭐⭐⭐</td></tr>
+            <tr><td>9</td><td>Brøker og forhold</td><td>⭐⭐⭐</td></tr>
+            <tr><td>10</td><td>Flertrinsberegning med brøker</td><td>⭐⭐⭐⭐</td></tr>
+        </tbody>
+    </table>
+
+    <section class="task">
+        <h2>Opgave 1: Pizzaaften 🍕</h2>
+        <p>Emma og hendes venner bestiller 3 pizzaer.</p>
+        <p>De spiser:</p>
+        <ul>
+            <li>$\frac{3}{4}$ af den første pizza.</li>
+            <li>$\frac{2}{3}$ af den anden pizza.</li>
+            <li>$\frac{5}{6}$ af den tredje pizza.</li>
+        </ul>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol class="subquestions">
+            <li>Hvor meget pizza har de spist i alt?</li>
+            <li>Hvor meget pizza er der tilbage?</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h2>Opgave 2: Skolebiblioteket 📚</h2>
+        <p>På skolens bibliotek er der 360 bøger.</p>
+        <ul>
+            <li>$\frac{2}{5}$ af bøgerne er skønlitteratur.</li>
+            <li>$\frac{1}{3}$ af bøgerne er fagbøger.</li>
+            <li>Resten er tegneserier.</li>
+        </ul>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol class="subquestions">
+            <li>Hvor mange skønlitterære bøger er der?</li>
+            <li>Hvor mange fagbøger er der?</li>
+            <li>Hvor stor en brøkdel af bøgerne er tegneserier?</li>
+            <li>Hvor mange tegneserier er der?</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h2>Opgave 3: Cykelturen 🚴</h2>
+        <p>Oliver skal cykle 24 km.</p>
+        <p>Om formiddagen cykler han $\frac{3}{8}$ af turen.</p>
+        <p>Efter frokost cykler han yderligere $\frac{1}{3}$ af hele turen.</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol class="subquestions">
+            <li>Hvor mange kilometer cykler Oliver om formiddagen?</li>
+            <li>Hvor mange kilometer cykler han efter frokost?</li>
+            <li>Hvor mange kilometer mangler han at cykle?</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h2>Opgave 4: Fødselsdagskagen 🎂</h2>
+        <p>Sofie har bagt en stor kage.</p>
+        <p>Hun giver:</p>
+        <ul>
+            <li>$\frac{1}{4}$ af kagen til sine venner.</li>
+            <li>$\frac{2}{5}$ af kagen til sin familie.</li>
+        </ul>
+        <p>Resten gemmer hun til næste dag.</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol class="subquestions">
+            <li>Hvor stor en brøkdel af kagen giver Sofie væk?</li>
+            <li>Hvor stor en brøkdel er tilbage?</li>
+            <li>Hvis kagen vejer 1.200 gram, hvor mange gram er der så tilbage?</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h2>Opgave 5: Lommepenge 💰</h2>
+        <p>Frederik får 600 kr. i fødselsdagsgave.</p>
+        <p>Han bruger:</p>
+        <ul>
+            <li>$\frac{1}{3}$ af pengene på et computerspil.</li>
+            <li>$\frac{1}{4}$ af pengene på en bog.</li>
+        </ul>
+        <p>Resten sætter han i banken.</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol class="subquestions">
+            <li>Hvor meget koster computerspillet?</li>
+            <li>Hvor meget koster bogen?</li>
+            <li>Hvor stor en brøkdel af pengene sparer han op?</li>
+            <li>Hvor mange kroner sparer han op?</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h2>Opgave 6: Svømmehallen 🏊</h2>
+        <p>Et svømmebassin indeholder 48.000 liter vand.</p>
+        <p>Om morgenen er bassinet kun $\frac{5}{8}$ fyldt.</p>
+        <p>Der bliver derefter fyldt yderligere $\frac{1}{4}$ af bassinets samlede kapacitet i.</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol class="subquestions">
+            <li>Hvor mange liter vand er der i bassinet om morgenen?</li>
+            <li>Hvor mange liter vand bliver der fyldt i?</li>
+            <li>Hvor stor en brøkdel af bassinet er nu fyldt?</li>
+            <li>Hvor mange liter mangler der, før bassinet er helt fyldt?</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h2>Opgave 7: Chokoladefabrikken 🍫</h2>
+        <p>En chokoladefabrik har 18 kg chokolade.</p>
+        <p>Fabrikken bruger:</p>
+        <ul>
+            <li>$\frac{2}{9}$ af chokoladen til mørke chokoladebarer.</li>
+            <li>$\frac{1}{3}$ af chokoladen til fyldte chokolader.</li>
+        </ul>
+        <p>Resten bruges til små chokoladekugler.</p>
+        <p>Hver chokoladekugle vejer 50 gram.</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol class="subquestions">
+            <li>Hvor mange kg bruges til mørke chokoladebarer?</li>
+            <li>Hvor mange kg bruges til fyldte chokolader?</li>
+            <li>Hvor mange kg er der tilbage?</li>
+            <li>Hvor mange chokoladekugler kan fabrikken fremstille?</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h2>Opgave 8: Skolens motionsdag 🏃</h2>
+        <p>Eleverne i 6. klasse skal løbe 12 km.</p>
+        <p>Efter den første time har Mikkel løbet $\frac{5}{12}$ af ruten.</p>
+        <p>I den næste time løber han $\frac{2}{3}$ af den resterende distance.</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol class="subquestions">
+            <li>Hvor mange kilometer løber Mikkel i den første time?</li>
+            <li>Hvor mange kilometer mangler han efter den første time?</li>
+            <li>Hvor mange kilometer løber han i den anden time?</li>
+            <li>Hvor mange kilometer mangler han derefter?</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h2>Opgave 9: Den store saftblanding 🧃</h2>
+        <p>En klasse skal lave saft til en skolefest.</p>
+        <p>De har en beholder, der kan rumme 15 liter.</p>
+        <p>Opskriften siger, at:</p>
+        <ul>
+            <li>$\frac{2}{5}$ af den færdige drik skal være koncentreret saft.</li>
+            <li>Resten skal være vand.</li>
+        </ul>
+        <p>Klassen fylder først beholderen $\frac{2}{3}$ op med den færdige blanding.</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol class="subquestions">
+            <li>Hvor mange liter drik laver de i første omgang?</li>
+            <li>Hvor mange liter koncentreret saft bruger de?</li>
+            <li>Hvor mange liter vand bruger de?</li>
+            <li>Hvor meget mere koncentreret saft og vand skal de bruge for at fylde beholderen helt?</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h2>Opgave 10: Den store udfordring ⭐</h2>
+        <p>En skole samler penge ind til en lejrskole.</p>
+        <p>Målet er at samle 9.600 kr.</p>
+        <p>I den første uge samler eleverne $\frac{3}{8}$ af målet ind.</p>
+        <p>I den anden uge samler de $\frac{2}{5}$ af <strong>det beløb, der stadig mangler</strong>, ind.</p>
+        <p>I den tredje uge får de en donation på 2.000 kr.</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol class="subquestions">
+            <li>Hvor mange kroner samler de ind i den første uge?</li>
+            <li>Hvor mange kroner mangler de efter den første uge?</li>
+            <li>Hvor mange kroner samler de ind i den anden uge?</li>
+            <li>Hvor mange kroner har de samlet ind efter den tredje uge?</li>
+            <li>Hvor mange kroner mangler de for at nå målet?</li>
+            <li>Hvor stor en brøkdel af målet mangler de stadig? Forkort brøken mest muligt.</li>
+        </ol>
+    </section>
+</body>
+</html>
