@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Opgave 10: Den store udfordring – Løsning</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .problem, .tip, .answer, .challenge { background: #f5f5f5; padding: 0.75em 1em; border-radius: 6px; margin: 1em 0; }
+        .answer { background: #eef8ee; }
+        .calculation { text-align: center; margin: 1em 0; }
+        table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+        th, td { border: 1px solid #ccc; padding: 0.5em 0.75em; text-align: left; }
+        th { background: #f5f5f5; }
+        @media print {
+            @page {
+                size: A4;
+                margin: 25mm;
+            }
+
+            body {
+                font-family: "Latin Modern Roman", "Times New Roman", serif;
+                font-size: 10pt;
+                line-height: 1.2;
+            }
+
+            h1 { font-size: 17.28pt; }
+            h2 { font-size: 14.4pt; }
+            h3 { font-size: 12pt; }
+            .back { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Opgave 10: Den store udfordring ⭐</h1>
+    <p><strong>Trin-for-trin løsning (6. klasse)</strong></p>
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <h2>📘 Opgaven</h2>
+    <div class="problem">
+        <p>En skole samler penge ind til en lejrskole.</p>
+        <p><strong>Målet er at samle 9.600 kr.</strong></p>
+        <ul>
+            <li><strong>Uge 1:</strong> Eleverne samler $\frac{3}{8}$ af målet ind.</li>
+            <li><strong>Uge 2:</strong> Eleverne samler $\frac{2}{5}$ af det beløb, der stadig mangler, ind.</li>
+            <li><strong>Uge 3:</strong> Eleverne får en donation på 2.000 kr.</li>
+        </ul>
+        <p>Vi skal besvare seks spørgsmål.</p>
+    </div>
+
+    <h2>1. Hvor mange kroner samler de ind i den første uge?</h2>
+    <p>Vi ved, at eleverne samler $\frac{3}{8}$ af 9.600 kr.</p>
+
+    <h3>Trin 1: Find én ottendedel</h3>
+    <p>Vi dividerer 9.600 med nævneren (8):</p>
+    <div class="calculation">\[9.600\div8=1.200\]</div>
+    <p>En ottendedel er altså 1.200 kr.</p>
+
+    <h3>Trin 2: Find tre ottendedele</h3>
+    <p>Vi ganger med tælleren (3):</p>
+    <div class="calculation">\[1.200\times3=3.600\]</div>
+    <div class="answer">✅ <strong>Svar 1: Eleverne samler 3.600 kr. ind i den første uge.</strong></div>
+
+    <div class="tip">
+        <p><strong>Huskeregel:</strong></p>
+        <div class="calculation">\[\boxed{\text{Brøkdel af et tal}=\text{Tal}\div\text{nævner}\times\text{tæller}}\]</div>
+    </div>
+
+    <h2>2. Hvor mange kroner mangler de efter den første uge?</h2>
+    <p>Målet er 9.600 kr. De har samlet 3.600 kr. ind.</p>
+    <p>Vi trækker det indsamlede beløb fra målet:</p>
+    <div class="calculation">\[9.600-3.600=6.000\]</div>
+    <div class="answer">✅ <strong>Svar 2: Der mangler 6.000 kr. efter den første uge.</strong></div>
+
+    <p>Vi kan også regne med brøker. Hvis de har samlet $\frac{3}{8}$, mangler de:</p>
+    <div class="calculation">\[1-\frac{3}{8}=\frac{5}{8}\]</div>
+    <p>Og:</p>
+    <div class="calculation">\[\frac{5}{8}\times9.600=6.000\]</div>
+    <p>Begge metoder giver samme resultat.</p>
+
+    <h2>3. Hvor mange kroner samler de ind i den anden uge?</h2>
+    <div class="tip">
+        <p><strong>Dette er opgavens vigtigste trin!</strong></p>
+    </div>
+    <p>I uge 2 samler eleverne $\frac{2}{5}$ af <strong>det beløb, der stadig mangler</strong>, ind.</p>
+    <p>Det betyder, at vi skal beregne $\frac{2}{5}$ af 6.000 kr., <strong>ikke af 9.600 kr.</strong></p>
+
+    <h3>Trin 1: Find én femtedel</h3>
+    <div class="calculation">\[6.000\div5=1.200\]</div>
+
+    <h3>Trin 2: Find to femtedele</h3>
+    <div class="calculation">\[1.200\times2=2.400\]</div>
+    <div class="answer">✅ <strong>Svar 3: Eleverne samler 2.400 kr. ind i den anden uge.</strong></div>
+
+    <h3>Hvor meget har de samlet ind efter to uger?</h3>
+    <div class="calculation">\[3.600+2.400=6.000\]</div>
+    <p>De har altså samlet 6.000 kr. ind.</p>
+    <p>Der mangler:</p>
+    <div class="calculation">\[9.600-6.000=3.600\]</div>
+
+    <h2>4. Hvor mange kroner har de samlet ind efter den tredje uge?</h2>
+    <p>I den tredje uge får eleverne en donation på 2.000 kr. Vi lægger alle tre ugers indsamling sammen.</p>
+    <table>
+        <thead>
+            <tr><th scope="col">Uge</th><th scope="col">Indsamlet</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Uge 1</td><td>3.600 kr.</td></tr>
+            <tr><td>Uge 2</td><td>2.400 kr.</td></tr>
+            <tr><td>Uge 3</td><td>2.000 kr.</td></tr>
+            <tr><th scope="row">I alt</th><td><strong>8.000 kr.</strong></td></tr>
+        </tbody>
+    </table>
+    <p>Beregning:</p>
+    <div class="calculation">\[3.600+2.400+2.000=8.000\]</div>
+    <div class="answer">✅ <strong>Svar 4: Eleverne har samlet 8.000 kr. ind efter den tredje uge.</strong></div>
+
+    <h2>5. Hvor mange kroner mangler de for at nå målet?</h2>
+    <p>Målet er 9.600 kr. De har samlet 8.000 kr.</p>
+    <p>Vi trækker fra:</p>
+    <div class="calculation">\[9.600-8.000=1.600\]</div>
+    <div class="answer">✅ <strong>Svar 5: Eleverne mangler 1.600 kr.</strong></div>
+
+    <h2>6. Hvor stor en brøkdel af målet mangler de stadig?</h2>
+    <p>Nu bliver opgaven lidt sværere. Vi skal finde ud af, hvor stor en brøkdel <strong>1.600 kr. er af 9.600 kr.</strong></p>
+
+    <h3>Trin 1: Skriv beløbene som en brøk</h3>
+    <p>Når vi vil finde en brøkdel, skriver vi:</p>
+    <div class="calculation">\[\frac{\text{Det, der mangler}}{\text{Hele målet}}\]</div>
+    <p>Derfor:</p>
+    <div class="calculation">\[\frac{1.600}{9.600}\]</div>
+
+    <h3>Trin 2: Forkort brøken</h3>
+    <p>Vi kan dividere både tæller og nævner med 100:</p>
+    <div class="calculation">\[\frac{1.600}{9.600}=\frac{16}{96}\]</div>
+    <p>Nu kan vi dividere både tæller og nævner med 16:</p>
+    <div class="calculation">\[\frac{16\div16}{96\div16}=\frac{1}{6}\]</div>
+    <div class="answer">✅ <strong>Svar 6: Eleverne mangler $\frac{1}{6}$ af målet.</strong></div>
+
+    <h3>Kontrol</h3>
+    <p>Vi kan kontrollere svaret ved at beregne en sjettedel af 9.600 kr.:</p>
+    <div class="calculation">\[9.600\div6=1.600\]</div>
+    <p>Det passer!</p>
+
+    <h2>✅ Samlet facit</h2>
+    <table>
+        <thead>
+            <tr><th scope="col">Spørgsmål</th><th scope="col">Svar</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>1. Indsamlet i uge 1</td><td><strong>3.600 kr.</strong></td></tr>
+            <tr><td>2. Mangler efter uge 1</td><td><strong>6.000 kr.</strong></td></tr>
+            <tr><td>3. Indsamlet i uge 2</td><td><strong>2.400 kr.</strong></td></tr>
+            <tr><td>4. Indsamlet efter uge 3</td><td><strong>8.000 kr.</strong></td></tr>
+            <tr><td>5. Mangler for at nå målet</td><td><strong>1.600 kr.</strong></td></tr>
+            <tr><td>6. Brøkdel, der mangler</td><td><strong>$\frac{1}{6}$</strong></td></tr>
+        </tbody>
+    </table>
+
+    <h2>⭐ Ekstra forklaring: Hvorfor er uge 2 vanskelig?</h2>
+    <p>Det vigtigste i denne opgave er at forstå forskellen mellem:</p>
+    <ol>
+        <li><strong>En brøkdel af det oprindelige beløb</strong></li>
+        <li><strong>En brøkdel af det resterende beløb</strong></li>
+    </ol>
+    <p>Lad os sammenligne.</p>
+
+    <h3>Situation A: To femtedele af hele målet</h3>
+    <p>Hvis eleverne havde samlet $\frac{2}{5}$ af <strong>hele målet</strong> i uge 2, ville beregningen være:</p>
+    <div class="calculation">\[9.600\times\frac{2}{5}=3.840\]</div>
+
+    <h3>Situation B: To femtedele af det resterende beløb</h3>
+    <p>Men opgaven siger, at eleverne samler $\frac{2}{5}$ af <strong>det, der mangler</strong>, ind.</p>
+    <p>Derfor:</p>
+    <div class="calculation">\[6.000\times\frac{2}{5}=2.400\]</div>
+    <p><strong>Forskellen er 1.440 kr.!</strong></p>
+    <p>Det viser, hvorfor det er vigtigt at læse tekstopgaver grundigt.</p>
+
+    <div class="challenge">
+        <h2>🧠 En ekstra udfordring</h2>
+        <p>Prøv at løse dette spørgsmål:</p>
+        <p><strong>Hvor stor en brøkdel af det oprindelige mål samler eleverne ind i uge 2?</strong></p>
+        <p>Vi ved, at de samler 2.400 kr. ind, og målet er 9.600 kr.</p>
+        <p>Skriv brøken:</p>
+        <div class="calculation">\[\frac{2.400}{9.600}\]</div>
+        <p>Kan du forkorte den mest muligt?</p>
+        <h3>Se svaret</h3>
+        <div class="calculation">\[\frac{2.400}{9.600}=\frac{1}{4}\]</div>
+        <p>Eleverne samler altså <strong>$\frac{1}{4}$ af det oprindelige mål</strong> ind i uge 2.</p>
+    </div>
+
+    <p><strong>Det vigtigste at lære:</strong> Når en tekstopgave bruger ord som <em>resten</em>, <em>det tilbageværende</em> eller <em>det, der mangler</em>, skal du være opmærksom på, hvilket tal brøken skal beregnes ud fra.</p>
+</body>
+</html>
