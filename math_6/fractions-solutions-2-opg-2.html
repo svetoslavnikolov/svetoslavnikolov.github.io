@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Opgave 2: Skolebiblioteket – Løsning</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .problem, .tip, .answer, .challenge { background: #f5f5f5; padding: 0.75em 1em; border-radius: 6px; margin: 1em 0; }
+        .answer { background: #eef8ee; }
+        .calculation { text-align: center; margin: 1em 0; }
+        table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+        th, td { border: 1px solid #ccc; padding: 0.5em 0.75em; text-align: left; }
+        th { background: #f5f5f5; }
+        @media print {
+            @page {
+                size: A4;
+                margin: 25mm;
+            }
+
+            body {
+                font-family: "Latin Modern Roman", "Times New Roman", serif;
+                font-size: 10pt;
+                line-height: 1.2;
+            }
+
+            h1 { font-size: 17.28pt; }
+            h2 { font-size: 14.4pt; }
+            h3 { font-size: 12pt; }
+            .back { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>📚 Opgave 2: Skolebiblioteket</h1>
+    <p><strong>Trin-for-trin løsning (6. klasse)</strong></p>
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <h2>Opgaven</h2>
+    <div class="problem">
+        <p>På skolens bibliotek er der <strong>360 bøger</strong>.</p>
+        <ul>
+            <li>$\frac{2}{5}$ af bøgerne er skønlitteratur.</li>
+            <li>$\frac{1}{3}$ af bøgerne er fagbøger.</li>
+            <li>Resten er tegneserier.</li>
+        </ul>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Hvor mange skønlitterære bøger er der?</li>
+            <li>Hvor mange fagbøger er der?</li>
+            <li>Hvor stor en brøkdel af bøgerne er tegneserier?</li>
+            <li>Hvor mange tegneserier er der?</li>
+        </ol>
+    </div>
+
+    <h2>1. Hvor mange skønlitterære bøger er der?</h2>
+    <p>Vi ved, at $\frac{2}{5}$ af de 360 bøger er skønlitteratur.</p>
+    <p>Det betyder, at vi skal finde <strong>to femtedele af 360</strong>.</p>
+
+    <h3>Trin 1: Find én femtedel</h3>
+    <p>Vi forestiller os, at alle 360 bøger deles i 5 lige store grupper. Hvor mange bøger er der i hver gruppe?</p>
+    <div class="calculation">\[360\div5=72\]</div>
+    <p>Altså:</p>
+    <div class="calculation">\[\frac{1}{5}\text{ af }360=72\]</div>
+
+    <h3>Trin 2: Find to femtedele</h3>
+    <p>Vi skal bruge 2 af de 5 grupper. Derfor ganger vi med 2:</p>
+    <div class="calculation">\[72\times2=144\]</div>
+    <p>Vi kan også skrive beregningen sådan:</p>
+    <div class="calculation">\[\begin{aligned}
+        360\times\frac{2}{5}
+        &=\frac{360\times2}{5}\\
+        &=144
+    \end{aligned}\]</div>
+    <div class="answer">✅ <strong>Svar 1: Der er 144 skønlitterære bøger.</strong></div>
+
+    <div class="tip">
+        <h3>Huskeregel</h3>
+        <p>Når du skal finde en brøkdel af et tal:</p>
+        <div class="calculation">\[\boxed{\text{Tal}\div\text{nævner}\times\text{tæller}}\]</div>
+        <ul>
+            <li><strong>Nævneren</strong> fortæller, hvor mange lige store dele vi deler i.</li>
+            <li><strong>Tælleren</strong> fortæller, hvor mange af delene vi skal bruge.</li>
+        </ul>
+    </div>
+
+    <h2>2. Hvor mange fagbøger er der?</h2>
+    <p>Vi ved, at $\frac{1}{3}$ af bøgerne er fagbøger. Det betyder, at vi skal finde <strong>en tredjedel af 360</strong>.</p>
+
+    <h3>Trin 1: Del bøgerne i tre lige store grupper</h3>
+    <div class="calculation">\[360\div3=120\]</div>
+    <p>Da tælleren er 1, skal vi kun bruge én gruppe.</p>
+    <div class="answer">✅ <strong>Svar 2: Der er 120 fagbøger.</strong></div>
+
+    <h3>Hvor mange bøger har vi nu fordelt?</h3>
+    <p>Vi har fundet:</p>
+    <ul>
+        <li>Skønlitteratur: 144 bøger.</li>
+        <li>Fagbøger: 120 bøger.</li>
+    </ul>
+    <p>I alt:</p>
+    <div class="calculation">\[144+120=264\]</div>
+    <p>Vi har altså fordelt 264 af de 360 bøger.</p>
+
+    <h2>3. Hvor stor en brøkdel er tegneserier?</h2>
+    <p>Dette spørgsmål er lidt sværere, fordi vi skal <strong>lægge brøker sammen og derefter trække fra 1</strong>.</p>
+    <p>Vi ved:</p>
+    <ul>
+        <li>$\frac{2}{5}$ er skønlitteratur.</li>
+        <li>$\frac{1}{3}$ er fagbøger.</li>
+        <li>Resten er tegneserier.</li>
+    </ul>
+
+    <h3>Trin 1: Find en fælles nævner</h3>
+    <p>Vi vil lægge disse brøker sammen:</p>
+    <div class="calculation">\[\frac{2}{5}+\frac{1}{3}\]</div>
+    <p>Men nævnerne er forskellige: 5 og 3. Vi skal derfor finde en <strong>fælles nævner</strong>.</p>
+    <p>Det mindste tal, som både 5 og 3 går op i, er 15. Derfor bruger vi 15 som fælles nævner.</p>
+
+    <h3>Trin 2: Forlæng den første brøk</h3>
+    <p>Vi vil omskrive $\frac{2}{5}$, så nævneren bliver 15. Vi ganger både tæller og nævner med 3:</p>
+    <div class="calculation">\[\frac{2}{5}=\frac{2\times3}{5\times3}=\frac{6}{15}\]</div>
+
+    <h3>Trin 3: Forlæng den anden brøk</h3>
+    <p>Vi vil omskrive $\frac{1}{3}$, så nævneren bliver 15. Vi ganger både tæller og nævner med 5:</p>
+    <div class="calculation">\[\frac{1}{3}=\frac{1\times5}{3\times5}=\frac{5}{15}\]</div>
+
+    <h3>Trin 4: Læg brøkerne sammen</h3>
+    <p>Nu har begge brøker samme nævner:</p>
+    <div class="calculation">\[\frac{6}{15}+\frac{5}{15}=\frac{11}{15}\]</div>
+    <p>Det betyder, at <strong>11 femtendedele af bøgerne er enten skønlitteratur eller fagbøger</strong>.</p>
+
+    <h3>Trin 5: Find den resterende brøkdel</h3>
+    <p>Alle bøgerne tilsammen svarer til 1 hel. Vi kan skrive 1 som:</p>
+    <div class="calculation">\[1=\frac{15}{15}\]</div>
+    <p>Vi trækker nu de 11 femtendedele fra:</p>
+    <div class="calculation">\[\frac{15}{15}-\frac{11}{15}=\frac{4}{15}\]</div>
+    <div class="answer">✅ <strong>Svar 3: $\frac{4}{15}$ af bøgerne er tegneserier.</strong></div>
+
+    <h2>4. Hvor mange tegneserier er der?</h2>
+    <p>Vi ved nu, at $\frac{4}{15}$ af de 360 bøger er tegneserier. Vi skal derfor finde:</p>
+    <div class="calculation">\[\frac{4}{15}\text{ af }360\]</div>
+
+    <h3>Trin 1: Find én femtendedel</h3>
+    <p>Vi dividerer 360 med 15:</p>
+    <div class="calculation">\[360\div15=24\]</div>
+    <p>Altså svarer $\frac{1}{15}$ til 24 bøger.</p>
+
+    <h3>Trin 2: Find fire femtendedele</h3>
+    <p>Vi ganger med 4:</p>
+    <div class="calculation">\[24\times4=96\]</div>
+    <div class="answer">✅ <strong>Svar 4: Der er 96 tegneserier.</strong></div>
+
+    <h2>✅ Kontrol: Passer vores svar?</h2>
+    <p>En god matematiker kontrollerer altid, om resultatet giver mening.</p>
+    <p>Vi har fundet:</p>
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Bogtype</th>
+                <th scope="col">Brøkdel</th>
+                <th scope="col">Antal bøger</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Skønlitteratur</td><td>$\frac{2}{5}$</td><td>144</td></tr>
+            <tr><td>Fagbøger</td><td>$\frac{1}{3}$</td><td>120</td></tr>
+            <tr><td>Tegneserier</td><td>$\frac{4}{15}$</td><td>96</td></tr>
+            <tr><th scope="row">I alt</th><td><strong>1</strong></td><td><strong>360</strong></td></tr>
+        </tbody>
+    </table>
+
+    <h3>Kontrol med antal bøger</h3>
+    <div class="calculation">\[144+120+96=360\]</div>
+    <p>Det passer med bibliotekets samlede antal bøger.</p>
+
+    <h3>Kontrol med brøker</h3>
+    <p>Vi omskriver alle brøker til femtendedele:</p>
+    <div class="calculation">\[\frac{2}{5}+\frac{1}{3}+\frac{4}{15}\]</div>
+    <div class="calculation">\[=\frac{6}{15}+\frac{5}{15}+\frac{4}{15}\]</div>
+    <div class="calculation">\[=\frac{15}{15}=1\]</div>
+    <p>Det passer også!</p>
+
+    <h2>⭐ En anden måde at løse spørgsmål 4</h2>
+    <p>Vi kunne faktisk have fundet antallet af tegneserier <strong>uden først at beregne brøken $\frac{4}{15}$</strong>.</p>
+    <p>Vi ved allerede:</p>
+    <ul>
+        <li>Der er 360 bøger i alt.</li>
+        <li>144 er skønlitteratur.</li>
+        <li>120 er fagbøger.</li>
+    </ul>
+    <p>Vi trækker derfor de to grupper fra det samlede antal:</p>
+    <div class="calculation">\[360-144-120=96\]</div>
+    <p>Vi får præcis samme resultat.</p>
+
+    <h3>Hvilken metode er bedst?</h3>
+    <ul>
+        <li>Hvis spørgsmålet handler om <strong>antal bøger</strong>, er det ofte nemmest at trække fra.</li>
+        <li>Hvis spørgsmålet handler om <strong>brøkdele</strong>, er det bedst at regne med brøker.</li>
+    </ul>
+    <p>Begge metoder er korrekte.</p>
+
+    <div class="challenge">
+        <h2>🧠 Ekstra udfordring</h2>
+        <p>Prøv nu at løse en lignende opgave selv.</p>
+        <p>Et bibliotek har <strong>480 bøger</strong>.</p>
+        <ul>
+            <li>$\frac{3}{8}$ er skønlitteratur.</li>
+            <li>$\frac{1}{4}$ er fagbøger.</li>
+            <li>Resten er tegneserier.</li>
+        </ul>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Hvor mange skønlitterære bøger er der?</li>
+            <li>Hvor mange fagbøger er der?</li>
+            <li>Hvor stor en brøkdel er tegneserier?</li>
+            <li>Hvor mange tegneserier er der?</li>
+        </ol>
+        <p><strong>Tip:</strong> Find først en fælles nævner for $\frac{3}{8}$ og $\frac{1}{4}$.</p>
+    </div>
+
+    <h2>Det vigtigste at lære</h2>
+    <p>Denne opgave træner tre centrale færdigheder i brøkregning:</p>
+    <ol>
+        <li><strong>At beregne en brøkdel af et tal.</strong></li>
+        <li><strong>At finde fælles nævner og lægge brøker sammen.</strong></li>
+        <li><strong>At beregne den resterende brøkdel.</strong></li>
+    </ol>
+    <p>Hvis eleven kan løse alle fire spørgsmål og forklare, hvorfor beregningerne virker, har eleven en god forståelse af denne type brøkopgaver.</p>
+</body>
+</html>
