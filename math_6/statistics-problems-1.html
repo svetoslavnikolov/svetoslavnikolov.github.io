@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Matematikprøve: Statistik og sandsynlighed</title>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .instructions { background: #f5f5f5; padding: 0.5em 1em; border-radius: 6px; }
+        .task { border: 1px solid #ccc; border-radius: 6px; padding: 0.5em 1em; margin: 1.5em 0; }
+        .task h3 { margin-top: 0.4em; }
+        .data { font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+        th, td { border: 1px solid #ccc; padding: 0.5em 0.75em; text-align: left; vertical-align: top; }
+        th { background: #f5f5f5; }
+        @media print {
+            @page {
+                size: A4;
+                margin: 25mm;
+            }
+
+            body {
+                font-family: "Latin Modern Roman", "Times New Roman", serif;
+                font-size: 10pt;
+                line-height: 1.2;
+            }
+
+            h1 { font-size: 17.28pt; }
+            h2 { font-size: 14.4pt; }
+            h3 { font-size: 12pt; }
+            .back { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Matematikprøve: Statistik og sandsynlighed</h1>
+    <p><strong>6. klasse, 20 opgaver</strong></p>
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <p><strong>Navn:</strong> __________________________</p>
+    <p><strong>Dato:</strong> __________________________</p>
+
+    <div class="instructions">
+        <p><strong>Tid:</strong> 60–75 minutter</p>
+        <p><strong>Hjælpemidler:</strong> Papir, blyant, lineal og lommeregner</p>
+        <p><strong>Sværhedsgrad:</strong> ⭐ Let | ⭐⭐ Middel | ⭐⭐⭐ Svær</p>
+        <p><strong>Instruktion:</strong> Vis dine mellemregninger. Skriv enheder på dine svar, hvor det er relevant. Ved diagramopgaver skal du huske overskrift og akser.</p>
+    </div>
+    <p>Prøven dækker de vigtigste færdigheder inden for statistik og sandsynlighed i 6. klasse.</p>
+
+    <h2>Del 1: Observationer og hyppighed</h2>
+
+    <section class="task">
+        <h3>Opgave 1: Antal søskende ⭐</h3>
+        <p><em>Observationer og datasæt</em></p>
+        <p>12 elever har følgende antal søskende:</p>
+        <p class="data">1, 2, 0, 1, 3, 2, 1, 0, 2, 1, 4, 1</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Hvor mange observationer er der?</li>
+            <li>Hvad er den mindste observation?</li>
+            <li>Hvad er den største observation?</li>
+            <li>Hvor mange elever har præcis 1 søskende?</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h3>Opgave 2: Fodboldmål ⭐</h3>
+        <p><em>Hyppighed</em></p>
+        <p>En fodboldspiller scorer følgende antal mål i 15 kampe:</p>
+        <p class="data">2, 1, 0, 3, 2, 1, 2, 0, 1, 3, 2, 1, 0, 2, 1</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Lav en hyppighedstabel med antal mål fra 0 til 3.</li>
+            <li>Hvor mange kampe scorer spilleren præcis 2 mål?</li>
+            <li>Hvor mange kampe scorer spilleren mindst 2 mål?</li>
+            <li>Kontrollér, at hyppighederne tilsammen giver 15.</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h3>Opgave 3: Transport til skole ⭐⭐</h3>
+        <p><em>Hyppighed og frekvens</em></p>
+        <p>En klasse med 25 elever bliver spurgt, hvordan de kommer i skole.</p>
+        <table>
+            <thead><tr><th scope="col">Transport</th><th scope="col">Antal elever</th></tr></thead>
+            <tbody>
+                <tr><td>Cykel</td><td>10</td></tr>
+                <tr><td>Går</td><td>5</td></tr>
+                <tr><td>Bus</td><td>7</td></tr>
+                <tr><td>Bil</td><td>3</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Hvad er hyppigheden for elever, der cykler?</li>
+            <li>Beregn frekvensen for elever, der tager bussen.</li>
+            <li>Hvor mange procent går i skole?</li>
+            <li>Kontrollér, at frekvenserne tilsammen giver 100 %.</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h3>Opgave 4: Favoritfrugt ⭐⭐</h3>
+        <p><em>Frekvenser og procent</em></p>
+        <p>40 elever vælger deres favoritfrugt.</p>
+        <ul>
+            <li>16 vælger æbler.</li>
+            <li>12 vælger bananer.</li>
+            <li>8 vælger jordbær.</li>
+            <li>4 vælger appelsiner.</li>
+        </ul>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Beregn frekvensen for hver frugt.</li>
+            <li>Skriv frekvenserne som procent.</li>
+            <li>Hvilken frugt er mest populær?</li>
+            <li>Hvor stor en brøkdel vælger bananer? Forkort brøken.</li>
+        </ol>
+    </section>
+
+    <h2>Del 2: Gennemsnit, median og typetal</h2>
+
+    <section class="task">
+        <h3>Opgave 5: Matematikprøven ⭐</h3>
+        <p><em>Gennemsnit</em></p>
+        <p>Fem elever får følgende point:</p>
+        <p class="data">6, 8, 7, 9, 10</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Hvor mange point får eleverne tilsammen?</li>
+            <li>Beregn gennemsnittet.</li>
+            <li>En sjette elev får 8 point. Hvad bliver det nye gennemsnit?</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h3>Opgave 6: Læste bøger ⭐⭐</h3>
+        <p><em>Gennemsnit og typetal</em></p>
+        <p>Otte elever har læst følgende antal bøger:</p>
+        <p class="data">2, 4, 3, 5, 2, 6, 4, 2</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Beregn gennemsnittet.</li>
+            <li>Find typetallet.</li>
+            <li>Hvad fortæller typetallet om elevernes læsevaner?</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h3>Opgave 7: Højder i klassen ⭐⭐</h3>
+        <p><em>Median</em></p>
+        <p>Syv elever har følgende højder i centimeter:</p>
+        <p class="data">148, 152, 145, 160, 155, 150, 158</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Sæt højderne i stigende rækkefølge.</li>
+            <li>Find medianen.</li>
+            <li>Find den mindste og største højde.</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h3>Opgave 8: Lommepenge ⭐⭐</h3>
+        <p><em>Median ved lige antal observationer</em></p>
+        <p>Seks elever får følgende beløb i lommepenge hver uge:</p>
+        <p class="data">40, 60, 50, 80, 70, 100 kr.</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Sæt beløbene i stigende rækkefølge.</li>
+            <li>Find medianen.</li>
+            <li>Beregn gennemsnittet.</li>
+            <li>Forklar forskellen mellem median og gennemsnit.</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h3>Opgave 9: Temperaturer ⭐⭐</h3>
+        <p><em>Variationsbredde</em></p>
+        <p>Temperaturen måles hver dag i en uge:</p>
+        <p class="data">12, 15, 13, 18, 16, 11, 20 °C</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Hvad er den højeste temperatur?</li>
+            <li>Hvad er den laveste temperatur?</li>
+            <li>Beregn variationsbredden.</li>
+            <li>Beregn gennemsnitstemperaturen.</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h3>Opgave 10: To klasser ⭐⭐⭐</h3>
+        <p><em>Sammenligning af datasæt</em></p>
+        <p><strong>Klasse A:</strong></p>
+        <p class="data">4, 5, 6, 7, 8</p>
+        <p><strong>Klasse B:</strong></p>
+        <p class="data">2, 3, 6, 9, 10</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Beregn gennemsnittet for begge klasser.</li>
+            <li>Find medianen for begge klasser.</li>
+            <li>Beregn variationsbredden for begge klasser.</li>
+            <li>Hvilken klasse har størst spredning i resultaterne?</li>
+            <li>Forklar, hvorfor gennemsnittet alene ikke fortæller hele historien.</li>
+        </ol>
+    </section>
+
+    <h2>Del 3: Diagrammer</h2>
+
+    <section class="task">
+        <h3>Opgave 11: Sportsgrene ⭐</h3>
+        <p><em>Søjlediagram</em></p>
+        <p>30 elever bliver spurgt om deres yndlingssport.</p>
+        <table>
+            <thead><tr><th scope="col">Sport</th><th scope="col">Antal elever</th></tr></thead>
+            <tbody>
+                <tr><td>Fodbold</td><td>12</td></tr>
+                <tr><td>Håndbold</td><td>8</td></tr>
+                <tr><td>Svømning</td><td>6</td></tr>
+                <tr><td>Tennis</td><td>4</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Tegn et søjlediagram.</li>
+            <li>Hvilken sport er mest populær?</li>
+            <li>Hvor mange flere elever vælger fodbold end tennis?</li>
+            <li>Hvor mange procent vælger håndbold?</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h3>Opgave 12: Temperatur gennem ugen ⭐⭐</h3>
+        <p><em>Kurvediagram</em></p>
+        <p>Temperaturen måles kl. 12 hver dag.</p>
+        <table>
+            <thead><tr><th scope="col">Dag</th><th scope="col">Temperatur</th></tr></thead>
+            <tbody>
+                <tr><td>Mandag</td><td>12 °C</td></tr>
+                <tr><td>Tirsdag</td><td>14 °C</td></tr>
+                <tr><td>Onsdag</td><td>17 °C</td></tr>
+                <tr><td>Torsdag</td><td>15 °C</td></tr>
+                <tr><td>Fredag</td><td>19 °C</td></tr>
+                <tr><td>Lørdag</td><td>21 °C</td></tr>
+                <tr><td>Søndag</td><td>18 °C</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Tegn et kurvediagram.</li>
+            <li>Hvilken dag er varmest?</li>
+            <li>Mellem hvilke to på hinanden følgende dage stiger temperaturen mest?</li>
+            <li>Hvor meget stiger temperaturen fra mandag til lørdag?</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h3>Opgave 13: Skolens budget ⭐⭐</h3>
+        <p><em>Cirkeldiagram</em></p>
+        <p>En skole bruger 20.000 kr. på aktiviteter.</p>
+        <table>
+            <thead><tr><th scope="col">Aktivitet</th><th scope="col">Beløb</th></tr></thead>
+            <tbody>
+                <tr><td>Sport</td><td>8.000 kr.</td></tr>
+                <tr><td>Musik</td><td>5.000 kr.</td></tr>
+                <tr><td>Kunst</td><td>4.000 kr.</td></tr>
+                <tr><td>Andre aktiviteter</td><td>3.000 kr.</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Beregn procentdelen for hver aktivitet.</li>
+            <li>Hvor mange grader skal sport fylde i et cirkeldiagram?</li>
+            <li>Hvor mange grader skal musik fylde?</li>
+            <li>Tegn et cirkeldiagram, eventuelt med digitale hjælpemidler.</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h3>Opgave 14: Er diagrammet misvisende? ⭐⭐⭐</h3>
+        <p><em>Kritisk vurdering af statistik</em></p>
+        <p>To butikker sælger cykler.</p>
+        <ul>
+            <li>Butik A sælger 100 cykler.</li>
+            <li>Butik B sælger 110 cykler.</li>
+        </ul>
+        <p>En reklame viser et søjlediagram, hvor den lodrette akse starter ved 95 i stedet for 0.</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Hvor mange flere cykler sælger butik B?</li>
+            <li>Hvor mange procent flere cykler sælger B end A?</li>
+            <li>Hvorfor kan diagrammet give et misvisende indtryk?</li>
+            <li>Hvordan ville du ændre diagrammet for at gøre sammenligningen tydeligere?</li>
+        </ol>
+    </section>
+
+    <h2>Del 4: Statistiske undersøgelser</h2>
+
+    <section class="task">
+        <h3>Opgave 15: Søvnvaner ⭐⭐</h3>
+        <p><em>Indsamling og analyse af data</em></p>
+        <p>Ti elever fortæller, hvor mange timer de sov sidste nat:</p>
+        <p class="data">8, 9, 7, 8, 10, 9, 8, 7, 9, 8</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Lav en hyppighedstabel.</li>
+            <li>Find typetallet.</li>
+            <li>Find medianen.</li>
+            <li>Beregn gennemsnittet.</li>
+            <li>Hvad kan du konkludere om disse ti elevers søvn?</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h3>Opgave 16: Undersøgelse af skærmtid ⭐⭐⭐</h3>
+        <p><em>Planlægning af en statistisk undersøgelse</em></p>
+        <p>Du vil undersøge, hvor meget tid elever i 6. klasse bruger på skærme hver dag.</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Formulér et præcist spørgsmål, du kan stille eleverne.</li>
+            <li>Forklar, hvordan du vil indsamle svarene.</li>
+            <li>Hvilket diagram vil du bruge til at præsentere resultaterne?</li>
+            <li>Hvilke statistiske mål vil være nyttige?</li>
+            <li>Hvorfor er det vigtigt at spørge flere elever og ikke kun dine nærmeste venner?</li>
+        </ol>
+    </section>
+
+    <h2>Del 5: Sandsynlighed</h2>
+
+    <section class="task">
+        <h3>Opgave 17: Terningkast ⭐</h3>
+        <p><em>Grundlæggende sandsynlighed</em></p>
+        <p>Du kaster en almindelig sekssidet terning.</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Hvad er sandsynligheden for at slå en 4?</li>
+            <li>Hvad er sandsynligheden for at slå et lige tal?</li>
+            <li>Hvad er sandsynligheden for at slå et tal større end 4?</li>
+            <li>Skriv sandsynligheden for at slå et lige tal som procent.</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h3>Opgave 18: Kugler i en pose ⭐⭐</h3>
+        <p><em>Sandsynlighed med brøker</em></p>
+        <p>En pose indeholder:</p>
+        <ul>
+            <li>5 røde kugler.</li>
+            <li>3 blå kugler.</li>
+            <li>2 grønne kugler.</li>
+        </ul>
+        <p>Du trækker én tilfældig kugle.</p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Hvor mange kugler er der i alt?</li>
+            <li>Hvad er sandsynligheden for at trække en rød kugle?</li>
+            <li>Hvad er sandsynligheden for at trække en grøn kugle?</li>
+            <li>Hvad er sandsynligheden for ikke at trække en blå kugle?</li>
+            <li>Skriv sandsynligheden for at trække en blå kugle som procent.</li>
+        </ol>
+    </section>
+
+    <section class="task">
+        <h3>Opgave 19: Møntkast ⭐⭐⭐</h3>
+        <p><em>Eksperimentel og teoretisk sandsynlighed</em></p>
+        <p>En elev kaster en mønt 50 gange.</p>
+        <ul>
+            <li>Plat: 28 gange.</li>
+            <li>Krone: 22 gange.</li>
+        </ul>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Beregn den observerede frekvens af plat.</li>
+            <li>Hvad er den teoretiske sandsynlighed for plat, hvis mønten er fair?</li>
+            <li>Hvorfor er de to resultater ikke nødvendigvis ens?</li>
+            <li>Hvis eleven kaster mønten 1.000 gange, vil den observerede frekvens typisk komme tættere på 50 %? Forklar.</li>
+        </ol>
+    </section>
+
+    <h2>Del 6: Den store statistikopgave</h2>
+
+    <section class="task">
+        <h3>Opgave 20: Skolens motionsdag ⭐⭐⭐</h3>
+        <p><em>Samlet anvendelse af statistik</em></p>
+        <p>12 elever løber følgende antal kilometer på skolens motionsdag:</p>
+        <p class="data">3, 5, 4, 6, 5, 7, 4, 5, 8, 6, 5, 6</p>
+
+        <h4>A. Observationer</h4>
+        <ol>
+            <li>Hvor mange observationer er der?</li>
+            <li>Hvad er den mindste og største observation?</li>
+        </ol>
+
+        <h4>B. Hyppighed og frekvens</h4>
+        <ol>
+            <li>Lav en hyppighedstabel.</li>
+            <li>Beregn frekvensen for elever, der løber præcis 5 km.</li>
+        </ol>
+
+        <h4>C. Statistiske mål</h4>
+        <ol>
+            <li>Beregn gennemsnittet.</li>
+            <li>Find medianen.</li>
+            <li>Find typetallet.</li>
+            <li>Beregn variationsbredden.</li>
+        </ol>
+
+        <h4>D. Diagrammer og fortolkning</h4>
+        <ol>
+            <li>Tegn et søjlediagram.</li>
+            <li>Hvor mange procent af eleverne løber mindst 6 km?</li>
+            <li>Skriv to konklusioner, som dine beregninger understøtter.</li>
+        </ol>
+    </section>
+
+    <h2>Oversigt over færdigheder</h2>
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Opgave</th>
+                <th scope="col">Færdighed</th>
+                <th scope="col">Niveau</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><th scope="row">1</th><td>Observationer og datasæt</td><td>⭐</td></tr>
+            <tr><th scope="row">2</th><td>Hyppighedstabeller</td><td>⭐</td></tr>
+            <tr><th scope="row">3</th><td>Hyppighed og frekvens</td><td>⭐⭐</td></tr>
+            <tr><th scope="row">4</th><td>Frekvens og procent</td><td>⭐⭐</td></tr>
+            <tr><th scope="row">5</th><td>Gennemsnit</td><td>⭐</td></tr>
+            <tr><th scope="row">6</th><td>Gennemsnit og typetal</td><td>⭐⭐</td></tr>
+            <tr><th scope="row">7</th><td>Median</td><td>⭐⭐</td></tr>
+            <tr><th scope="row">8</th><td>Median og gennemsnit</td><td>⭐⭐</td></tr>
+            <tr><th scope="row">9</th><td>Variationsbredde</td><td>⭐⭐</td></tr>
+            <tr><th scope="row">10</th><td>Sammenligning af datasæt</td><td>⭐⭐⭐</td></tr>
+            <tr><th scope="row">11</th><td>Søjlediagrammer</td><td>⭐</td></tr>
+            <tr><th scope="row">12</th><td>Kurvediagrammer</td><td>⭐⭐</td></tr>
+            <tr><th scope="row">13</th><td>Cirkeldiagrammer</td><td>⭐⭐</td></tr>
+            <tr><th scope="row">14</th><td>Kritisk vurdering af diagrammer</td><td>⭐⭐⭐</td></tr>
+            <tr><th scope="row">15</th><td>Analyse af datasæt</td><td>⭐⭐</td></tr>
+            <tr><th scope="row">16</th><td>Statistiske undersøgelser</td><td>⭐⭐⭐</td></tr>
+            <tr><th scope="row">17</th><td>Sandsynlighed med terninger</td><td>⭐</td></tr>
+            <tr><th scope="row">18</th><td>Sandsynlighed med brøker</td><td>⭐⭐</td></tr>
+            <tr><th scope="row">19</th><td>Eksperimentel sandsynlighed</td><td>⭐⭐⭐</td></tr>
+            <tr><th scope="row">20</th><td>Samlet statistisk analyse</td><td>⭐⭐⭐</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Anbefalet vurdering</h2>
+    <p>Prøven kan bruges til at vurdere tre niveauer:</p>
+    <ul>
+        <li><strong>Grundlæggende:</strong> Opgave 1–9, 11 og 17. Eleven behersker de centrale beregninger og begreber.</li>
+        <li><strong>God forståelse:</strong> Opgave 10, 12–13, 15 og 18. Eleven kan kombinere færdigheder og fortolke resultater.</li>
+        <li><strong>Avanceret forståelse:</strong> Opgave 14, 16, 19 og 20. Eleven kan undersøge, analysere og vurdere statistiske oplysninger.</li>
+    </ul>
+    <p><strong>Lærerens anbefaling:</strong> Bed eleven vise mellemregninger og forklare sine konklusioner. I statistik er det vigtigt ikke kun at kunne beregne gennemsnit, median og frekvens, men også at forstå, hvad resultaterne fortæller.</p>
+    <p>Prøven er udformet som en praktisk test til dansk 6. klasse og dækker både de centrale og de mere udfordrende færdigheder inden for statistik og sandsynlighed.</p>
+</body>
+</html>
