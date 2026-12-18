@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Brøker – Løsninger</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        ol li { margin-bottom: 1em; font-size: 1.2em; }
+        ol { list-style: none; counter-reset: problem; padding-left: 1em; }
+        ol li { counter-increment: problem; }
+        ol li::before { content: counter(problem) ")\00a0\00a0"; font-weight: bold; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        @media print {
+            @page {
+                size: A4;
+                margin: 25mm;
+            }
+
+            body {
+                font-family: "Latin Modern Roman", "Times New Roman", serif;
+                font-size: 10pt;
+                line-height: 1.2;
+            }
+
+            h1 { font-size: 17.28pt; }
+            h2 { font-size: 14.4pt; }
+            h3 { font-size: 12pt; }
+            iframe, .back { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Brøker – Løsninger</h1>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <h2>Del 1: Forståelse af brøker</h2>
+    <ol>
+        <li>$3$ = tæller, $7$ = nævner.</li>
+        <li>$\frac{5}{8}$</li>
+        <li>$\frac{2}{3}$</li>
+        <li>$\frac{1}{4},\ \frac{1}{2},\ \frac{3}{4},\ \frac{5}{4}$</li>
+    </ol>
+
+    <h2>Del 2: Forkortelse og forlængelse</h2>
+    <ol style="counter-reset: problem 4">
+        <li>$\frac{2}{3}$</li>
+        <li>$\frac{8}{20}$</li>
+        <li>$15$</li>
+        <li>$\frac{2}{3}$</li>
+    </ol>
+
+    <h2>Del 3: Addition og subtraktion</h2>
+    <ol style="counter-reset: problem 8">
+        <li>$\frac{5}{7}$</li>
+        <li>$\frac{5}{6}$</li>
+        <li>$\frac{7}{12}$</li>
+        <li>$\frac{11}{8}=1\frac{3}{8}$</li>
+    </ol>
+
+    <h2>Del 4: Multiplikation og division</h2>
+    <ol style="counter-reset: problem 12">
+        <li>$\frac{6}{5}=1\frac{1}{5}$</li>
+        <li>$\frac{1}{2}$</li>
+        <li>$\frac{3}{8}$</li>
+        <li>$\frac{5}{6}$</li>
+    </ol>
+
+    <h2>Del 5: Brøker, decimaltal og procent</h2>
+    <ol style="counter-reset: problem 16">
+        <li>0,375</li>
+        <li>75&nbsp;%</li>
+    </ol>
+
+    <h2>Del 6: Tekstopgaver</h2>
+    <ol style="counter-reset: problem 18">
+        <li>12 elever</li>
+        <li>
+            a) $\frac{7}{12}$
+            <br>b) $\frac{5}{12}$
+        </li>
+    </ol>
+</body>
+</html>
