@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Opgave 15: Søvnvaner – Løsning</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        .problem, .answer { background: #f5f5f5; padding: 0.75em 1em; border-radius: 6px; margin: 1em 0; }
+        .answer { background: #eef8ee; }
+        .calculation { text-align: center; margin: 0.75em 0; }
+        table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+        th, td { border: 1px solid #ccc; padding: 0.5em 0.75em; text-align: left; }
+        th { background: #f5f5f5; }
+        @media print {
+            @page {
+                size: A4;
+                margin: 25mm;
+            }
+
+            body {
+                font-family: "Latin Modern Roman", "Times New Roman", serif;
+                font-size: 10pt;
+                line-height: 1.2;
+            }
+
+            h1 { font-size: 17.28pt; }
+            h2 { font-size: 14.4pt; }
+            h3 { font-size: 12pt; }
+            .back { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Opgave 15: Søvnvaner ⭐⭐</h1>
+    <p><strong>Løsning</strong></p>
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <h2>Opgaven</h2>
+    <div class="problem">
+        <p>Ti elever fortæller, hvor mange timer de sov sidste nat:</p>
+        <p><strong>8, 9, 7, 8, 10, 9, 8, 7, 9, 8 timer</strong></p>
+        <p><strong>Spørgsmål:</strong></p>
+        <ol>
+            <li>Lav en hyppighedstabel.</li>
+            <li>Find typetallet.</li>
+            <li>Find medianen.</li>
+            <li>Beregn gennemsnittet.</li>
+            <li>Hvad kan du konkludere om disse ti elevers søvn?</li>
+        </ol>
+    </div>
+
+    <h2>1. Hyppighedstabel</h2>
+    <p>Vi tæller, hvor mange gange hver observation forekommer. Frekvensen viser, hvor stor en andel af de ti elever det er.</p>
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Søvn (timer)</th>
+                <th scope="col">Hyppighed</th>
+                <th scope="col">Frekvens</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>7</td><td>2</td><td>20 %</td></tr>
+            <tr><td>8</td><td>4</td><td>40 %</td></tr>
+            <tr><td>9</td><td>3</td><td>30 %</td></tr>
+            <tr><td>10</td><td>1</td><td>10 %</td></tr>
+            <tr><th scope="row">I alt</th><td><strong>10</strong></td><td><strong>100 %</strong></td></tr>
+        </tbody>
+    </table>
+
+    <h2>2. Typetal</h2>
+    <p>Typetallet er den værdi, der forekommer flest gange. 8 timer forekommer 4 gange, hvilket er oftere end de andre værdier.</p>
+    <div class="answer">✅ <strong>Typetallet er 8 timer.</strong></div>
+
+    <h2>3. Median</h2>
+    <p>Først sorterer vi observationerne fra mindst til størst:</p>
+    <div class="calculation">\[7,\ 7,\ 8,\ 8,\ 8,\ 8,\ 9,\ 9,\ 9,\ 10\]</div>
+    <p>Der er 10 observationer, så medianen er gennemsnittet af den 5. og 6. værdi. Begge værdier er 8:</p>
+    <div class="calculation">\[\text{Median}=\frac{8+8}{2}=8\]</div>
+    <div class="answer">✅ <strong>Medianen er 8 timer.</strong></div>
+
+    <h2>4. Gennemsnit</h2>
+    <p>Vi lægger alle observationerne sammen:</p>
+    <div class="calculation">\[8+9+7+8+10+9+8+7+9+8=83\]</div>
+    <p>Derefter dividerer vi summen med antallet af elever:</p>
+    <div class="calculation">\[\text{Gennemsnit}=\frac{83}{10}=8{,}3\]</div>
+    <div class="answer">✅ <strong>Gennemsnittet er 8,3 timer pr. nat.</strong></div>
+
+    <h2>5. Konklusion</h2>
+    <p>Blandt de ti elever sov flest 8 timer, og både typetallet og medianen er 8 timer. Gennemsnittet var 8,3 timer. Observationerne går fra 7 til 10 timer.</p>
+    <p>Det beskriver netop disse ti elevers søvn den sidste nat. Vi kan ikke uden videre konkludere, at alle elever i 6. klasse sover det samme, fordi undersøgelsen kun omfatter ti elever og én nat.</p>
+
+    <h2>Samlet facit</h2>
+    <table>
+        <thead>
+            <tr><th scope="col">Spørgsmål</th><th scope="col">Svar</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Hyppighed</td><td>7 timer: 2; 8 timer: 4; 9 timer: 3; 10 timer: 1</td></tr>
+            <tr><td>Typetal</td><td>8 timer</td></tr>
+            <tr><td>Median</td><td>8 timer</td></tr>
+            <tr><td>Gennemsnit</td><td>8,3 timer</td></tr>
+            <tr><td>Observationer</td><td>De ti elever sov 7–10 timer den sidste nat</td></tr>
+        </tbody>
+    </table>
+</body>
+</html>
