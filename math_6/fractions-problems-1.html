@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Brøker – Opgaver</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+        ol li { margin-bottom: 1em; font-size: 1.2em; }
+        ol { list-style: none; counter-reset: problem; padding-left: 1em; }
+        ol li { counter-increment: problem; }
+        ol li::before { content: counter(problem) ")\00a0\00a0"; }
+        .back { display: inline-block; padding: 0.3em 0.8em; border: 1px solid #0366d6; border-radius: 6px; color: #0366d6; text-decoration: none; }
+        .back:hover { background: #0366d6; color: #fff; }
+        @media print {
+            @page {
+                size: A4;
+                margin: 25mm;
+            }
+
+            body {
+                font-family: "Latin Modern Roman", "Times New Roman", serif;
+                font-size: 10pt;
+                line-height: 1.2;
+            }
+
+            h1 { font-size: 17.28pt; }
+            h2 { font-size: 14.4pt; }
+            h3 { font-size: 12pt; }
+            iframe, .back { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Brøker – Opgaver</h1>
+
+    <p><a class="back" href="index.html">BACK</a></p>
+
+    <h2>Del 1: Forståelse af brøker</h2>
+    <p><em>Let niveau, opgave 1–4</em></p>
+    <ol>
+        <li>I brøken $\frac{3}{7}$, hvad kaldes tallet 3, og hvad kaldes tallet 7?</li>
+        <li>En pizza er delt i 8 lige store stykker. Du spiser 3 stykker. Hvor stor en brøkdel af pizzaen er tilbage?</li>
+        <li>Hvilken brøk er størst: $\frac{2}{3}$ eller $\frac{3}{5}$?</li>
+        <li>Sæt følgende brøker i rækkefølge fra mindst til størst: $\frac{3}{4},\ \frac{1}{2},\ \frac{1}{4},\ \frac{5}{4}$.</li>
+    </ol>
+
+    <h2>Del 2: Forkortelse og forlængelse</h2>
+    <p><em>Let til middel niveau, opgave 5–8</em></p>
+    <ol style="counter-reset: problem 4">
+        <li>Forkort brøken mest muligt: $\frac{12}{18}$.</li>
+        <li>Forlæng brøken $\frac{2}{5}$, så nævneren bliver 20.</li>
+        <li>Hvilket tal mangler? $\frac{3}{4}=\frac{?}{20}$.</li>
+        <li>Forkort brøken mest muligt: $\frac{24}{36}$.</li>
+    </ol>
+
+    <h2>Del 3: Addition og subtraktion</h2>
+    <p><em>Middel niveau, opgave 9–12</em></p>
+    <ol style="counter-reset: problem 8">
+        <li>Beregn: $\frac{2}{7}+\frac{3}{7}$.</li>
+        <li>Beregn: $\frac{1}{2}+\frac{1}{3}$.</li>
+        <li>Beregn: $\frac{5}{6}-\frac{1}{4}$.</li>
+        <li>Beregn og forkort resultatet: $\frac{3}{4}+\frac{5}{8}$.</li>
+    </ol>
+
+    <h2>Del 4: Multiplikation og division</h2>
+    <p><em>Middel til svært niveau, opgave 13–16</em></p>
+    <ol style="counter-reset: problem 12">
+        <li>Beregn: $3\times\frac{2}{5}$.</li>
+        <li>Beregn og forkort: $\frac{2}{3}\times\frac{3}{4}$.</li>
+        <li>Beregn: $\frac{3}{4}\div 2$.</li>
+        <li>Beregn og forkort: $\frac{2}{3}\div\frac{4}{5}$.</li>
+    </ol>
+
+    <h2>Del 5: Brøker, decimaltal og procent</h2>
+    <p><em>Middel niveau, opgave 17–18</em></p>
+    <ol style="counter-reset: problem 16">
+        <li>Skriv $\frac{3}{8}$ som decimaltal.</li>
+        <li>Skriv $\frac{3}{4}$ som procent.</li>
+    </ol>
+
+    <h2>Del 6: Tekstopgaver</h2>
+    <p><em>Udfordrende niveau, opgave 19–20</em></p>
+    <ol style="counter-reset: problem 18">
+        <li><strong>Klassen på udflugt</strong><br>
+            En klasse har 30 elever. $\frac{2}{5}$ af eleverne cykler til skolen. Hvor mange elever cykler?
+        </li>
+        <li><strong>Kageopgaven</strong><br>
+            Anna har bagt en kage. Hun giver $\frac{1}{3}$ af kagen til sin bror og $\frac{1}{4}$ til sin søster.
+            <br>a) Hvor stor en del af kagen har hun givet væk?
+            <br>b) Hvor stor en del af kagen er tilbage?
+        </li>
+    </ol>
+</body>
+</html>
