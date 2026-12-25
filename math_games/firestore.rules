@@ -6,7 +6,7 @@ service cloud.firestore {
     // Replace with the account's User UID (Firebase console → Authentication → Users).
     function isGamer() {
       return request.auth != null
-        && request.auth.uid == 'PASTE_SHARED_ACCOUNT_UID';
+        && request.auth.uid == 'czQgb3OAq9MHncPxxQI94510LRF2';
     }
 
     // players/{nickname in lower case}
