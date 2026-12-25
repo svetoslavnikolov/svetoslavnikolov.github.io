@@ -83,9 +83,10 @@ const GAMES = {
     return { text: `${b * q} ÷ ${b}`, answer: q, difficulty: b > 9 || q > 9 ? 1.6 : 1.3, fast: 3, limit: 10 };
   } },
   mix: { name: "Mixed", make() { return GAMES[["add", "sub", "mul", "div"][rnd(0, 3)]].make(); } },
-  // The multiplication table (divisors 2–10, answers 1–10) as division. Answered with a 1–10 keypad.
+  // The multiplication table as division. Answered with a 1–10 keypad.
+  // Divisors 2–9 (no : 1, no : 10); answers 2–10 (answer 1 would be a number divided by itself).
   div_2: { name: "Division - 6 klasse", keypad: true, wrongMs: 3000, make() {
-    const b = rnd(2, 10), q = rnd(1, 10);
+    const b = rnd(2, 9), q = rnd(2, 10);
     return { text: `${b * q} : ${b}`, answer: q, difficulty: b > 5 || q > 5 ? 1.3 : 1.1, fast: 3, limit: 10 };
   } },
 };
