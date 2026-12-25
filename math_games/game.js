@@ -83,6 +83,11 @@ const GAMES = {
     return { text: `${b * q} ÷ ${b}`, answer: q, difficulty: b > 9 || q > 9 ? 1.6 : 1.3, fast: 3, limit: 10 };
   } },
   mix: { name: "Mixed", make() { return GAMES[["add", "sub", "mul", "div"][rnd(0, 3)]].make(); } },
+  // The multiplication table (divisors 2–10, answers 1–10) as division. Answered with a 1–10 keypad.
+  div_2: { name: "Division - 6 klasse", keypad: true, wrongMs: 3000, make() {
+    const b = rnd(2, 10), q = rnd(1, 10);
+    return { text: `${b * q} : ${b}`, answer: q, difficulty: b > 5 || q > 5 ? 1.3 : 1.1, fast: 3, limit: 10 };
+  } },
 };
 
 function points(q, seconds, streak) {
@@ -195,9 +200,27 @@ async function loadHistory() {
 // ---------- the round ----------
 const ROUND_MS = 60_000;
 
+// Keypad 1–10 (3 columns, 10 alone in the last row). One tap = one answer.
+for (let n = 1; n <= 10; n++) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = n; b.dataset.n = n;
+  if (n === 10) b.className = "ten";
+  b.addEventListener("click", () => { if (st && !st.locked && !st.ended) submit(n); });
+  $("keypad").append(b);
+}
+
+function setKeypadLocked(locked, right = null) {
+  $("keypad").classList.toggle("locked", locked);
+  for (const b of $("keypad").children) b.classList.toggle("right", Number(b.dataset.n) === right);
+}
+
 function startGame(key) {
   st = { key, score: 0, correct: 0, total: 0, streak: 0, q: null, qStart: 0, locked: true, ended: false,
          endAt: performance.now() + ROUND_MS, timer: null, pause: null };
+  const pad = !!GAMES[key].keypad;
+  $("keypad").hidden = !pad;
+  $("answer").hidden = pad;
+  $("typeHint").hidden = pad;
   show("game"); say("");
   $("score").textContent = "0"; $("streakInfo").textContent = "";
   nextQuestion();
@@ -217,8 +240,12 @@ function nextQuestion() {
   st.qStart = performance.now();
   st.locked = false;
   $("question").textContent = `${st.q.text} = ?`;
-  const a = $("answer");
-  a.value = ""; a.readOnly = false; a.focus();
+  if (GAMES[st.key].keypad) {
+    setKeypadLocked(false);
+  } else {
+    const a = $("answer");
+    a.value = ""; a.readOnly = false; a.focus();
+  }
   $("feedback").textContent = ""; $("feedback").className = "";
 }
 
@@ -236,11 +263,12 @@ $("answer").addEventListener("keydown", (e) => {
   if (st && !st.locked && $("answer").value !== "") submit();
 });
 
-function submit() {
+function submit(given = Number($("answer").value)) {
   const seconds = (performance.now() - st.qStart) / 1000;
-  const given = Number($("answer").value);
+  const game = GAMES[st.key];
   st.locked = true; st.total++;
   $("answer").readOnly = true;
+  if (game.keypad) setKeypadLocked(true, given === st.q.answer ? null : st.q.answer);
   if (given === st.q.answer) {
     const p = points(st.q, seconds, st.streak);
     st.score += p; st.correct++; st.streak++;
@@ -250,7 +278,7 @@ function submit() {
   } else {
     st.streak = 0;
     feedback(`${st.q.text} = ${st.q.answer}`, "bad");   // costs time and teaches
-    st.pause = setTimeout(nextQuestion, 1500);
+    st.pause = setTimeout(nextQuestion, game.wrongMs ?? 1500);
   }
   $("streakInfo").textContent = st.streak >= 2 ? `Streak ×${st.streak}` : "";
 }
