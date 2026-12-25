@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Only the shared game account may use the database.
+    // Replace with the account's User UID (Firebase console → Authentication → Users).
+    function isGamer() {
+      return request.auth != null
+        && request.auth.uid == 'PASTE_SHARED_ACCOUNT_UID';
+    }
+
+    // players/{nickname in lower case}
+    match /players/{playerId} {
+      allow read: if isGamer();
+
+      allow create: if isGamer()
+        && request.resource.data.keys().hasOnly(['nickname', 'createdAt'])
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() >= 2
+        && request.resource.data.nickname.size() <= 20
+        && request.resource.data.nickname == request.resource.data.nickname.trim()
+        && playerId == request.resource.data.nickname.lower()
+        && request.resource.data.createdAt == request.time;
+
+      // Players can't be renamed or deleted from the game. Do it in the console.
+      allow update, delete: if false;
+
+      // players/{playerId}/results/{auto id}
+      match /results/{resultId} {
+        allow read: if isGamer();
+
+        allow create: if isGamer()
+          && exists(/databases/$(database)/documents/players/$(playerId))
+          && request.resource.data.keys().hasOnly(['game', 'score', 'correct', 'total', 'durationMs', 'createdAt'])
+          && request.resource.data.game in ['add', 'sub', 'mul', 'div', 'mix']
+          && request.resource.data.score is int
+          && request.resource.data.score >= 0
+          && request.resource.data.score <= 20000
+          && request.resource.data.correct is int
+          && request.resource.data.correct >= 0
+          && request.resource.data.total is int
+          && request.resource.data.total >= request.resource.data.correct
+          && request.resource.data.total <= 150
+          && request.resource.data.durationMs is int
+          && request.resource.data.durationMs > 0
+          && request.resource.data.durationMs <= 600000
+          && request.resource.data.createdAt == request.time;
+
+        // Results can never be changed or deleted from the game.
+        allow update, delete: if false;
+      }
+    }
+
+    // Everything else is closed.
+  }
+}
