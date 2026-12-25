@@ -89,7 +89,59 @@ const GAMES = {
     const b = rnd(2, 9), q = rnd(2, 10);
     return { text: `${b * q} : ${b}`, answer: q, difficulty: b > 5 || q > 5 ? 1.3 : 1.1, fast: 3, limit: 10 };
   } },
+  // Matching board: 8 tiles = 4 pairs with equal value (fraction, decimal, percent).
+  frac: { name: "Fractions", board: true, wrongMs: 600, makeBoard() {
+    return pick(FRAC_VALUES, 4).map(makePair);   // 4 different values, so every tile has exactly one partner
+  } },
 };
+
+// ---------- fractions game ----------
+// Values that convert cleanly, plus thirds (0.333 / 0.667). Stored reduced as [numerator, denominator].
+const FRAC_VALUES = [
+  [1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5],
+  [1, 10], [3, 10], [7, 10], [9, 10], [1, 8], [3, 8], [5, 8], [7, 8],
+  [1, 20], [3, 20], [1, 25], [1, 100], [1, 3], [2, 3],
+];
+// Harder denominators give more points.
+const FRAC_DIFF = { 2: 1.0, 4: 1.0, 10: 1.0, 5: 1.1, 100: 1.1, 20: 1.2, 25: 1.2, 3: 1.3, 8: 1.4 };
+
+function pick(list, k) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = rnd(0, i); [a[i], a[j]] = [a[j], a[i]]; }
+  return a.slice(0, k);
+}
+
+const decStr = (n, d) => String(Number((n / d).toFixed(3)));          // 0.75, 0.375, 0.333, 0.667
+const pctStr = (n, d) => `${Number((100 * n / d).toFixed(1))} %`;     // 75 %, 37.5 %, 5 %
+
+// A tile is { kind: "frac", n, d } or { kind: "dec" | "pct", s }. Every tile also knows its value [n, d].
+function tileText(t) { return t.kind === "frac" ? `${t.n}/${t.d}` : t.s; }
+
+function makePair([n, d]) {
+  const fr = { kind: "frac", n, d }, dec = { kind: "dec", s: decStr(n, d) }, pct = { kind: "pct", s: pctStr(n, d) };
+  const thirds = d === 3;
+  // Equivalent fraction: 3/4 ↔ 6/8, 1/20 ↔ 5/100
+  const ks = [2, 3, 4].filter((k) => d * k <= 24);
+  if (100 % d === 0 && d >= 10 && d < 100) ks.push(100 / d);
+  const types = ["dec", "dec", "pct", "pct", "eq", "decpct"]
+    .filter((t) => !(thirds && (t === "pct" || t === "decpct")))   // 33.3 % isn't exact, so thirds use decimals
+    .filter((t) => t !== "eq" || ks.length);
+  const type = types[rnd(0, types.length - 1)];
+  let a = fr, b;
+  if (type === "dec") b = dec;
+  else if (type === "pct") b = pct;
+  else if (type === "decpct") { a = dec; b = pct; }
+  else { const k = ks[rnd(0, ks.length - 1)]; b = { kind: "frac", n: n * k, d: d * k }; }
+  const value = [n, d];
+  return { tiles: [{ ...a, value }, { ...b, value }],
+           difficulty: (FRAC_DIFF[d] ?? 1.2) + (type === "eq" ? 0.1 : 0), fast: 3, limit: 12 };
+}
+
+// "3/4 = 0.75" or "40 % = 2/5": used to explain a wrong pair.
+function explainTile(t) {
+  const [n, d] = t.value;
+  return t.kind === "frac" ? `${tileText(t)} = ${decStr(n, d)}` : `${t.s} = ${n}/${d}`;
+}
 
 function points(q, seconds, streak) {
   const speed = Math.min(1, Math.max(0, (q.limit - seconds) / (q.limit - q.fast)));
@@ -218,10 +270,12 @@ function setKeypadLocked(locked, right = null) {
 function startGame(key) {
   st = { key, score: 0, correct: 0, total: 0, streak: 0, q: null, qStart: 0, locked: true, ended: false,
          endAt: performance.now() + ROUND_MS, timer: null, pause: null, mistakes: [] };
-  const pad = !!GAMES[key].keypad;
-  $("keypad").hidden = !pad;
-  $("answer").hidden = pad;
-  $("typeHint").hidden = pad;
+  const g = GAMES[key];
+  $("keypad").hidden = !g.keypad;
+  $("board").hidden = !g.board;
+  $("question").hidden = !!g.board;
+  $("answer").hidden = !!(g.keypad || g.board);
+  $("typeHint").hidden = !!(g.keypad || g.board);
   show("game"); say("");
   $("score").textContent = "0"; $("streakInfo").textContent = "";
   nextQuestion();
@@ -237,6 +291,7 @@ function tick() {
 
 function nextQuestion() {
   if (!st || st.ended) return;
+  if (GAMES[st.key].board) { newBoard(); return; }
   st.q = GAMES[st.key].make();
   st.qStart = performance.now();
   st.locked = false;
@@ -281,6 +336,65 @@ function submit(given = Number($("answer").value)) {
     st.mistakes.push({ text: st.q.text, answer: st.q.answer, given });
     feedback(`${st.q.text} = ${st.q.answer}`, "bad");   // costs time and teaches
     st.pause = setTimeout(nextQuestion, game.wrongMs ?? 1500);
+  }
+  $("streakInfo").textContent = st.streak >= 2 ? `Streak ×${st.streak}` : "";
+}
+
+// ---------- matching board (fractions) ----------
+function tileNode(t) {
+  if (t.kind !== "frac") return document.createTextNode(t.s);
+  const f = document.createElement("span"); f.className = "fr";
+  const top = document.createElement("span"); top.textContent = t.n;
+  const bot = document.createElement("span"); bot.textContent = t.d;
+  f.append(top, bot);
+  return f;
+}
+
+function newBoard() {
+  st.pairs = GAMES[st.key].makeBoard();
+  st.tiles = pick(st.pairs.flatMap((p, i) => p.tiles.map((t) => ({ ...t, pair: i, done: false }))), 8);
+  st.sel = null; st.left = st.pairs.length;
+  const board = $("board"); board.replaceChildren();
+  for (const t of st.tiles) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "tile"; b.setAttribute("aria-label", tileText(t));
+    b.append(tileNode(t));
+    b.addEventListener("click", () => tapTile(t));
+    t.el = b;
+    board.append(b);
+  }
+  st.qStart = performance.now();
+  st.locked = false;
+  feedback("", "");
+}
+
+function tapTile(t) {
+  if (!st || st.ended || st.locked || t.done) return;
+  if (st.sel === t) { t.el.classList.remove("sel"); st.sel = null; return; }   // tap again = unselect
+  if (!st.sel) { st.sel = t; t.el.classList.add("sel"); return; }
+  const a = st.sel;
+  st.sel = null; a.el.classList.remove("sel");
+  st.total++;
+  if (a.pair === t.pair) {
+    const now = performance.now();
+    const p = points(st.pairs[t.pair], (now - st.qStart) / 1000, st.streak);
+    st.score += p; st.correct++; st.streak++;
+    st.qStart = now;                      // time for the next pair starts now
+    $("score").textContent = st.score;
+    feedback(`+${p}`, "good");
+    for (const x of [a, t]) { x.done = true; x.el.classList.add("ok"); x.el.disabled = true; }
+    if (--st.left === 0) { st.locked = true; st.pause = setTimeout(nextQuestion, 450); }
+  } else {
+    st.streak = 0;
+    const note = `${tileText(a)} ≠ ${tileText(t)}  (${explainTile(a)}, ${explainTile(t)})`;
+    st.mistakes.push({ text: note, note });
+    feedback(`${tileText(a)} ≠ ${tileText(t)}`, "bad");
+    for (const x of [a, t]) x.el.classList.add("bad");
+    st.locked = true;
+    st.pause = setTimeout(() => {
+      for (const x of [a, t]) x.el.classList.remove("bad");
+      if (!st.ended) st.locked = false;
+    }, GAMES[st.key].wrongMs);
   }
   $("streakInfo").textContent = st.streak >= 2 ? `Streak ×${st.streak}` : "";
 }
@@ -336,7 +450,7 @@ function showReview(mistakes) {
   box.append(head);
   for (const m of list) {
     const p = document.createElement("p");
-    p.textContent = `${m.text} = ${m.answer}  (you wrote ${m.given})`;
+    p.textContent = m.note ?? `${m.text} = ${m.answer}  (you wrote ${m.given})`;
     box.append(p);
   }
 }

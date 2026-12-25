@@ -32,7 +32,7 @@ service cloud.firestore {
         allow create: if isGamer()
           && exists(/databases/$(database)/documents/players/$(playerId))
           && request.resource.data.keys().hasOnly(['game', 'score', 'correct', 'total', 'durationMs', 'createdAt'])
-          && request.resource.data.game in ['add', 'sub', 'mul', 'div', 'mix', 'div_2']
+          && request.resource.data.game in ['add', 'sub', 'mul', 'div', 'mix', 'div_2', 'frac']
           && request.resource.data.score is int
           && request.resource.data.score >= 0
           && request.resource.data.score <= 30000

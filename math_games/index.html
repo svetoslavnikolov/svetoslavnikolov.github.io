@@ -47,6 +47,19 @@
   .keypad button.right { background:var(--good); }
   .keypad.locked button:not(.right) { opacity:.45; cursor:default; }
 
+  /* matching board (fractions) */
+  .board { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:24px 0 8px; }
+  .board .tile { min-height:88px; font-size:1.45rem; font-weight:700; background:#e9ecf5; color:var(--ink);
+                 border:3px solid transparent; touch-action:manipulation; transition:transform .1s; }
+  .board .tile:active { transform:scale(.96); }
+  .board .tile.sel { border-color:var(--accent); background:#dbe4ff; }
+  .board .tile.ok { background:var(--good); color:#fff; animation:vanish .45s ease-in forwards; }
+  .board .tile.bad { background:var(--bad); color:#fff; animation:shake .3s; }
+  .fr { display:inline-flex; flex-direction:column; align-items:center; line-height:1.15; }
+  .fr span:first-child { border-bottom:2px solid currentColor; padding:0 6px; }
+  @keyframes vanish { to { opacity:0; transform:scale(.6); } }
+  @keyframes shake { 25% { transform:translateX(-6px); } 75% { transform:translateX(6px); } }
+
   /* result screen */
   .rating { font-size:1.6rem; font-weight:700; margin:0 0 12px; }
   .rating .s { display:inline-block; color:#f5b700; margin-right:4px; animation:pop .45s cubic-bezier(.3,1.6,.5,1) both; }
@@ -122,6 +135,7 @@
   <section id="screen-game" hidden>
     <div class="bar"><span><span id="timeLeft">60</span> s</span><span id="streakInfo"></span><span>Score <span id="score">0</span></span></div>
     <div id="question" class="question"></div>
+    <div id="board" class="board" hidden></div>
     <input id="answer" inputmode="numeric" autocomplete="off" enterkeyhint="go" aria-label="Your answer">
     <div id="feedback"></div>
     <div id="keypad" class="keypad" hidden></div>
@@ -151,6 +165,6 @@
   </section>
 </main>
 <div id="stars" aria-hidden="true"></div>
-<script type="module" src="game.js?v=5"></script>
+<script type="module" src="game.js?v=6"></script>
 </body>
 </html>
