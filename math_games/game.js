@@ -9,11 +9,15 @@ import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc,
 
 // 1) Paste the config from Firebase console → Project settings → Your apps → Web app.
 //    This config is meant to be public. Security comes from firestore.rules.
+
+
 const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  appId: "PASTE_APP_ID",
+  apiKey: "AIzaSyCmFn5NarPjJmss9YoqxfPhToqabBlt8x4",
+  authDomain: "math-6-game.firebaseapp.com",
+  projectId: "math-6-game",
+  storageBucket: "math-6-game.firebasestorage.app",
+  messagingSenderId: "586742333575",
+  appId: "1:586742333575:web:212b41afb0e0c961d7f822"
 };
 
 // ---------- helpers ----------
@@ -105,7 +109,7 @@ $("loginForm").addEventListener("submit", async (e) => {
     await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
     $("password").value = "";
   } catch {
-    say("Login failed. Check the email and password.", true);
+    say("Login failed. Check the password.", true);
   } finally { btn.disabled = false; }
 });
 

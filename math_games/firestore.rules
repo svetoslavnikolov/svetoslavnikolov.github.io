@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Only the shared game account may use the database.
+    // Only the shared game account (players@math6.example) may use the database.
     // Replace with the account's User UID (Firebase console → Authentication → Users).
     function isGamer() {
       return request.auth != null
