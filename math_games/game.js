@@ -217,7 +217,7 @@ function setKeypadLocked(locked, right = null) {
 
 function startGame(key) {
   st = { key, score: 0, correct: 0, total: 0, streak: 0, q: null, qStart: 0, locked: true, ended: false,
-         endAt: performance.now() + ROUND_MS, timer: null, pause: null };
+         endAt: performance.now() + ROUND_MS, timer: null, pause: null, mistakes: [] };
   const pad = !!GAMES[key].keypad;
   $("keypad").hidden = !pad;
   $("answer").hidden = pad;
@@ -278,6 +278,7 @@ function submit(given = Number($("answer").value)) {
     st.pause = setTimeout(nextQuestion, 200);
   } else {
     st.streak = 0;
+    st.mistakes.push({ text: st.q.text, answer: st.q.answer, given });
     feedback(`${st.q.text} = ${st.q.answer}`, "bad");   // costs time and teaches
     st.pause = setTimeout(nextQuestion, game.wrongMs ?? 1500);
   }
@@ -290,15 +291,155 @@ function stopRound() {
   $("answer").blur();
 }
 
+// ---------- result screen ----------
+const fmt = (n) => n.toLocaleString();
+function ordinal(n) {
+  const s = n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] ?? "th");
+  return n + s;
+}
+const rankName = (n) => (n === 1 ? "Best" : ordinal(n));
+const rankColor = (n) => ["#b7791f", "#667085", "#a0522d"][n - 1] ?? "#98a2b3";   // gold, silver, bronze
+
+let countTok = 0;
+function countUp(el, target, ms = 1000) {
+  const tok = ++countTok, t0 = performance.now();
+  const step = (t) => {
+    if (tok !== countTok) return;
+    const k = Math.min(1, (t - t0) / ms);
+    el.textContent = fmt(Math.round(target * (1 - (1 - k) ** 3)));
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function showRating(r) {
+  const pct = r.total ? r.correct / r.total : 0;
+  const [stars, word] = pct >= 0.9 ? [3, "Excellent!"] : pct >= 0.75 ? [2, "Great!"] : pct >= 0.5 ? [1, "Good!"] : [0, "Keep practising!"];
+  const el = $("rating"); el.replaceChildren();
+  for (let i = 0; i < 3; i++) {
+    const s = document.createElement("span");
+    s.className = i < stars ? "s" : "s off"; s.textContent = "★";
+    s.style.animationDelay = `${1 + i * 0.25}s`;
+    el.append(s);
+  }
+  const w = document.createElement("span");
+  w.className = "word"; w.textContent = word; w.style.animationDelay = "1.8s";
+  el.append(w);
+}
+
+function showReview(mistakes) {
+  const box = $("review"); box.replaceChildren();
+  const seen = new Set();
+  const list = mistakes.filter((m) => !seen.has(m.text) && seen.add(m.text)).slice(0, 10);
+  if (!list.length) return;
+  const head = document.createElement("p"); head.innerHTML = "<b>Review mistakes:</b>";
+  box.append(head);
+  for (const m of list) {
+    const p = document.createElement("p");
+    p.textContent = `${m.text} = ${m.answer}  (you wrote ${m.given})`;
+    box.append(p);
+  }
+}
+
+function starBurst() {
+  const box = $("stars"); box.replaceChildren();
+  for (let i = 0; i < 28; i++) {
+    const s = document.createElement("span");
+    const angle = Math.random() * 2 * Math.PI, dist = 120 + Math.random() * 220;
+    s.textContent = "★";
+    s.style.fontSize = `${18 + Math.random() * 26}px`;
+    s.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+    s.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+    s.style.setProperty("--r", `${Math.round(Math.random() * 720 - 360)}deg`);
+    s.style.animationDelay = `${Math.random() * 0.4}s`;
+    box.append(s);
+  }
+  setTimeout(() => box.replaceChildren(), 2600);
+}
+
+// Previous results of this player in one game, oldest first.
+async function loadPast(game) {
+  const q = query(collection(db, "players", player.id, "results"), orderBy("createdAt", "desc"), limit(200));
+  return (await getDocs(q)).docs.map((d) => d.data()).filter((r) => r.game === game).reverse();
+}
+
+const SVG = "http://www.w3.org/2000/svg";
+function svgEl(tag, attrs, parent) {
+  const e = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  parent?.append(e);
+  return e;
+}
+function svgText(x, y, str, attrs, parent) {
+  const t = svgEl("text", { x, y, "text-anchor": "middle", ...attrs }, parent);
+  t.textContent = str;
+  return t;
+}
+
+// Bar chart of up to 10 games; every bar is labelled with its rank among ALL results in that game.
+function drawChart(bars, allScores) {
+  const W = 500, H = 230, base = 170, top = 30, slot = 48;
+  const max = Math.max(1, ...bars.map((b) => b.score));
+  const x0 = (W - slot * bars.length) / 2;
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Your last games" });
+  svgEl("line", { x1: 10, x2: W - 10, y1: base, y2: base, stroke: "#cfd4dc" }, svg);
+  bars.forEach((b, i) => {
+    const rank = 1 + allScores.filter((s) => s > b.score).length;
+    const h = Math.max(2, (b.score / max) * (base - top));
+    const cx = x0 + slot * i + slot / 2, d = 0.15 + i * 0.08;
+    const bar = svgEl("rect", { x: cx - 15, y: base - h, width: 30, height: h, rx: 4,
+      fill: b.current ? "#3b5bdb" : "#b8c2e0", class: b.current ? "bar now" : "bar" }, svg);
+    bar.style.animationDelay = b.current ? `${d}s, ${d + 0.8}s` : `${d}s`;
+    const lbls = [
+      svgText(cx, base - h - 6, fmt(b.score), { "font-size": 11, fill: "#1d2433" }, svg),
+      svgText(cx, base + 18, rankName(rank), { "font-size": 13, "font-weight": 700, fill: rankColor(rank) }, svg),
+      svgText(cx, base + 34, b.current ? "now" : (b.createdAt?.toDate?.().toLocaleDateString(undefined, { day: "numeric", month: "short" }) ?? ""),
+        { "font-size": 10, fill: b.current ? "#3b5bdb" : "#667085", "font-weight": b.current ? 700 : 400 }, svg),
+    ];
+    for (const l of lbls) { l.classList.add("lbl"); l.style.animationDelay = `${d + 0.5}s`; }
+  });
+  $("chart").replaceChildren(svg);
+}
+
+function showComparison(r, past) {
+  const scores = past.map((p) => p.score).filter((s) => typeof s === "number");
+  const all = [...scores, r.score];
+  const prevBest = scores.length ? Math.max(...scores) : null;
+  const rank = 1 + scores.filter((s) => s > r.score).length;
+  const msg = $("bestMsg");
+  const isBest = prevBest === null || r.score > prevBest;
+  msg.className = isBest ? "best new" : "best";
+  msg.textContent = prevBest === null ? "🏆 Your first result in this game!"
+    : isBest ? `🏆 New personal best! (was ${fmt(prevBest)})`
+    : `Your ${ordinal(rank)} best result. Personal best: ${fmt(prevBest)}`;
+
+  const bars = [...past.slice(-9), { score: r.score, current: true }];
+  drawChart(bars, all);
+  $("chartNote").textContent = `Rank among all your ${all.length} ${GAMES[r.key].name} games.`;
+  $("chartBox").hidden = false;
+  if (isBest) setTimeout(() => { if (st === r && !$("screen-result").hidden) starBurst(); }, 1100);
+}
+
 async function endGame() {
   if (st.ended) return;
   stopRound();
   const r = st;
   show("result");
-  $("finalScore").textContent = r.score;
-  $("finalStats").textContent = `${GAMES[r.key].name}: ${r.correct} correct out of ${r.total}`;
+  $("finalScore").textContent = "0";
+  countUp($("finalScore"), r.score);
+  showRating(r);
+  $("perAnswer").textContent = r.correct ? `${r.correct} × ~${fmt(Math.round(r.score / r.correct))}` : "0";
+  $("correctPoints").textContent = fmt(r.score);
+  $("finalStats").textContent = `${r.correct} correct of ${r.total}` + (r.total ? ` · ${Math.round(100 * r.correct / r.total)} %` : "");
+  $("bestMsg").textContent = ""; $("bestMsg").className = "best";
+  showReview(r.mistakes);
+  $("chartBox").hidden = true;
   if (r.total === 0) { $("saveStatus").textContent = "Nothing to save."; return; }
+
   $("saveStatus").textContent = "Saving…";
+  let past = null;
+  try { past = await loadPast(r.key); }      // read before saving, so the list doesn't contain this game
+  catch (err) { console.error(err); }
   try {
     await addDoc(collection(db, "players", player.id, "results"), {
       game: r.key, score: r.score, correct: r.correct, total: r.total,
@@ -306,7 +447,9 @@ async function endGame() {
     });
     $("saveStatus").textContent = "Saved.";
   } catch (err) { $("saveStatus").textContent = "Couldn't save: " + dbError(err); }
+  if (past && st === r) showComparison(r, past);
 }
 
-$("againBtn").addEventListener("click", () => startGame(st.key));
-$("menuBtn").addEventListener("click", openMenu);
+function leaveResult() { countTok++; $("stars").replaceChildren(); }
+$("againBtn").addEventListener("click", () => { leaveResult(); startGame(st.key); });
+$("menuBtn").addEventListener("click", () => { leaveResult(); openMenu(); });

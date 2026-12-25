@@ -46,6 +46,39 @@
   .keypad button.ten { grid-column:2; }
   .keypad button.right { background:var(--good); }
   .keypad.locked button:not(.right) { opacity:.45; cursor:default; }
+
+  /* result screen */
+  .rating { font-size:1.6rem; font-weight:700; margin:0 0 12px; }
+  .rating .s { display:inline-block; color:#f5b700; margin-right:4px; animation:pop .45s cubic-bezier(.3,1.6,.5,1) both; }
+  .rating .s.off { color:#d0d5dd; }
+  .rating .word { margin-left:8px; animation:fadein .4s both; }
+  .breakdown { display:grid; grid-template-columns:1fr auto auto; gap:4px 24px; padding-bottom:8px; border-bottom:2px solid var(--ink); }
+  .breakdown span:not(:first-child) { text-align:right; font-variant-numeric:tabular-nums; }
+  .stats { margin:8px 0 4px; font-weight:600; }
+  .best { font-weight:700; min-height:1.3em; margin:4px 0 12px; }
+  .best.new { color:#b7791f; animation:pop .5s both; }
+  .review { color:var(--bad); }
+  .review p { margin:2px 0; }
+  .review b { color:var(--ink); }
+  .chart svg { width:100%; height:auto; display:block; }
+  .chart .bar { transform-box:fill-box; transform-origin:50% 100%; animation:grow .6s ease-out both; }
+  .chart .lbl { animation:fadein .4s both; }
+  .chart .now { animation:grow .6s ease-out both, glow 1.2s ease-in-out 1.2s 2; }
+  @keyframes grow { from { transform:scaleY(0); } }
+  @keyframes fadein { from { opacity:0; } }
+  @keyframes pop { from { transform:scale(0); opacity:0; } }
+  @keyframes glow { 50% { opacity:.55; } }
+
+  /* star burst for a new personal best */
+  #stars { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:10; }
+  #stars span { position:absolute; left:50%; top:30%; color:#f5b700; text-shadow:0 0 6px rgba(245,183,0,.6);
+                animation:burst 1.8s cubic-bezier(.15,.7,.4,1) both; }
+  @keyframes burst {
+    from { transform:translate(-50%,-50%) scale(.2) rotate(0); opacity:1; }
+    70%  { opacity:1; }
+    to   { transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--r)); opacity:0; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, #stars span { animation:none !important; } }
 </style>
 </head>
 <body>
@@ -97,8 +130,19 @@
 
   <section id="screen-result" hidden>
     <h2>Time's up!</h2>
-    <p class="big" id="finalScore"></p>
-    <p id="finalStats"></p>
+    <p class="big"><span id="finalScore"></span> points</p>
+    <p id="rating" class="rating"></p>
+    <div class="breakdown">
+      <span>Correct answers</span><span id="perAnswer"></span><span id="correctPoints"></span>
+    </div>
+    <p id="finalStats" class="stats"></p>
+    <p id="bestMsg" class="best"></p>
+    <div id="review" class="review"></div>
+    <div id="chartBox" hidden>
+      <h3>Your last games</h3>
+      <div id="chart" class="chart"></div>
+      <p id="chartNote" class="hint"></p>
+    </div>
     <p id="saveStatus" class="hint"></p>
     <div class="row">
       <button id="againBtn">Play again</button>
@@ -106,6 +150,7 @@
     </div>
   </section>
 </main>
-<script type="module" src="game.js?v=4"></script>
+<div id="stars" aria-hidden="true"></div>
+<script type="module" src="game.js?v=5"></script>
 </body>
 </html>
